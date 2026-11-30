@@ -30,10 +30,10 @@
 <script setup>
 import { ref, computed } from 'vue'
 
-import Sidebar from '../../Components/Sidebar.vue'
-import Header from '../../Components/Header.vue'
-import SearchBar from '../../Components/SearchBar.vue'
-import BookCard from '../../Components/BookCard.vue'
+import Sidebar from '../../components/Sidebar.vue'
+import Header from '../../components/Header.vue'
+import SearchBar from '../../components/SearchBar.vue'
+import BookCard from '../../components/BookCard.vue'
 
 const pesquisa = ref('')
 
