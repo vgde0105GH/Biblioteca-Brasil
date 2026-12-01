@@ -1,3 +1,4 @@
+import type { ConfiguracaoGoogle } from "@/interfaces/google.interface";
 import axios, { type AxiosRequestConfig } from "axios";
 import type { CadastroUsuario } from "@/interfaces/cadastro-usuario.interface";
 
@@ -88,3 +89,26 @@ export const consultarSessao = () =>
   pedir<{ nome: string }>("/api/usuarios/sessao", { withCredentials: true });
 export const sairDaConta = () =>
   pedir("/api/usuarios/sessao", { method: "DELETE", withCredentials: true });
+
+export const consultarConfiguracaoGoogle = () =>
+  pedir<ConfiguracaoGoogle>("/api/usuarios/google/configuracao", { withCredentials: true });
+export const entrarComGoogle = (credencial: string) =>
+  pedir<{ nome: string }>("/api/usuarios/google/sessao", { method: "POST", data: { credencial }, withCredentials: true });
+export const vincularContaGoogle = (credencial: string) =>
+  pedir<{ nome: string }>("/api/usuarios/google/vinculo", { method: "POST", data: { credencial }, withCredentials: true });
+
+let carregamentoGoogle: Promise<void> | undefined;
+export function carregarBibliotecaGoogle(): Promise<void> {
+  if (window.google) return Promise.resolve();
+  if (carregamentoGoogle) return carregamentoGoogle;
+  carregamentoGoogle = new Promise<void>((resolver, rejeitar) => {
+    const script = document.createElement("script");
+    const tempo = window.setTimeout(() => { script.remove(); rejeitar(new Error("Tempo de espera excedido")); }, 10000);
+    script.src = "https://accounts.google.com/gsi/client?hl=pt-BR";
+    script.async = true;
+    script.onload = () => { clearTimeout(tempo); resolver(); };
+    script.onerror = () => { clearTimeout(tempo); script.remove(); rejeitar(new Error("Não foi possível carregar o Google")); };
+    document.head.append(script);
+  }).catch(erro => { carregamentoGoogle = undefined; throw erro; });
+  return carregamentoGoogle;
+}

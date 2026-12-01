@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowRight } from "@lucide/vue";
 import CampoSenha from "@/components/input/CampoSenha.vue";
 import CampoTexto from "@/components/input/CampoTexto.vue";
 import type {
@@ -92,7 +93,7 @@ const sobrenome = defineModel<string>("sobrenome", { required: true });
       {{ mensagem }}
     </p>
     <div class="acoes-etapa">
-      <button type="submit" class="acao-conta">Próxima etapa</button>
+      <button type="submit" class="acao-conta">Próxima etapa <ArrowRight class="icone-acao" :size="17" aria-hidden="true" /></button>
     </div>
   </div>
 </template>
