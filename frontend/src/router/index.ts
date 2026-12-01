@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import InicioBiblioteca from "@/views/InicioBiblioteca.vue";
+import { consultarSessaoDev, ErroApi } from "@/services/api";
 import CadastroUsuario from "@/views/CadastroUsuario.vue";
 
 const roteador = createRouter({
@@ -12,6 +13,20 @@ const roteador = createRouter({
       name: "login",
       component: () => import("@/views/AcessoUsuario.vue"),
     },
+    { path: "/dev/login", name: "login-dev", component: () => import("@/views/AcessoDesenvolvedor.vue") },
+    {
+      path: "/dev", name: "painel-dev", component: () => import("@/views/AreaDesenvolvedor.vue"),
+      beforeEnter: async () => {
+        try {
+          const conta = await consultarSessaoDev();
+          if (conta?.perfil === "dev") return true;
+          return { name: "login-dev", query: { motivo: "restrito" } };
+        } catch (erro) {
+          const motivo = erro instanceof ErroApi && [401, 403].includes(erro.status) ? "restrito" : "indisponivel";
+          return { name: "login-dev", query: { motivo } };
+        }
+      },
+    },
     { path: "/:caminho(.*)*", redirect: "/" },
   ],
   scrollBehavior: () => ({ top: 0 }),
@@ -19,6 +34,8 @@ const roteador = createRouter({
 
 const titulos: Record<string, string> = {
   inicio: "Início",
+  "login-dev": "Acesso Dev",
+  "painel-dev": "Área do desenvolvedor",
   login: "Entrar",
   cadastro: "Crie sua conta",
 };

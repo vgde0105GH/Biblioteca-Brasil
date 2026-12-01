@@ -41,8 +41,15 @@ GET {{api}}/api/usuarios/sessao
 
 ### Sair
 DELETE {{api}}/api/usuarios/sessao
-### Conferir configuração pública do Google
-GET {{api}}/api/usuarios/google/configuracao
+### Login Dev — libere antes sua conta com autorizar-primeiro-dev.sql no DBeaver
+# Troque os valores fictícios pelos da sua própria conta somente no teste local.
+POST {{api}}/api/desenvolvedores/sessao
+Content-Type: application/json
 
-# O vínculo e o login Google são testados pela interface, pois exigem o token real,
-# o desafio do cookie e uma origem permitida. Veja docs/ativar-acesso-google.md.
+{ "email": "dev@example.com", "senha": "SenhaDaSuaConta" }
+
+### Área Dev — sem sessão: 401; outra categoria: 403; Dev: nome e perfil
+GET {{api}}/api/desenvolvedores/sessao
+
+# Para encerrar a sessão Dev, use DELETE /api/usuarios/sessao.
+# O perfil vem do banco. Enviar perfil ou categoria no login não concede acesso.

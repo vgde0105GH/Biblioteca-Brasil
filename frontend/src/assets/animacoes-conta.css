@@ -13,9 +13,6 @@
 .cabecalho-formulario {
   animation: entrada-conta 600ms 120ms both;
 }
-.botao-google, .divisor-acesso {
-  animation: entrada-conta 600ms 180ms both;
-}
 .conteudo-etapa > * {
   animation: entrada-conta 500ms 180ms both;
 }
