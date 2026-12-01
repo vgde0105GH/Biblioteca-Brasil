@@ -31,7 +31,7 @@ localhost:3000        localhost:8080         (online, fora do Docker)
   `*.entity.ts` (tabela), `*.dto.ts` (dados enviados pelo cliente), `*.service.ts` (acesso ao banco via `Repository` do TypeORM),
   `*.controller.ts` (rotas) e `*.module.ts`. O módulo é importado em `src/app.module.ts`.
 - **TypeORM com `synchronize: false`**: as tabelas já existem no alwaysdata e o TypeORM
-  nunca as altera. Tabela nova = executar o SQL manualmente no DBeaver. Nesta etapa, a aplicação usa usuarios e sessoes_usuarios para cadastro e login. O Google, quando ativado, usa também vinculos_google, criada pelo SQL manual.
+  nunca as altera. Tabela nova = executar o SQL manualmente no DBeaver. Nesta etapa, a aplicação usa usuarios e sessoes_usuarios para cadastro e login.
 - **Banco**: chega pelas variáveis `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
   (do `.env`, via `env_file` do compose), lidas em `src/app.module.ts`. Sem elas a API não
   sobe. O formato está em `.env.example`.
@@ -67,7 +67,23 @@ localhost:3000        localhost:8080         (online, fora do Docker)
 
 ## Etapa atual da interface
 
-- O frontend contém tela inicial, cadastro e login, solicitados pelo usuário.
+- O frontend contém tela inicial, cadastro, login comum e acesso Dev, solicitados pelo usuário.
 - A tela inicial fica em /. Seus botões abrem /login e /cadastro. Caminhos desconhecidos voltam ao início.
 - Tela inicial, cadastro e login estão autorizados. Não recriar livros ou retiradas sem solicitação.
 - Manter node_modules local para o VS Code reconhecer imports e tipos; não incluir no Git.
+
+## Perfis e hierarquia autorizada
+
+- O sistema reconhece Devs, Admins, Funcionários e Usuários.
+- O cadastro público cria somente Usuários (categoria individual).
+- Apenas o acesso Dev e sua área protegida estão implementados nesta etapa.
+- A primeira conta Dev é autorizada manualmente no DBeaver a partir de cadastro existente,
+  usando backend/banco/autorizar-primeiro-dev.sql. Não criar senha padrão nem cadastro público Dev.
+- Regra para as próximas telas: Dev cria Admins; Admin cria Funcionários.
+- Não implementar criação ou painéis de Admins/Funcionários sem a próxima solicitação.
+- Permissões devem ser verificadas no backend com a categoria atual do banco;
+  nunca confiar em perfil enviado pelo navegador ou salvo no localStorage.
+- Categorias individual e institucional correspondem ao perfil Usuário para compatibilidade.
+- Acesso Dev em /dev/login e área protegida em /dev. Instruções em docs/perfis-e-acesso-dev.md.
+
+- O acesso é somente por e-mail e senha. O login com Google foi removido a pedido do usuário; não reintroduzir sem solicitação.

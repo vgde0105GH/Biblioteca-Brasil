@@ -54,7 +54,7 @@ export class UsuariosController {
     @Req() requisicao: Request,
     @Res({ passthrough: true }) resposta: Response,
   ) {
-    const { token, nome } = await this.usuariosService.entrar(
+    const { token, nome, perfil } = await this.usuariosService.entrar(
       dados,
       lerTokenSessao(requisicao),
     );
@@ -63,7 +63,7 @@ export class UsuariosController {
       secure: requisicao.secure,
       maxAge: DURACAO_SESSAO_MS,
     });
-    return { nome };
+    return { nome, perfil };
   }
 
   @Get("sessao")

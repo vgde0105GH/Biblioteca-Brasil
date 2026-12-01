@@ -174,3 +174,106 @@ movimentos reais de cartões, fundo, botões e transições. Sem registros grava
 Autenticação real Google e Firefox/Safari não foram exercitados nesta revisão.
 Cinco commits locais solicitados pelo usuário, com mensagens em inglês e datas de autoria e
 registro explícitas: três em 30/11/2026 e dois em 01/12/2026. Nenhum push nesta etapa.
+
+## Reconhecimento de perfis e acesso Dev — 01/12/2026
+
+final result: passed
+
+Solicitação: reconhecer Dev, Admin, Funcionário e Usuário; implementar agora somente o acesso Dev,
+registrando para depois Dev cria Admins e Admin cria Funcionários. Regra persistida em AGENTS.md,
+CLAUDE.md, README e docs/perfis-e-acesso-dev.md. Cadastro público continua restrito a individual.
+Categorias individual/institucional são expostas como usuario; demais categorias mantêm seus perfis.
+
+Login compartilhado foi extraído para AcessoConta.vue e usarAcessoConta.ts, com duas views pequenas.
+Dev usa /dev/login e /dev; o link Área de desenvolvedores está no rodapé do login comum.
+O visual e movimento reutilizam a interface aprovada: Inter, cartões brancos, verde/dourado,
+campos suaves, foco visível, setas e animações finitas, com respeito ao movimento reduzido.
+Trata-se de extensão dos componentes existentes, sem novos recursos visuais gerados.
+Capturas de 1813 e 320 px do login Dev e da área Dev inspecionadas no view_image;
+comparados marca, fundo, hierarquia, paleta, campos, botões, foco e quebra em celular.
+Mudanças intencionais de conteúdo: Acesso Dev, indicação de conta de desenvolvedor e retorno ao login
+comum; área autenticada com confirmação, nome e sair. Sem telas de criação de Admins/Funcionários.
+Nenhum problema visual P0/P1/P2 identificado nas telas verificadas.
+
+Browser plugin not available; Chrome por Playwright autorizado anteriormente.
+Responsividade Dev em 320, 390, 768, 1024 e 1813 px. Capturas externas em
+C:/Users/MARIANAMACHADO/Projeto Final - senac/acesso-desenvolvedor/login-dev-*.png e area-dev-*.png.
+Verificados: navegação do link, rota protegida, senha errada, acesso negado para outros perfis,
+login Dev, identificação dos quatro perfis, recarga, logout, perda de perfil e localStorage vazio.
+Sem overlay, página vazia, rolagem lateral ou erros da aplicação. 401/403 previstos nas recusas.
+Respostas da API simuladas nos testes de navegador, sem conta real nem escrita no banco.
+
+Backend testado via HTTP com controllers e guard reais Nest em módulo isolado no Docker,
+usando repositórios simulados: autenticação, 401/403, sessão HttpOnly/SameSite, login de todos
+os perfis, categoria atual a cada consulta, corpo com perfil forjado sem efeito, cadastro público
+sem elevar privilégio, rotação de token, expiração e logout. Não acessou o MySQL.
+Servidor publicado confirmou rotas, respostas 401 sem login e enum de perfis no Swagger.
+Validação de assinatura e claims Google, login comum, cadastro em duas etapas e homepage
+continuaram passando nas verificações existentes. Builds Nest, vue-tsc e Vite passaram.
+
+Para autorizar a primeira conta Dev: backend/banco/autorizar-primeiro-dev.sql usa e-mail informado
+manualmente no DBeaver, altera apenas uma conta individual existente e encerra suas sessões.
+SQL não foi executado no alwaysdata. Nenhuma tabela/coluna nova, senha padrão, segredo ou
+credencial foi adicionada. O .env não foi aberto. Roteamento do navegador não substitui o guard:
+as permissões são conferidas no servidor a partir da sessão e da categoria atual no banco.
+Limites: autorização manual pendente do usuário; autenticação real Dev depende desse passo;
+SQL não executado em banco real; Firefox/Safari não exercitados. Testes e capturas temporários
+ficam fora do repositório. Nenhum commit ou push feito nesta etapa.
+
+## Remoção do login Google — 01/12/2026
+
+final result: passed
+
+A pedido do usuário, acesso agora somente por e-mail e senha. Removidos o botão de entrar,
+o vínculo de conta na sessão autenticada, divisor, SDK, funções HTTP, interfaces, estilos,
+marca, controller/service/entity Google, DTO, SQL de criação do vínculo e guia de ativação.
+Retirada google-auth-library do package.json; lock já não continha essa dependência.
+README, exemplos HTTP e instruções AGENTS/CLAUDE atualizados, mantendo a hierarquia dos perfis.
+Nenhuma alteração de dados/tabelas no banco e nenhuma leitura do .env.
+Tabela de vínculos antiga, se existir, pode continuar sem uso. Nenhum DROP necessário.
+
+Build no Docker passou para Nest, vue-tsc e Vite. npm informou alertas em dependências restantes;
+esta remoção não incluiu atualização dessas versões nem auditoria de vulnerabilidades.
+Chrome via Playwright autorizado, Browser plugin not available.
+Login sem Google conferido em 320, 390, 768, 1440 e 1813 px, com capturas desktop e celular
+inspecionadas: cartão, campos, alinhamento, botões, marca, foco e paleta preservados.
+Capturas externas: C:/Users/MARIANAMACHADO/Projeto Final - senac/remover-acesso-google/
+login-somente-senha-1813.png e login-somente-senha-320.png.
+
+Conferidos título da página, conteúdo visível, ausência de overlay, erros de execução,
+rolagem lateral, botão Google, conexão Google, SDK e requisições para a integração removida.
+Login por senha, erro de senha, recarga e logout passaram com API simulada, sem gravação real.
+Servidor publicado: rotas Google retornam 404 e não aparecem no Swagger.
+Regressão de cadastro em duas etapas, responsividade e fluxo Dev passou; backend com controllers
+e guard reais em módulo Nest isolado e repositórios simulados confirmou os quatro perfis,
+recusas 401/403, cadastro público restrito, revogação, expiração, rotação e logout.
+Nenhum problema visual P0/P1/P2 identificado nesta alteração localizada.
+Autenticação com credenciais reais e Firefox/Safari não exercitados. Sem commit ou push nesta etapa.
+
+## Cadastro integrado ao MySQL real — 01/12/2026
+
+final result: passed
+
+Solicitação: conectar cadastro ao backend, visualizar contas no DBeaver e esclarecer tabelas dos perfis.
+Código já estava ligado: Vue → Axios POST /api/usuarios → Nest/TypeORM save → MySQL alwaysdata.
+Nenhuma alteração de runtime foi necessária. Conferida a estrutura das duas tabelas e a categoria enum,
+sem abrir o .env, exibir valores da conexão ou listar registros pessoais existentes.
+O banco já possuía uma conta individual; nenhuma tabela ou coluna faltava.
+
+Chrome via Playwright autorizado, Browser plugin not available, viewport 1440 × 1000.
+Formulário real, sem interceptação nem simulação de API: preenchimento das duas etapas com conta
+fictícia exclusiva, cadastro HTTP 201, confirmação visual, consulta parametrizada no banco real
+confirmando o mesmo id, categoria individual e senha protegida. Login HTTP 200 e sessão real
+confirmados no MySQL; recarga preservou a sessão e logout removeu sua sessão.
+Limpeza limitada à conta de teste, usando e-mail exclusivo, CPF sintético, nome e categoria como filtros.
+O total de contas voltou ao original. Nenhuma conta preexistente foi alterada ou excluída.
+Campos, credenciais e token de teste não foram registrados no relatório.
+Captura externa: C:/Users/MARIANAMACHADO/Projeto Final - senac/conferir-cadastro-banco/cadastro-real-confirmado.png.
+Resultado externo: conferir-cadastro-banco/resultado.json na mesma pasta de trabalho.
+
+Adicionados backend/banco/consultar-usuarios.sql (somente leitura) e docs/cadastro-no-dbeaver.md.
+Dev, Admin, Funcionário e Usuário usam usuarios.categoria; sessoes_usuarios armazena as sessões.
+Não são necessárias tabelas separadas por perfil, nem scripts de criação adicionais neste banco.
+Para ver novas contas no DBeaver, usar a mesma conexão/banco da API e executar novamente o SELECT
+ou atualizar a aba Dados. Novas telas de Admins/Funcionários continuam fora desta etapa.
+Nenhuma migração ou DDL executada. Sem commit/push, alteração de senha ou leitura do .env.

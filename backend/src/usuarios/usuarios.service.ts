@@ -1,5 +1,6 @@
 import {
   ConflictException,
+  ForbiddenException,
   Injectable,
   UnauthorizedException,
 } from "@nestjs/common";
@@ -19,6 +20,7 @@ import {
 } from "./usuario.dto";
 import { CategoriaConta, Usuario } from "./usuario.entity";
 
+import { obterPerfil, PerfilConta } from "./perfil-conta";
 import { SessaoUsuario } from "./sessao-usuario.entity";
 
 export const DURACAO_SESSAO_MS = 24 * 60 * 60 * 1000;
@@ -78,7 +80,7 @@ export class UsuariosService {
     }
   }
 
-  async entrar(dados: LoginUsuarioDto, tokenAnterior: string) {
+  async entrar(dados: LoginUsuarioDto, tokenAnterior: string, perfilExigido?: PerfilConta) {
     const email =
       typeof dados?.email === "string" ? dados.email.trim().toLowerCase() : "";
     const senha = typeof dados?.senha === "string" ? dados.senha : "";
@@ -86,7 +88,7 @@ export class UsuariosService {
       throw new UnauthorizedException("E-mail ou senha inválidos.");
     const usuario = await this.usuarios.findOne({
       where: { email },
-      select: { id: true, nome: true, senhaHash: true },
+      select: { id: true, nome: true, senhaHash: true, categoria: true },
     });
     const partes = usuario?.senhaHash.match(/^([a-f0-9]{32}):([a-f0-9]{128})$/);
     const hash = await calcularHashSenha(senha, partes?.[1] ?? "0".repeat(32));
@@ -100,10 +102,12 @@ export class UsuariosService {
     ) {
       throw new UnauthorizedException("E-mail ou senha inválidos.");
     }
+    if (perfilExigido && obterPerfil(usuario.categoria) !== perfilExigido)
+      throw new ForbiddenException("Esta conta não tem acesso de desenvolvedor.");
     return this.criarSessao(usuario, tokenAnterior);
   }
 
-  async criarSessao(usuario: Pick<Usuario, "id" | "nome">, tokenAnterior: string) {
+  async criarSessao(usuario: Pick<Usuario, "id" | "nome" | "categoria">, tokenAnterior: string) {
     const token = randomBytes(32).toString("hex");
     await this.sessoes.delete({ expiraEm: LessThanOrEqual(new Date()) });
     await this.sessoes.manager.transaction(async (gerenciador) => {
@@ -116,7 +120,7 @@ export class UsuariosService {
         expiraEm: new Date(Date.now() + DURACAO_SESSAO_MS),
       });
     });
-    return { token, nome: usuario.nome };
+    return { token, nome: usuario.nome, perfil: obterPerfil(usuario.categoria) };
   }
 
   async obterUsuarioDaSessao(token: string) {
@@ -127,7 +131,7 @@ export class UsuariosService {
         expiraEm: MoreThan(new Date()),
       },
       relations: { usuario: true },
-      select: { tokenHash: true, usuario: { id: true, nome: true } },
+      select: { tokenHash: true, usuario: { id: true, nome: true, categoria: true } },
     });
     if (!sessao) throw new UnauthorizedException();
     return sessao.usuario;
@@ -135,7 +139,7 @@ export class UsuariosService {
 
   async consultarSessao(token: string) {
     const usuario = await this.obterUsuarioDaSessao(token);
-    return { nome: usuario.nome };
+    return { nome: usuario.nome, perfil: obterPerfil(usuario.categoria) };
   }
 
   async sair(token: string) {

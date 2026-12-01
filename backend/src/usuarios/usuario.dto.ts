@@ -1,4 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
+import { PerfilConta } from "./perfil-conta";
 import { CategoriaConta } from "./usuario.entity";
 
 export class CadastroUsuarioDto {
@@ -63,9 +64,5 @@ export class LoginUsuarioDto {
 }
 export class ContaAutenticadaDto {
   @ApiProperty() nome!: string;
-}
-
-export class CredencialGoogleDto {
-  @ApiProperty({ description: "ID token emitido pelo Google Identity Services" })
-  credencial!: string;
+  @ApiProperty({ enum: PerfilConta }) perfil!: PerfilConta;
 }

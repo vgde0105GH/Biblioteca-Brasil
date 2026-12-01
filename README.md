@@ -43,7 +43,9 @@ Primeiro nome e sobrenome são enviados juntos em nome. A confirmação da senha
 
 - backend/src/usuarios/: entidade, DTO, validação, service, controller e module.
 - backend/banco/: criação da tabela e atualização de endereço para bancos antigos.
-- frontend/src/views/: InicioBiblioteca.vue, CadastroUsuario.vue e AcessoUsuario.vue contêm as telas.
+- frontend/src/views/: início, cadastro, login comum, AcessoDesenvolvedor.vue e AreaDesenvolvedor.vue.
+- frontend/src/components/AcessoConta.vue e composables/usarAcessoConta.ts: formulário e lógica de login compartilhados, sem duplicar os campos.
+- backend/src/usuarios/perfil-conta.ts e acesso-dev.guard.ts: perfis e proteção da área Dev.
 - frontend/src/composables/: usarCadastroUsuario.ts controla etapas e envio; usarEnderecoCadastro.ts controla consulta de CEP e correção dos erros de endereço.
 - frontend/src/interfaces/cadastro-usuario.interface.ts: tipos dos dados e erros.
 - frontend/src/assets/: estrutura-conta.css (página e banner), formulario-conta.css (cartões e etapas), campos-conta.css (inputs e erros), botoes-conta.css (ações) e animacoes-conta.css (movimentos).
@@ -51,7 +53,7 @@ Primeiro nome e sobrenome são enviados juntos em nome. A confirmação da senha
 - frontend/src/components/cadastro/: EtapaDadosPessoais.vue e EtapaEndereco.vue, com os campos de cada etapa.
 - frontend/src/services/api.ts: chamadas HTTP do cadastro, CEP, login e sessão.
 - frontend/src/validacoes/: máscaras e validações.
-- docs/: referências das aulas e instruções de configuração, incluindo o acesso Google.
+- docs/: referências das aulas e instruções de configuração, incluindo os perfis e o primeiro acesso Dev.
 
 ## Navegação do site
 
@@ -60,6 +62,8 @@ Primeiro nome e sobrenome são enviados juntos em nome. A confirmação da senha
 | / | Início com opções Entrar e Cadastrar |
 | /login | Acesso à conta |
 | /cadastro | Cadastro em duas etapas |
+| /dev/login | Login de desenvolvedores |
+| /dev | Área protegida de desenvolvedor |
 
 A marca e o link Voltar para o início retornam à página inicial.
 
@@ -72,9 +76,8 @@ A marca e o link Voltar para o início retornam à página inicial.
 | POST | /api/usuarios/sessao | Entrar |
 | GET | /api/usuarios/sessao | Consultar sessão |
 | DELETE | /api/usuarios/sessao | Sair |
-| GET | /api/usuarios/google/configuracao | Configuração pública do Google |
-| POST | /api/usuarios/google/sessao | Entrar com Google conectado |
-| POST | /api/usuarios/google/vinculo | Conectar Google após autenticar |
+| POST | /api/desenvolvedores/sessao | Entrar como Dev autorizado |
+| GET | /api/desenvolvedores/sessao | Consultar sessão exclusiva de Dev |
 | GET | /api/docs | Documentação Swagger |
 
 Exemplos: backend/usuarios.http.
@@ -110,13 +113,12 @@ Foram removidos os textos fixos sobre senha e CPF/telefone da tela.
 A senha curta mostra o campo vermelho e a mensagem enquanto estiver inválida.
 A reorganização dos arquivos não altera as tabelas nem exige executar SQL novamente no DBeaver.
 
-## Novo acesso e Google
+## Acesso por e-mail e senha
 
-Cadastro e login compartilham o novo layout responsivo, com imagem da biblioteca e identidade brasileira.
-Os campos e as duas etapas do cadastro foram mantidos.
-A integração Google usa uma tabela separada, criada manualmente pelo script backend/banco/vinculos-google.sql.
-Para ativar o botão e conectar uma conta existente, siga [ativar acesso Google](docs/ativar-acesso-google.md).
-Sem GOOGLE_CLIENT_ID, o acesso normal por senha continua disponível e o botão informa a indisponibilidade.
+Login comum e Dev usam e-mail e senha, com sessões por cookie HttpOnly.
+A integração de login com Google foi removida. Não há SDK, rotas ou configuração Google a ativar.
+A tabela de vínculos, caso tenha sido criada anteriormente, pode permanecer no banco sem uso;
+nenhum script de exclusão de dados é necessário para esta atualização.
 
 ## Tipografia e composição do acesso
 
@@ -125,3 +127,25 @@ Fonte original: https://github.com/google/fonts/tree/main/ofl/inter.
 O fundo brasileiro foi gerado especificamente para esta tela e fica em frontend/src/assets/fundo-biblioteca-brasil.png.
 A composição acompanha a referência: marca branca, apresentação em verde e cartão de acesso branco.
 Os campos, etapas e fluxo de autenticação foram preservados.
+
+## Perfis e acesso Dev
+
+O sistema reconhece Dev, Admin, Funcionário e Usuário, a partir da categoria no banco.
+O cadastro público continua criando apenas Usuários; não aceita escolher um perfil privilegiado.
+Nesta etapa, somente o acesso Dev foi acrescentado. Para autorizar sua conta existente no DBeaver,
+siga [perfis e acesso Dev](docs/perfis-e-acesso-dev.md) e execute backend/banco/autorizar-primeiro-dev.sql.
+Não há tabela nova nem senha padrão. Não é necessário repetir os scripts de criação de tabelas.
+
+As próximas telas devem respeitar Dev cria Admins e Admin cria Funcionários. Essas telas e rotas
+de criação não foram implementadas ainda. Login e área Dev verificam a categoria atual no backend.
+O link Área de desenvolvedores está no login comum. A sessão retorna nome e perfil.
+
+## Conferir cadastros no DBeaver
+
+O formulário já grava no MySQL do alwaysdata pela API Nest. As tabelas usuarios e sessoes_usuarios
+foram conferidas na conexão real. Todos os perfis compartilham usuarios e usam a coluna categoria;
+não criar tabelas separadas para Devs, Admins ou Funcionários.
+
+Para visualizar os registros, execute backend/banco/consultar-usuarios.sql no DBeaver,
+na mesma conexão da API. Após concluir o cadastro, execute a consulta novamente ou atualize
+a aba Dados. Veja [cadastro no DBeaver](docs/cadastro-no-dbeaver.md).
