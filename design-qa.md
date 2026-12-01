@@ -1,48 +1,133 @@
-# Verificação da interface — Biblioteca Brasil
+# Acabamento visual do acesso — Biblioteca Brasil
 
-Revisão de 27/11/2026: refatoração do cadastro, sem alteração visual.
+Data: 30/11/2026.
+final result: passed
 
-## Interface atual
+## Objetivo e referência
 
-Cadastro em cartão central, com duas etapas: dados pessoais e endereço.
-Mantidos os campos, cores verdes, banner com bandeira brasileira, acesso ao login,
-validação da senha, busca de CEP e preenchimento manual do endereço.
-Animações de entrada executam uma vez; botões e etapas mantêm as transições.
-A preferência por movimento reduzido é respeitada.
+Preservar o layout que o usuário aprovou e melhorar a consistência pensando na pessoa que acessa a biblioteca.
+Fonte visual: print enviado pelo usuário nesta conversa, 1919 × 1079 px, incluindo o Chrome e a barra do Windows.
+A área útil é aproximadamente 1919 × 910 CSS px. O print foi visualizado diretamente na conversa;
+nenhum dado pessoal do print foi copiado para as verificações.
+Também foi mantida a composição aprovada da referência anterior, 1813 × 868 px.
 
-## Organização
+## Mudanças verificadas
 
-- CadastroUsuario.vue e AcessoUsuario.vue: apresentação das telas.
-- usarCadastroUsuario.ts: estado, etapas, consulta de CEP e envio do cadastro.
-- cadastro.validacao.ts: máscaras e validações do formulário.
-- estrutura-conta.css, formulario-conta.css e animacoes-conta.css: estilos por responsabilidade.
+| Região | Acabamento |
+|---|---|
+| Paleta | Cores comuns para texto, verde, bordas, superfícies e erros |
+| Formulário | Campos, ícones e foco com a mesma identidade em login e cadastro |
+| Autofill | Removida visualmente a faixa azul do Chrome, mantendo os valores e o preenchimento automático |
+| Ações | Botões com bordas e raios coerentes; Acessar com maior destaque |
+| Cadastro | Progresso com números destacados, setas de avançar/voltar e acesso ao login mais direto |
+| Texto | Mensagem de acesso mais acolhedora e rodapé de cadastro sem repetição |
 
-Foram removidas 94 declarações CSS repetidas, além de regras de elementos que
-já não existem. Os imports e as referências aos arquivos renomeados foram atualizados.
-AGENTS.md e CLAUDE.md permanecem idênticos. Banco e SQL sem alterações.
+A fonte Inter, o fundo, a marca, a composição e todos os campos foram preservados.
+O texto auxiliar passou a ser Acesse sua conta e continue sua leitura.
+O rodapé do cadastro passou a ser Já tem uma conta? Entrar.
+Não foram adicionados novos campos nem controles sem função.
+Foi retirado um caractere solto antes do script da etapa de endereço.
 
-## Verificações realizadas
+## Evidência visual e comparação
 
-Builds de API e frontend no Docker passaram, incluindo vue-tsc.
-Playwright com Chrome, autorizado pelo usuário, verificou:
+Chrome local por Playwright, com autorização anterior do usuário.
+Browser plugin not available: usada a alternativa Playwright.
+Capturas em densidade 1, sem moldura de emulador. Conferidas larguras de 320, 390, 768, 1024, 1440 e 1813 px;
+altura de 844 no celular, 1000 no desktop intermediário e 868 na referência de 1813 px.
+Foram comparados fonte, hierarquia, paleta, bordas, ícones, estados do campo e alinhamento das ações.
+Não há corte dos controles, rolagem lateral, sobreposição ou faixas extras no login.
 
-- Formulário vazio, mensagens e foco no campo inválido.
-- Senha curta em vermelho e limpeza do erro ao corrigir.
-- Avanço por Enter, duas etapas e retorno mantendo os dados.
-- Busca de CEP, endereço manual e complemento opcional.
-- Limpeza dos erros de endereço após correção.
-- Cadastro concluído, novo cadastro e mensagem de duplicidade.
-- Acesso ao login, credenciais inválidas, entrada e saída.
-- Responsividade em 320, 390, 768 e 1440 pixels.
+Evidência externa ao repositório em C:/Users/MARIANAMACHADO/Projeto Final - senac/:
+- acabamento-biblioteca/autofill-antes.png: estado azul reproduzido em 1440 × 1000.
+- verificacao-layout/acabamento-autofill.png: mesmo tamanho e estado, após o acabamento.
+- revisao-acesso-profissional/login-1813.png e login-320.png: composição e celular estreito.
+- revisao-acesso-profissional/cadastro-1440.png: primeira etapa e novo progresso.
+- verificacao-layout/cadastro-final-endereco.png: segunda etapa, CEP e ações.
+As capturas completas e as regiões dos campos e ações foram abertas para inspeção.
 
-A comparação dos estilos calculados de todos os elementos e pseudoelementos,
-antes e depois, encontrou zero diferenças nas quatro larguras, em estado normal
-e com foco. API e CEP foram simulados nos testes de navegador, sem gravação no banco.
+[P2 corrigido] O azul do preenchimento automático não acompanhava a paleta do site.
+O estado real :autofill foi forçado pelo protocolo do Chrome em um perfil isolado, com dados fictícios.
+Antes: fundo rgb(232, 240, 254), sem sombra interna e texto preto.
+Depois: superfície branca por sombra interna e texto rgb(34, 60, 48), mantendo os valores e a senha mascarada.
+A cor nativa de fundo ainda existe no estilo do navegador, mas fica visualmente coberta pela superfície do campo.
+Não restam problemas visuais P0/P1/P2 identificados nesta revisão.
 
-O serviço de cadastro também foi verificado com repositório simulado: normalização,
-campos permitidos, hash da senha, rejeição de dados inválidos e duplicidade.
-A persistência no MySQL real não foi testada nesta revisão.
+## Comportamento e limites
 
-Capturas externas ao repositório, abertas para inspeção:
-refatoracao-depois.png, cadastro-final-desktop.png, cadastro-final-endereco.png
-e cadastro-final-celular.png, na pasta Projeto Final - senac/verificacao-layout.
+Build no Docker e vue-tsc passaram. Os testes verificaram fonte, tamanho dos controles, responsividade,
+campo inválido e foco, máscaras, senha, Enter, CEP, retorno preservando dados, cadastro, duplicidade,
+login por senha, conexão Google simulada e saída. Console sem erros ou avisos da aplicação.
+O 401 ao consultar sessão sem autenticação é esperado.
+Animações finitas e preferência por movimento reduzido foram preservadas.
+SDK e API simulados nas verificações; nenhum registro gravado no MySQL.
+O backend, SQL, configuração Google e .env não foram alterados nesta etapa.
+A ativação do Google continua documentada em docs/ativar-acesso-google.md.
+
+
+## Tela inicial e navegação — 30/11/2026
+
+final result: passed
+
+A solicitação seguinte acrescentou uma tela inicial em /, mantendo o visual aprovado e os formulários.
+InicioBiblioteca.vue reutiliza LayoutConta, a marca, o fundo e os botões existentes; inicio-biblioteca.css
+contém apenas os ajustes de título e ações. O botão Entrar abre /login; Cadastrar abre /cadastro.
+A marca e o link Voltar para o início retornam a /. Caminhos desconhecidos também retornam a /.
+AGENTS.md e CLAUDE.md permanecem idênticos; a documentação registra as três rotas.
+
+Chrome local por Playwright, com autorização anterior. Browser plugin not available.
+Fluxo conferido: início → Entrar → login → recarga → retorno → Cadastrar → cadastro → recarga → marca → início.
+Larguras 320, 390, 768, 1440 e 1813 px; alturas 900 px e 868 px na referência de 1813.
+Página identificada pelo título Início | Biblioteca Brasil, conteúdo visível, um h1, sem campos na página inicial,
+sem overlay de erro, sem erros de execução ou rolagem lateral e com áreas de ação de pelo menos 44 px.
+O 401 da consulta de sessão desautenticada foi esperado e simulado. Nenhum dado gravado no banco.
+
+[P2 corrigido] O estilo geral dos links sobrepunha a cor do botão Entrar. O seletor do botão agora
+preserva texto branco em links e botões, confirmado por estilo computado e captura visual.
+Não restam problemas P0/P1/P2 identificados nesta extensão.
+
+Evidências externas: C:/Users/MARIANAMACHADO/Projeto Final - senac/tela-inicial-biblioteca/
+inicio-1813.png, inicio-1440.png, inicio-768.png, inicio-390.png e inicio-320.png.
+Capturas de 1813 e 320 px abertas para inspeção; composição preservada com a nova chamada e os dois links.
+
+docker compose up -d --build web passou, incluindo vue-tsc e Vite.
+As verificações existentes de tipografia/responsividade em seis larguras e do cadastro em duas etapas passaram.
+Animações finitas e preferência por movimento reduzido preservadas. git diff --check passou.
+Firefox/Safari e autenticação real não foram testados nesta extensão de navegação.
+
+## Refinamento da página inicial e movimento — 30/11/2026
+
+final result: passed
+
+A pedido do usuário, a tela inicial ganhou uma composição aberta: marca compacta no topo,
+um único título, destaque dourado em história e ações abaixo. O bloco branco e a apresentação
+duplicada foram retirados apenas da página inicial. Login e cadastro mantêm o layout existente.
+Todo o texto e os controles são Vue/HTML, com o fundo já existente e sem novas dependências.
+
+Conceito criado pelo Image Gen integrado, a partir da captura anterior, e inspecionado:
+C:/Users/MARIANAMACHADO/.codex/generated_images/01a1ccc1-587e-7df0-a495-79ec6341a9ae/exec-279deb8e-c3aa-4ebb-9884-b2423ebd5291.png.
+Brief: mesma biblioteca verde e bandeira, marca compacta, título branco/dourado,
+ações Entrar e Cadastrar, sem cartão, conteúdo adicional ou navegação fictícia.
+O conceito é referência visual; o fundo de produção continua sendo o arquivo existente.
+
+Foram comparados no view_image o conceito e a captura de 1813 × 868: composição aberta,
+proporção e posição da marca, hierarquia do título, paleta, fundo e bandeira, texto auxiliar,
+geometria e contraste das ações. Texto principal preservado, sem novos rótulos ou seções.
+Diferenças intencionais: fonte Inter local, botões de 200 × 58 px e adaptação móvel de 36–47 px.
+Não foram identificados cortes, sobreposições ou problemas visuais P0/P1/P2 nas capturas revistas.
+
+Movimento: entrada escalonada das três linhas, entrada do texto e ações, aproximação do fundo
+por cinco segundos ao abrir/recarregar, elevação dos botões e deslocamento da seta ao passar o mouse.
+Animações são finitas e desligadas com prefers-reduced-motion. A preferência no fundo foi corrigida
+durante a verificação, com confirmação do estilo computado. Os botões também respondem ao toque.
+
+Chrome local por Playwright autorizado; Browser plugin not available.
+Conferidos 320 × 740, 390 × 844, 768 × 1024, 1024 × 768, 1366 × 650,
+1440 × 900 e 1813 × 868. Capturas em:
+C:/Users/MARIANAMACHADO/Projeto Final - senac/novo-inicio-biblioteca/inicio-*.png.
+Capturas de 320, 390, 1366 e 1813 px abertas para inspeção.
+Início → Entrar → login → voltar → Cadastrar → cadastro → marca → início passou em sete tamanhos.
+Identidade da página, título único, conteúdo renderizado, ausência de overlay, controles visíveis
+sem rolagem, áreas de toque, ausência de rolagem lateral e console sem erros da aplicação passaram.
+Animações e elevação real do botão verificadas no navegador. Sessão/configuração Google simuladas;
+nenhum registro gravado no MySQL. Autenticação real e outros navegadores fora deste ajuste visual.
+docker compose up -d --build --no-deps web, vue-tsc, Vite e git diff --check passaram.
