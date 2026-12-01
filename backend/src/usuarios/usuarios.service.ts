@@ -100,6 +100,10 @@ export class UsuariosService {
     ) {
       throw new UnauthorizedException("E-mail ou senha inválidos.");
     }
+    return this.criarSessao(usuario, tokenAnterior);
+  }
+
+  async criarSessao(usuario: Pick<Usuario, "id" | "nome">, tokenAnterior: string) {
     const token = randomBytes(32).toString("hex");
     await this.sessoes.delete({ expiraEm: LessThanOrEqual(new Date()) });
     await this.sessoes.manager.transaction(async (gerenciador) => {
@@ -115,7 +119,7 @@ export class UsuariosService {
     return { token, nome: usuario.nome };
   }
 
-  async consultarSessao(token: string) {
+  async obterUsuarioDaSessao(token: string) {
     if (!token) throw new UnauthorizedException();
     const sessao = await this.sessoes.findOne({
       where: {
@@ -126,7 +130,12 @@ export class UsuariosService {
       select: { tokenHash: true, usuario: { id: true, nome: true } },
     });
     if (!sessao) throw new UnauthorizedException();
-    return { nome: sessao.usuario.nome };
+    return sessao.usuario;
+  }
+
+  async consultarSessao(token: string) {
+    const usuario = await this.obterUsuarioDaSessao(token);
+    return { nome: usuario.nome };
   }
 
   async sair(token: string) {

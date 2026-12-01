@@ -27,13 +27,7 @@ import {
   ContaAutenticadaDto,
 } from "./usuario.dto";
 import { DURACAO_SESSAO_MS, UsuariosService } from "./usuarios.service";
-import { lerTokenSessao, nomeCookieSessao } from "./cookie-sessao";
-
-const opcoesCookie = {
-  httpOnly: true,
-  sameSite: "strict",
-  path: "/api",
-} as const;
+import { lerTokenSessao, nomeCookieSessao, opcoesCookie } from "./cookie-sessao";
 
 @ApiTags("contas de usuários")
 @Controller("api/usuarios")
