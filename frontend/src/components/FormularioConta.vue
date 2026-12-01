@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowRight } from "@lucide/vue";
 defineProps<{
   rotulo: string;
   rotuloEnvio: string;
@@ -21,6 +22,7 @@ const emitir = defineEmits<{ enviar: [evento: SubmitEvent] }>();
     <footer v-if="mostrarRodape !== false" class="rodape-formulario">
       <button class="acao-conta" type="submit" :disabled="enviando">
         {{ enviando ? rotuloEnvio : rotulo }}
+        <ArrowRight class="icone-acao" :size="20" aria-hidden="true" />
       </button>
     </footer>
   </form>

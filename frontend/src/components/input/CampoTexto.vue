@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Mail } from "@lucide/vue";
 import { soDigitos } from "@/validacoes/cadastro.validacao";
 
 const propriedades = withDefaults(
@@ -48,6 +49,8 @@ function aplicarMascara(evento: Event) {
 <template>
   <div class="campo-conta">
     <label :for="id">{{ rotulo }}</label>
+    <div :class="{ 'campo-com-icone': tipo === 'email' }">
+      <Mail v-if="tipo === 'email'" :size="17" aria-hidden="true" />
     <input
       :id="id"
       v-model="valor"
@@ -64,6 +67,7 @@ function aplicarMascara(evento: Event) {
       :required="obrigatorio"
       @input.capture="aplicarMascara"
     />
+    </div>
     <small v-if="erro" :id="`${id}-erro`" class="erro-campo">{{ erro }}</small>
   </div>
 </template>

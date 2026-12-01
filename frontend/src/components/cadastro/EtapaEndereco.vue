@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowLeft } from "@lucide/vue";
 import CampoTexto from "@/components/input/CampoTexto.vue";
 import type {
   CadastroUsuario,
@@ -105,6 +106,7 @@ const emitir = defineEmits<{ buscarCep: []; voltar: [] }>();
     </p>
     <div class="acoes-etapa">
       <button type="button" class="botao-voltar" @click="emitir('voltar')">
+        <ArrowLeft :size="16" aria-hidden="true" />
         Voltar
       </button>
     </div>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import BotaoGoogle from "@/components/BotaoGoogle.vue";
+import { ArrowRight, CircleCheck } from "@lucide/vue";
 import { onMounted, ref } from "vue";
 import LayoutConta from "@/components/LayoutConta.vue";
 import CampoTexto from "@/components/input/CampoTexto.vue";
@@ -69,17 +71,20 @@ async function sair() {
     >
       <header class="cabecalho-formulario">
         <h1 id="titulo-login">
-          {{ nome ? "Bem-vindo de volta" : "Entre na sua conta" }}
+          {{ nome ? "Bem-vindo de volta" : "Login" }}
         </h1>
+        <p v-if="!nome" class="subtitulo-formulario">Acesse sua conta e continue sua leitura.</p>
       </header>
       <p v-if="mensagem" class="aviso-conta" role="alert">{{ mensagem }}</p>
       <p v-if="consultando" class="estado-login" role="status">
         Verificando sua sessão…
       </p>
-      <div v-else-if="nome" class="conteudo-etapa">
+      <div v-else-if="nome" class="conta-conectada">
+        <CircleCheck class="icone-sucesso" :size="48" :stroke-width="1.4" aria-hidden="true" />
         <p class="estado-login" role="status">
           Olá, {{ nome }}. Você está conectado à Biblioteca Brasil.
         </p>
+        <BotaoGoogle modo="vincular" />
         <button class="acao-conta" :disabled="enviando" @click="sair">
           Sair da conta
         </button>
@@ -90,6 +95,8 @@ async function sair() {
         class="formulario-conta"
         @submit.prevent="entrar"
       >
+        <BotaoGoogle @conectado="nome = $event" />
+        <div class="divisor-acesso"><span>ou entre com seu e-mail</span></div>
         <fieldset class="campos-cadastro conteudo-etapa" :disabled="enviando">
           <CampoTexto
             id="login-email"
@@ -97,7 +104,7 @@ async function sair() {
             rotulo="E-mail"
             tipo="email"
             autocomplete="username"
-            placeholder="voce@exemplo.com"
+            placeholder="Digite seu e-mail"
             :maxlength="254"
           />
           <CampoSenha
@@ -105,18 +112,17 @@ async function sair() {
             v-model="senha"
             rotulo="Senha"
             autocomplete="current-password"
-            placeholder="Sua senha"
+            placeholder="Digite sua senha"
           />
+          <div class="acoes-login">
+            <RouterLink class="acao-secundaria" :to="{ name: 'cadastro' }">Cadastrar</RouterLink>
           <button class="acao-conta" type="submit" :disabled="enviando">
-            {{ enviando ? "Entrando…" : "Entrar" }}
+            {{ enviando ? "Entrando…" : "Acessar" }}
+            <ArrowRight class="icone-acao" :size="17" aria-hidden="true" />
           </button>
+          </div>
         </fieldset>
       </form>
-      <footer class="acesso-existente">
-        <RouterLink class="botao-login" :to="{ name: 'cadastro' }"
-          >Criar uma conta</RouterLink
-        >
-      </footer>
     </section>
   </LayoutConta>
 </template>

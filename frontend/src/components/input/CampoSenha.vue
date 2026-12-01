@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { LockKeyhole, Eye, EyeOff } from "@lucide/vue";
 import { ref } from "vue";
 withDefaults(
   defineProps<{
@@ -17,7 +18,8 @@ const visivel = ref(false);
 <template>
   <div class="campo-conta">
     <label :for="id">{{ rotulo }}</label>
-    <div class="controle-senha">
+    <div class="controle-senha campo-com-icone">
+      <LockKeyhole :size="17" aria-hidden="true" />
       <input
         :id="id"
         v-model="senha"
@@ -43,7 +45,8 @@ const visivel = ref(false);
         :aria-controls="id"
         @click="visivel = !visivel"
       >
-        {{ visivel ? "Ocultar" : "Mostrar" }}
+        <EyeOff v-if="visivel" :size="17" aria-hidden="true" />
+        <Eye v-else :size="17" aria-hidden="true" />
       </button>
     </div>
     <small v-if="dica" :id="`${id}-dica`">{{ dica }}</small>
