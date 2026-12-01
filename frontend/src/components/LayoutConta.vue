@@ -7,7 +7,7 @@ import ApresentacaoBiblioteca from "./ApresentacaoBiblioteca.vue";
 const rota = useRoute();
 </script>
 <template>
-  <div class="pagina-conta">
+  <div class="pagina-conta pagina-formulario">
     <a class="pular-cadastro" href="#inicio">Ir para o conteúdo</a>
     <ApresentacaoBiblioteca />
     <main id="inicio" class="conteudo-cadastro">
