@@ -41,3 +41,8 @@ GET {{api}}/api/usuarios/sessao
 
 ### Sair
 DELETE {{api}}/api/usuarios/sessao
+### Conferir configuração pública do Google
+GET {{api}}/api/usuarios/google/configuracao
+
+# O vínculo e o login Google são testados pela interface, pois exigem o token real,
+# o desafio do cookie e uma origem permitida. Veja docs/ativar-acesso-google.md.

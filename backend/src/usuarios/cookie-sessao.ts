@@ -7,3 +7,5 @@ export function lerTokenSessao(requisicao: Request): string {
   const token = cookie?.slice(nomeCookieSessao.length + 1) ?? "";
   return /^[a-f0-9]{64}$/.test(token) ? token : "";
 }
+
+export const opcoesCookie = { httpOnly: true, sameSite: "strict", path: "/api" } as const;
