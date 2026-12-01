@@ -1,99 +1,101 @@
-.acao-conta {
-  position: relative;
+.acao-conta,
+.acao-secundaria,
+.acao-cep,
+.botao-voltar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  min-height: 46px;
-  padding: 11px 20px;
-  background: linear-gradient(110deg, #246c49, #1b583e);
-  color: #fff;
-  font-size: 13px;
+  border-radius: var(--raio-controle);
+  line-height: 1.5;
   font-weight: 600;
-  border: 0;
-  border-radius: 6px;
-  box-shadow: 0 5px 13px #1c62451c;
   cursor: pointer;
 }
-
+.pagina-conta .acao-conta {
+  position: relative;
+  overflow: hidden;
+  min-height: 54px;
+  padding: 12px 20px;
+  border: 1px solid var(--verde);
+  background: var(--verde);
+  color: var(--superficie);
+  font-size: 16px;
+  box-shadow: 0 4px 12px #00603c1c;
+}
 .acoes-etapa .acao-conta,
 .rodape-formulario .acao-conta {
   width: 100%;
 }
 .acao-conta:hover:not(:disabled) {
   background: var(--verde-escuro);
+  border-color: var(--verde-escuro);
 }
 .acao-conta:disabled {
   opacity: 0.65;
   cursor: wait;
 }
-
-.acao-conta::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 38%, #ffffff1a 49%, transparent 60%);
-  transform: translateX(-140%);
+.acao-secundaria {
+  min-height: 54px;
+  padding: 12px 18px;
+  border: 1px solid var(--verde);
+  background: var(--superficie);
+  color: var(--verde) !important;
+  font-size: 16px;
+  transition: background-color 180ms, border-color 180ms, transform 180ms;
 }
-
-.acao-cep {
-  min-height: 46px;
-  padding: 10px 14px;
-  border: 1px solid #d5e3d9;
-  border-radius: 7px;
-  background: #f0f6f1;
+.acao-secundaria:hover {
+  background: var(--superficie-suave);
+  border-color: var(--verde-escuro);
+}
+.acao-cep,
+.botao-voltar {
+  border: 1px solid var(--borda);
+  background: var(--superficie-suave);
   color: var(--verde);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
+  font-size: 14px;
+  gap: 7px;
 }
-
-.acao-cep:hover:not(:disabled) {
-  background: #e7f1e9;
+.acao-cep {
+  min-height: 50px;
+  padding: 11px 14px;
+}
+.botao-voltar {
+  min-height: 44px;
+  padding: 9px 16px;
+}
+.botao-voltar svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.acao-cep:hover:not(:disabled), .botao-voltar:hover {
+  background: #e7f0e9;
+  border-color: #9db9a7;
 }
 .acao-cep:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
-
-.botao-voltar {
-  min-height: 40px;
-  padding: 9px 17px;
-  border: 1px solid var(--borda);
-  border-radius: 7px;
-  background: #fff;
-  color: #455e4e;
-  font-size: 12px;
-  cursor: pointer;
-}
-.botao-voltar:hover {
-  background: #f7f9f7;
-}
-
 .botao-login {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
-  min-height: 38px;
-  padding: 8px 22px;
-  border: 1px solid #ccdbd0;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #245c3d !important;
-  text-decoration: none;
-  background: #f9fbf8;
+  min-height: 32px;
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+  color: var(--verde) !important;
+  font-size: inherit;
+  font-weight: 600;
+  transition: border-color 180ms, color 180ms;
 }
 .botao-login:hover {
-  background: #edf5ee;
-  border-color: #84aa90;
+  color: var(--verde-escuro) !important;
+  border-bottom-color: var(--verde);
 }
-
-@media (max-width: 620px) {
+.cartao-registro .acao-conta {
+  min-height: 50px;
+  font-size: 15px;
+}
+@media (max-width: 480px) {
   .acao-cep {
-    min-height: 48px;
-    padding: 10px 12px;
-    font-size: 11px;
+    padding-inline: 12px;
   }
 }

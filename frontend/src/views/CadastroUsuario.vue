@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CircleCheck } from "@lucide/vue";
 import FormularioConta from "@/components/FormularioConta.vue";
 import LayoutConta from "@/components/LayoutConta.vue";
 import EtapaDadosPessoais from "@/components/cadastro/EtapaDadosPessoais.vue";
@@ -33,6 +34,7 @@ const {
       class="cartao-cadastro sucesso-cadastro"
       aria-labelledby="titulo-sucesso"
     >
+      <CircleCheck class="icone-sucesso" :size="52" :stroke-width="1.4" aria-hidden="true" />
       <h1 id="titulo-sucesso" ref="tituloSucesso" tabindex="-1">
         Que bom ter você por aqui!
       </h1>
@@ -109,8 +111,9 @@ const {
         </Transition>
       </FormularioConta>
       <footer class="acesso-existente">
+        Já tem uma conta?
         <RouterLink class="botao-login" :to="{ name: 'login' }"
-          >Já tenho cadastro</RouterLink
+          >Entrar</RouterLink
         >
       </footer>
     </section>
