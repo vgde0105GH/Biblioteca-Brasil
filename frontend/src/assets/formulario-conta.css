@@ -7,23 +7,32 @@
 .cartao-cadastro {
   width: 100%;
   min-width: 0;
-  padding: 46px 52px;
+  padding: 38px 44px;
   background: var(--superficie);
   border: 1px solid #e4ece7;
-  border-radius: 20px;
-  box-shadow: 0 22px 60px #002d2029, 0 3px 10px #002d2014;
+  border-radius: 24px;
+  box-shadow: 0 24px 70px #00251c38, 0 3px 12px #002d2014;
+}
+.cartao-cadastro::before {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin-bottom: 18px;
+  border-radius: 4px;
+  background: var(--dourado);
 }
 .cartao-registro {
-  padding: 34px 40px;
+  padding: 32px 40px;
 }
 .cabecalho-formulario {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   text-align: left;
 }
 .cabecalho-formulario h1 {
   margin: 0;
-  font-size: 48px;
-  font-weight: 700;
+  font-size: 40px;
+  font-weight: 650;
   line-height: 1.15;
   letter-spacing: -1.1px;
   color: var(--verde);
@@ -35,8 +44,8 @@
 .subtitulo-formulario {
   color: var(--suave);
   margin: 10px 0 0;
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.6;
 }
 .passo-cadastro {
   display: block;
@@ -60,15 +69,19 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 0 0;
-  border-top: 2px solid var(--borda);
-  font-size: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--superficie);
+  font-size: 13px;
+  transition: border-color 240ms, background-color 240ms, color 240ms;
   line-height: 1.5;
   color: var(--suave);
 }
 .progresso-cadastro li.etapa-ativa, .progresso-cadastro li.etapa-concluida {
   border-color: var(--verde);
   color: var(--verde);
+  background: #edf6f0;
 }
 .progresso-cadastro li.etapa-ativa {
   font-weight: 600;
@@ -87,7 +100,7 @@
   gap: 22px;
 }
 .cartao-registro .conteudo-etapa {
-  gap: 17px;
+  gap: 16px;
 }
 .linha-conta {
   display: grid;
@@ -123,7 +136,7 @@
   line-height: 1.6;
 }
 .acesso-existente {
-  margin-top: 22px;
+  margin-top: 20px;
   text-align: center;
   color: var(--suave);
   font-size: 14px;
@@ -183,10 +196,7 @@
   width: 20px;
   height: 20px;
   margin-left: 12px;
-  transition: transform 180ms;
-}
-.acao-conta:hover .icone-acao {
-  transform: translateX(3px);
+  transition: transform 220ms;
 }
 @media (max-width: 1250px) {
   .cartao-cadastro {
@@ -249,6 +259,7 @@
   color: var(--suave);
   font-size: 11px;
   font-weight: 600;
+  transition: color 240ms, border-color 240ms, background-color 240ms;
 }
 .progresso-cadastro li:is(.etapa-ativa, .etapa-concluida) > span:first-child {
   border-color: var(--verde);

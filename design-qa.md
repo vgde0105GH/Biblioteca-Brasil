@@ -131,3 +131,46 @@ sem rolagem, áreas de toque, ausência de rolagem lateral e console sem erros d
 Animações e elevação real do botão verificadas no navegador. Sessão/configuração Google simuladas;
 nenhum registro gravado no MySQL. Autenticação real e outros navegadores fora deste ajuste visual.
 docker compose up -d --build --no-deps web, vue-tsc, Vite e git diff --check passaram.
+
+## Login e cadastro: acabamento e movimento — 01/12/2026
+
+final result: passed
+
+Telas alinhadas à página inicial: marca compacta, destaque dourado, cartões arredondados,
+campos suaves, tipografia coerente, foco visível e etapas destacadas. Mantidos todos os campos,
+validações, consulta de CEP, navegação, senha visível/oculta e acesso Google existente.
+Sem novas dependências ou alterações de banco nesta revisão visual.
+
+Conceitos do Image Gen integrado, usando as telas anteriores como referência:
+C:/Users/MARIANAMACHADO/.codex/generated_images/01a1ccc1-587e-7df0-a495-79ec6341a9ae/
+exec-a9df5e08-4d34-4247-9311-56b6bd397c3a.png (login) e
+exec-0a9d0881-44bf-412f-b6d7-02fa5cd88092.png (cadastro).
+Brief: preservar fundo, cores, campos e fluxo, reduzir a marca e organizar cartões, entradas e ações.
+Conceitos e capturas finais abertos no view_image. Comparados: marca, título de boas-vindas,
+paleta verde/dourado, campos e foco, cartões, progresso, botões e composição do fundo.
+Diferenças intencionais: Inter local, tamanhos de fonte ajustados à leitura, retorno ao início
+também no cadastro (ausente no conceito gerado), ícones existentes e todos os campos preservados.
+Não há novos textos acima do conteúdo, seções, recursos simulados ou controles sem função.
+
+Entrada dos cartões e campos em sequência, aproximação inicial do fundo por cinco segundos,
+elevação dos botões e setas ao passar o mouse e resposta ao toque. Avanço e retorno de etapas
+com direções opostas, foco no primeiro campo após a transição e preservação dos dados.
+Animações finitas; preferência por movimento reduzido verificada inclusive no fundo.
+Revisados estados de erro, sucesso, sessão e primeira/segunda etapas.
+
+Browser plugin not available; Chrome com Playwright autorizado.
+Responsividade conferida em 320, 390, 768, 1024, 1440 e 1813 px; homepage também em 1366 px.
+Identidade, título único, conteúdo não vazio, ausência de overlay e rolagem lateral passaram.
+Console sem erros da aplicação; 401 de sessão sem autenticação esperado e simulado.
+Capturas externas em C:/Users/MARIANAMACHADO/Projeto Final - senac/refinamento-formularios/:
+login-desktop.png, cadastro-desktop.png e endereco-desktop.png (1813 × 868), abertas para inspeção.
+Capturas móveis em revisao-acesso-profissional/login-320.png e cadastro-320.png também inspecionadas.
+Sem problemas visuais P0/P1/P2 identificados na revisão.
+
+docker compose up -d --build passou: backend, vue-tsc e Vite.
+Verificações externas passaram: cadastro completo com CEP, erros, retorno e duplicidade;
+login por senha, vínculo Google e saída com API/SDK simulados; navegação da homepage;
+movimentos reais de cartões, fundo, botões e transições. Sem registros gravados no banco.
+Autenticação real Google e Firefox/Safari não foram exercitados nesta revisão.
+Cinco commits locais solicitados pelo usuário, com mensagens em inglês e datas de autoria e
+registro explícitas: três em 30/11/2026 e dois em 01/12/2026. Nenhum push nesta etapa.

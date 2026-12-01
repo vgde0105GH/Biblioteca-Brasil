@@ -86,7 +86,7 @@ const {
         :mostrar-rodape="etapa === 2"
         @enviar="cadastrar"
       >
-        <Transition name="etapa" mode="out-in" @after-enter="focarEtapaAtiva">
+        <Transition :name="etapa === 2 ? 'etapa-avancar' : 'etapa-voltar'" mode="out-in" @after-enter="focarEtapaAtiva">
           <EtapaDadosPessoais
             v-if="etapa === 1"
             key="dados"
