@@ -31,7 +31,7 @@ localhost:3000        localhost:8080         (online, fora do Docker)
   `*.entity.ts` (tabela), `*.dto.ts` (dados enviados pelo cliente), `*.service.ts` (acesso ao banco via `Repository` do TypeORM),
   `*.controller.ts` (rotas) e `*.module.ts`. O módulo é importado em `src/app.module.ts`.
 - **TypeORM com `synchronize: false`**: as tabelas já existem no alwaysdata e o TypeORM
-  nunca as altera. Tabela nova = executar o SQL manualmente no DBeaver. Nesta etapa, a aplicação usa usuarios e sessoes_usuarios para cadastro e login.
+  nunca as altera. Tabela nova = executar o SQL manualmente no DBeaver. Nesta etapa, a aplicação usa usuarios e sessoes_usuarios para cadastro e login. O Google, quando ativado, usa também vinculos_google, criada pelo SQL manual.
 - **Banco**: chega pelas variáveis `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
   (do `.env`, via `env_file` do compose), lidas em `src/app.module.ts`. Sem elas a API não
   sobe. O formato está em `.env.example`.
@@ -67,7 +67,7 @@ localhost:3000        localhost:8080         (online, fora do Docker)
 
 ## Etapa atual da interface
 
-- O frontend contém cadastro e login, solicitados pelo usuário.
-- A página inicial e os caminhos antigos redirecionam para /cadastro.
-- Cadastro e login estão autorizados. Não recriar livros ou retiradas sem solicitação.
+- O frontend contém tela inicial, cadastro e login, solicitados pelo usuário.
+- A tela inicial fica em /. Seus botões abrem /login e /cadastro. Caminhos desconhecidos voltam ao início.
+- Tela inicial, cadastro e login estão autorizados. Não recriar livros ou retiradas sem solicitação.
 - Manter node_modules local para o VS Code reconhecer imports e tipos; não incluir no Git.

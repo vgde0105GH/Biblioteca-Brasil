@@ -1,6 +1,6 @@
 # Biblioteca Brasil — Cadastro de usuários
 
-Esta etapa contém cadastro de leitores, com dados pessoais e endereço, e login.
+Esta etapa contém tela inicial, cadastro de leitores com dados pessoais e endereço, e login.
 O frontend usa Vue 3, TypeScript e Axios; a API usa NestJS 11, TypeORM e mysql2.
 Livros e retiradas continuam fora desta etapa. O login usa sessões por cookie HttpOnly.
 
@@ -12,7 +12,9 @@ Abra o Docker Desktop e execute na raiz:
 docker compose up --build
 ```
 
-Tela: http://localhost:3000/cadastro
+Início: http://localhost:3000
+Cadastro: http://localhost:3000/cadastro
+Login: http://localhost:3000/login
 API: http://localhost:8080/api
 Swagger: http://localhost:8080/api/docs
 
@@ -41,7 +43,7 @@ Primeiro nome e sobrenome são enviados juntos em nome. A confirmação da senha
 
 - backend/src/usuarios/: entidade, DTO, validação, service, controller e module.
 - backend/banco/: criação da tabela e atualização de endereço para bancos antigos.
-- frontend/src/views/: CadastroUsuario.vue e AcessoUsuario.vue contêm as telas.
+- frontend/src/views/: InicioBiblioteca.vue, CadastroUsuario.vue e AcessoUsuario.vue contêm as telas.
 - frontend/src/composables/: usarCadastroUsuario.ts controla etapas e envio; usarEnderecoCadastro.ts controla consulta de CEP e correção dos erros de endereço.
 - frontend/src/interfaces/cadastro-usuario.interface.ts: tipos dos dados e erros.
 - frontend/src/assets/: estrutura-conta.css (página e banner), formulario-conta.css (cartões e etapas), campos-conta.css (inputs e erros), botoes-conta.css (ações) e animacoes-conta.css (movimentos).
@@ -49,7 +51,17 @@ Primeiro nome e sobrenome são enviados juntos em nome. A confirmação da senha
 - frontend/src/components/cadastro/: EtapaDadosPessoais.vue e EtapaEndereco.vue, com os campos de cada etapa.
 - frontend/src/services/api.ts: chamadas HTTP do cadastro, CEP, login e sessão.
 - frontend/src/validacoes/: máscaras e validações.
-- docs/: referências das aulas, sem código usado pela aplicação.
+- docs/: referências das aulas e instruções de configuração, incluindo o acesso Google.
+
+## Navegação do site
+
+| Caminho | Tela |
+|---|---|
+| / | Início com opções Entrar e Cadastrar |
+| /login | Acesso à conta |
+| /cadastro | Cadastro em duas etapas |
+
+A marca e o link Voltar para o início retornam à página inicial.
 
 ## Rotas
 
@@ -60,6 +72,9 @@ Primeiro nome e sobrenome são enviados juntos em nome. A confirmação da senha
 | POST | /api/usuarios/sessao | Entrar |
 | GET | /api/usuarios/sessao | Consultar sessão |
 | DELETE | /api/usuarios/sessao | Sair |
+| GET | /api/usuarios/google/configuracao | Configuração pública do Google |
+| POST | /api/usuarios/google/sessao | Entrar com Google conectado |
+| POST | /api/usuarios/google/vinculo | Conectar Google após autenticar |
 | GET | /api/docs | Documentação Swagger |
 
 Exemplos: backend/usuarios.http.
@@ -79,7 +94,7 @@ O preenchimento manual continua disponível.
 
 Bandeira em frontend/src/assets/bandeira-brasil.svg, armazenada localmente.
 Fonte: https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg (domínio público).
-A imagem inteira é exibida sem cortes, como parte do banner superior.
+A bandeira SVG inteira é usada junto da marca no celular. No desktop, o fundo ilustrado traz a bandeira em tecido, conforme a referência.
 As animações de entrada rodam uma vez ao carregar a página; transições continuam
 nas interações. Não há botão de pausa nem animações contínuas.
 ## Login adicionado
@@ -94,3 +109,19 @@ somente como hash, com validade de 24 horas. O logout encerra a sessão.
 Foram removidos os textos fixos sobre senha e CPF/telefone da tela.
 A senha curta mostra o campo vermelho e a mensagem enquanto estiver inválida.
 A reorganização dos arquivos não altera as tabelas nem exige executar SQL novamente no DBeaver.
+
+## Novo acesso e Google
+
+Cadastro e login compartilham o novo layout responsivo, com imagem da biblioteca e identidade brasileira.
+Os campos e as duas etapas do cadastro foram mantidos.
+A integração Google usa uma tabela separada, criada manualmente pelo script backend/banco/vinculos-google.sql.
+Para ativar o botão e conectar uma conta existente, siga [ativar acesso Google](docs/ativar-acesso-google.md).
+Sem GOOGLE_CLIENT_ID, o acesso normal por senha continua disponível e o botão informa a indisponibilidade.
+
+## Tipografia e composição do acesso
+
+A revisão usa a fonte Inter variável, armazenada localmente com sua licença OFL em frontend/public/fontes/.
+Fonte original: https://github.com/google/fonts/tree/main/ofl/inter.
+O fundo brasileiro foi gerado especificamente para esta tela e fica em frontend/src/assets/fundo-biblioteca-brasil.png.
+A composição acompanha a referência: marca branca, apresentação em verde e cartão de acesso branco.
+Os campos, etapas e fluxo de autenticação foram preservados.
