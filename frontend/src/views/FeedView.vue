@@ -1,3 +1,4 @@
+
 <template>
   <div class="feed">
     <Sidebar />
@@ -24,6 +25,12 @@
         </p>
       </section>
     </main>
+
+    <LivroDetalhes
+      v-if="livroSelecionado"
+      :livro="livroSelecionado"
+      @fechar="fecharDetalhes"
+    />
   </div>
 </template>
 
@@ -34,8 +41,10 @@ import Sidebar from '../../components/Sidebar.vue'
 import Header from '../../components/Header.vue'
 import SearchBar from '../../components/SearchBar.vue'
 import BookCard from '../../components/BookCard.vue'
+import LivroDetalhes from '../../components/LivroDetalhes.vue'
 
 const pesquisa = ref('')
+const livroSelecionado = ref(null)
 
 const livros = ref([
   {
@@ -81,7 +90,11 @@ const livrosFiltrados = computed(() => {
 })
 
 function verDetalhes(livro) {
-  alert(`Livro selecionado: ${livro.titulo}`)
+  livroSelecionado.value = livro
+}
+
+function fecharDetalhes() {
+  livroSelecionado.value = null
 }
 </script>
 

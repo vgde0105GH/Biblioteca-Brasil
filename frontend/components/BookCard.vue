@@ -1,5 +1,13 @@
+
 <template>
-  <article class="book-card">
+  <article
+    class="book-card"
+    @click="abrirDetalhes"
+    role="button"
+    tabindex="0"
+    @keydown.enter="abrirDetalhes"
+    @keydown.space.prevent="abrirDetalhes"
+  >
     <img
       :src="livro.capa"
       :alt="`Capa do livro ${livro.titulo}`"
@@ -15,7 +23,7 @@
         {{ livro.genero }}
       </span>
 
-      <button @click="$emit('detalhes', livro)">
+      <button @click.stop="abrirDetalhes">
         Ver detalhes
       </button>
     </div>
@@ -23,14 +31,18 @@
 </template>
 
 <script setup>
-defineProps({
+const props = defineProps({
   livro: {
     type: Object,
     required: true
   }
 })
 
-defineEmits(['detalhes'])
+const emit = defineEmits(['detalhes'])
+
+function abrirDetalhes() {
+  emit('detalhes', props.livro)
+}
 </script>
 
 <style scoped>
@@ -41,6 +53,7 @@ defineEmits(['detalhes'])
   background: white;
   border-radius: 12px;
   box-shadow: 0 3px 10px #00000012;
+  cursor: pointer;
 }
 
 .book-cover {
