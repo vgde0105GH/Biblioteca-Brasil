@@ -85,10 +85,7 @@ function cadastrarLivro() {
           Cadastrar Livros
         </button>
 
-        <button class="opcao">
-          <span>⌕</span>
-          Pesquisar Livros
-        </button>
+        
       </nav>
 
       <button class="sair">
@@ -101,7 +98,7 @@ function cadastrarLivro() {
       <section class="formulario">
 
         <h2 class="titulo-formulario">
-          CADASTRO DE LIVROS ▤
+          CADASTRO DE LIVROS 
         </h2>
 
         <div class="icone-grande">📚</div>
