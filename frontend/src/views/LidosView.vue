@@ -51,6 +51,9 @@ onMounted(() => {
           ✓ Livros Lidos
         </RouterLink>
       </nav>
+      <RouterLink to="/agendados" class="opcao">
+  ▦ Livros Agendados
+</RouterLink>
 
       <RouterLink to="/" class="sair">
         ⇥ Sair

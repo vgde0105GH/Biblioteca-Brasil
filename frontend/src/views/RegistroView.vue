@@ -93,6 +93,9 @@ function cadastrarLivro() {
           Livros Lidos
         </RouterLink>
       </nav>
+      <RouterLink to="/agendados" class="opcao">
+  ▦ Livros Agendados
+</RouterLink>
 
       <button class="sair">
         <span>⇥</span>
