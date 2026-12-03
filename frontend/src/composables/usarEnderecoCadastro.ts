@@ -5,7 +5,11 @@ import type {
   ErrosCadastro,
 } from "@/interfaces/cadastro-usuario.interface";
 import { consultarCep, ErroApi } from "@/services/api";
-import { formatarCep, soDigitos, validarEndereco } from "@/validacoes/cadastro.validacao";
+import {
+  formatarCep,
+  soDigitos,
+  validarEndereco,
+} from "@/validacoes/cadastro.validacao";
 
 const camposEndereco = [
   "cep",
@@ -17,7 +21,10 @@ const camposEndereco = [
   "estado",
 ] as const;
 
-export function usarEnderecoCadastro(dados: CadastroUsuario, erros: Ref<ErrosCadastro>) {
+export function usarEnderecoCadastro(
+  dados: CadastroUsuario,
+  erros: Ref<ErrosCadastro>,
+) {
   const mensagemCep = ref("");
   const buscandoCep = ref(false);
   const cepConsultado = ref("");

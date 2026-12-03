@@ -8,4 +8,8 @@ export function lerTokenSessao(requisicao: Request): string {
   return /^[a-f0-9]{64}$/.test(token) ? token : "";
 }
 
-export const opcoesCookie = { httpOnly: true, sameSite: "strict", path: "/api" } as const;
+export const opcoesCookie = {
+  httpOnly: true,
+  sameSite: "strict",
+  path: "/api",
+} as const;

@@ -1,0 +1,155 @@
+.informacoes-bibliotecas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 96px max(24px, calc((100vw - 1480px) / 2)) 64px;
+  color: #fff;
+}
+.lista-bibliotecas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.resumo-biblioteca {
+  min-width: 0;
+}
+.resumo-biblioteca + .resumo-biblioteca {
+  border-left: 1px solid #ffffff30;
+}
+.quadro-biblioteca {
+  padding: 0 clamp(24px, 3vw, 52px);
+  text-align: center;
+}
+.sequencia-biblioteca {
+  display: block;
+  margin-bottom: 28px;
+  color: var(--dourado);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 1.5px;
+}
+.titulo-cena {
+  margin: 0;
+  font-weight: 500;
+}
+.tipo-biblioteca {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.nome-biblioteca {
+  display: block;
+  color: var(--dourado);
+  font-size: clamp(28px, 2.2vw, 36px);
+  line-height: 1.25;
+  letter-spacing: -1.2px;
+}
+.historia-biblioteca {
+  margin-top: 26px;
+}
+.historia-biblioteca p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.texto-acervo {
+  font-size: 18px;
+  line-height: 1.8;
+  letter-spacing: -0.2px;
+}
+.historia-biblioteca .texto-equipe {
+  margin-top: 22px;
+  color: #dde8e1;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.rodape-bibliotecas {
+  margin-top: 64px;
+  text-align: center;
+}
+.pagina-inicio .voltar-ao-topo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  color: #fff;
+  font-size: 13px;
+}
+.voltar-ao-topo svg {
+  transition: transform 220ms;
+}
+.voltar-ao-topo:hover svg {
+  transform: translateY(-4px);
+}
+.animacao-preparada
+  :is(.sequencia-biblioteca, .titulo-cena, .texto-acervo, .texto-equipe) {
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--atraso, 0ms);
+}
+.animacao-preparada:not(.biblioteca-visivel):not(:focus-within)
+  :is(.sequencia-biblioteca, .titulo-cena, .texto-acervo, .texto-equipe) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.biblioteca-visivel .titulo-cena {
+  transition-delay: calc(var(--atraso, 0ms) + 80ms);
+}
+.biblioteca-visivel .texto-acervo {
+  transition-delay: calc(var(--atraso, 0ms) + 160ms);
+}
+.biblioteca-visivel .texto-equipe {
+  transition-delay: calc(var(--atraso, 0ms) + 240ms);
+}
+@media (max-width: 899px) {
+  .informacoes-bibliotecas {
+    padding-block: 72px 48px;
+  }
+  .lista-bibliotecas {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .quadro-biblioteca {
+    padding: 36px 0;
+  }
+  .resumo-biblioteca + .resumo-biblioteca {
+    border-left: 0;
+    border-top: 1px solid #ffffff30;
+  }
+  .sequencia-biblioteca {
+    margin-bottom: 18px;
+  }
+  .nome-biblioteca {
+    font-size: 34px;
+  }
+  .historia-biblioteca {
+    margin-top: 22px;
+  }
+  .texto-acervo {
+    font-size: 18px;
+  }
+  .rodape-bibliotecas {
+    margin-top: 32px;
+  }
+  .animacao-preparada
+    :is(.sequencia-biblioteca, .titulo-cena, .texto-acervo, .texto-equipe) {
+    --atraso: 0ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .resumo-biblioteca
+    :is(.sequencia-biblioteca, .titulo-cena, .texto-acervo, .texto-equipe) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .voltar-ao-topo svg {
+    transition: none;
+  }
+}
