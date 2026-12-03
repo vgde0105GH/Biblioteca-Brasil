@@ -149,3 +149,32 @@ não criar tabelas separadas para Devs, Admins ou Funcionários.
 Para visualizar os registros, execute backend/banco/consultar-usuarios.sql no DBeaver,
 na mesma conexão da API. Após concluir o cadastro, execute a consulta novamente ou atualize
 a aba Dados. Veja [cadastro no DBeaver](docs/cadastro-no-dbeaver.md).
+
+## Bibliotecas na página inicial
+
+Abaixo da abertura, a página apresenta Porto Alegre, Santa Cruz e Curitiba com os números
+fornecidos pelo usuário. Os dados ficam em frontend/src/dados/bibliotecas.ts e são informações
+institucionais; não representam uma consulta às contas cadastradas no sistema.
+
+InformacoesBibliotecas.vue organiza a seção e ResumoBiblioteca.vue apresenta cada unidade.
+usarAnimacaoBiblioteca.ts usa IntersectionObserver para revelar o título e os parágrafos de
+cada unidade uma vez, com pequenos intervalos. As três bibliotecas ficam lado a lado no computador e em uma coluna em telas estreitas, sem contagem,
+palavras apagadas ou cenas presas à tela. usarCenarioInicio.ts mantém o fundo contínuo e
+ajusta a sombra para leitura. O movimento reduzido mostra todos os textos diretamente.
+Não há nova dependência, endpoint ou tabela nesta etapa.
+
+Para testar, abra http://localhost:3000 e role para baixo, ou clique em Conheça as bibliotecas.
+Confira as três unidades e use Voltar ao topo. Login e cadastro continuam nos botões da abertura.
+
+## Conferir formatação
+
+O código usa Prettier 3.10.1 com configuração única na raiz. No PowerShell, na pasta
+do projeto, confira sem instalar pacotes no computador:
+
+```powershell
+docker run --rm --mount "type=bind,source=${PWD},target=/projeto,readonly" -w /projeto node:24-alpine npx --yes prettier@3.10.1 --check . --ignore-unknown
+```
+
+Para corrigir a formatação, retire o trecho ,readonly do mount e troque --check por --write.
+O Prettier organiza espaços e quebras de linha; não verifica segurança nem permissões.
+Arquivos de lock, node_modules e dist são gerados e não devem ser divididos à mão.

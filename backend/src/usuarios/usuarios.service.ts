@@ -80,7 +80,11 @@ export class UsuariosService {
     }
   }
 
-  async entrar(dados: LoginUsuarioDto, tokenAnterior: string, perfilExigido?: PerfilConta) {
+  async entrar(
+    dados: LoginUsuarioDto,
+    tokenAnterior: string,
+    perfilExigido?: PerfilConta,
+  ) {
     const email =
       typeof dados?.email === "string" ? dados.email.trim().toLowerCase() : "";
     const senha = typeof dados?.senha === "string" ? dados.senha : "";
@@ -103,11 +107,16 @@ export class UsuariosService {
       throw new UnauthorizedException("E-mail ou senha inválidos.");
     }
     if (perfilExigido && obterPerfil(usuario.categoria) !== perfilExigido)
-      throw new ForbiddenException("Esta conta não tem acesso de desenvolvedor.");
+      throw new ForbiddenException(
+        "Esta conta não tem acesso de desenvolvedor.",
+      );
     return this.criarSessao(usuario, tokenAnterior);
   }
 
-  async criarSessao(usuario: Pick<Usuario, "id" | "nome" | "categoria">, tokenAnterior: string) {
+  async criarSessao(
+    usuario: Pick<Usuario, "id" | "nome" | "categoria">,
+    tokenAnterior: string,
+  ) {
     const token = randomBytes(32).toString("hex");
     await this.sessoes.delete({ expiraEm: LessThanOrEqual(new Date()) });
     await this.sessoes.manager.transaction(async (gerenciador) => {
@@ -120,7 +129,11 @@ export class UsuariosService {
         expiraEm: new Date(Date.now() + DURACAO_SESSAO_MS),
       });
     });
-    return { token, nome: usuario.nome, perfil: obterPerfil(usuario.categoria) };
+    return {
+      token,
+      nome: usuario.nome,
+      perfil: obterPerfil(usuario.categoria),
+    };
   }
 
   async obterUsuarioDaSessao(token: string) {
@@ -131,7 +144,10 @@ export class UsuariosService {
         expiraEm: MoreThan(new Date()),
       },
       relations: { usuario: true },
-      select: { tokenHash: true, usuario: { id: true, nome: true, categoria: true } },
+      select: {
+        tokenHash: true,
+        usuario: { id: true, nome: true, categoria: true },
+      },
     });
     if (!sessao) throw new UnauthorizedException();
     return sessao.usuario;

@@ -21,7 +21,10 @@
   font-size: 17px;
   line-height: 1.5;
   font-weight: 400;
-  transition: border-color 220ms, box-shadow 220ms, background-color 220ms;
+  transition:
+    border-color 220ms,
+    box-shadow 220ms,
+    background-color 220ms;
 }
 .campo-conta input::placeholder {
   color: var(--suave);
@@ -59,7 +62,8 @@
 .campo-conta .erro-campo {
   color: var(--erro);
 }
-.controle-senha, .campo-com-icone {
+.controle-senha,
+.campo-com-icone {
   position: relative;
 }
 .campo-com-icone > svg {
@@ -128,8 +132,12 @@
   box-shadow: 0 0 0 1000px var(--superficie) inset;
 }
 .campo-conta input:is(:autofill, :-webkit-autofill):focus {
-  box-shadow: 0 0 0 1000px var(--superficie) inset, 0 0 0 3px #00603c14;
+  box-shadow:
+    0 0 0 1000px var(--superficie) inset,
+    0 0 0 3px #00603c14;
 }
 .campo-conta input:is(:autofill, :-webkit-autofill)[aria-invalid="true"]:focus {
-  box-shadow: 0 0 0 1000px var(--superficie) inset, 0 0 0 3px #ac293e14;
+  box-shadow:
+    0 0 0 1000px var(--superficie) inset,
+    0 0 0 3px #ac293e14;
 }

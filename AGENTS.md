@@ -87,3 +87,21 @@ localhost:3000        localhost:8080         (online, fora do Docker)
 - Acesso Dev em /dev/login e área protegida em /dev. Instruções em docs/perfis-e-acesso-dev.md.
 
 - O acesso é somente por e-mail e senha. O login com Google foi removido a pedido do usuário; não reintroduzir sem solicitação.
+
+## Informações institucionais na página inicial
+
+- A página inicial exibe as bibliotecas Porto Alegre, Santa Cruz e Curitiba abaixo da abertura, com animações ao rolar.
+- Os números foram fornecidos pelo usuário e ficam em frontend/src/dados/bibliotecas.ts. Não substituí-los pela contagem de contas do sistema.
+- Esta seção é informativa; não autoriza recriar módulos de livros ou retiradas nem novas tabelas.
+- Respeitar movimento reduzido e manter todos os valores legíveis para leitores de tela.
+
+- Na apresentação das bibliotecas, manter o fundo verde ilustrado contínuo do início. O usuário rejeitou a seção branca; usar cenas com movimento ligado à rolagem, sem capturar roda do mouse ou impedir rolagem natural.
+
+- Apresentar o acervo e a equipe de cada unidade em dois parágrafos curtos, com as três unidades lado a lado no computador, centralizadas e com entrada suave por bloco ao aparecer na rolagem. Em telas estreitas, adaptar para uma coluna legível. Não apagar palavras isoladas nem prender a tela com sticky. Preservar todos os números fornecidos, sem contadores ou painéis de indicadores.
+
+## Formatação do código
+
+- Usar a configuração .prettierrc.json da raiz: 2 espaços, aspas duplas e largura de referência de 80 caracteres.
+- Executar Prettier 3.10.1 pelo Docker. A .prettierignore exclui .env, dependências, builds, arquivos de lock, documentação e imagens.
+- Não compactar código nem dividir arquivos sem uma responsabilidade clara apenas para diminuir linhas.
+- Formatação não altera a autenticação: atualmente são sessões opacas por cookie, não JWT. Não afirmar conformidade com JWT sem implementação e verificação próprias.
