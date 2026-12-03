@@ -1,6 +1,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { RouterLink } from 'vue-router'
 
 const livro = ref({
   codigo: '',
@@ -63,7 +64,9 @@ function cadastrarLivro() {
 <template>
   <div class="pagina">
 
+    <!-- MENU LATERAL -->
     <aside class="menu">
+
       <div class="logo">
         <span class="icone-livro">📖</span>
         <h2>Biblioteca<br>Brasil</h2>
@@ -85,27 +88,35 @@ function cadastrarLivro() {
           Cadastrar Livros
         </button>
 
-        
+        <RouterLink to="/lidos" class="opcao">
+          <span>✓</span>
+          Livros Lidos
+        </RouterLink>
       </nav>
 
       <button class="sair">
         <span>⇥</span>
         Sair
       </button>
+
     </aside>
 
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="conteudo">
+
       <section class="formulario">
 
         <h2 class="titulo-formulario">
-          CADASTRO DE LIVROS 
+          CADASTRO DE LIVROS
         </h2>
 
         <div class="icone-grande">📚</div>
 
         <form @submit.prevent="cadastrarLivro">
 
+          <!-- CÓDIGO, PRATELEIRA E ESTANTE -->
           <div class="linha tres-colunas">
+
             <div class="campo">
               <label>*Código do livro</label>
               <input
@@ -133,8 +144,10 @@ function cadastrarLivro() {
                 placeholder="OPCIONAL"
               >
             </div>
+
           </div>
 
+          <!-- TÍTULO -->
           <div class="campo campo-titulo">
             <label>*Título do Livro</label>
             <input
@@ -144,7 +157,9 @@ function cadastrarLivro() {
             >
           </div>
 
+          <!-- ANO E AUTOR -->
           <div class="linha duas-colunas">
+
             <div class="campo">
               <label>*Ano</label>
               <input
@@ -164,9 +179,12 @@ function cadastrarLivro() {
                 required
               >
             </div>
+
           </div>
 
+          <!-- EDITORA E CLASSIFICAÇÃO -->
           <div class="linha duas-colunas">
+
             <div class="campo">
               <label>*Editora</label>
               <input
@@ -184,8 +202,10 @@ function cadastrarLivro() {
                 required
               >
             </div>
+
           </div>
 
+          <!-- OBSERVAÇÕES -->
           <div class="campo observacoes">
             <label>Observações</label>
             <textarea
@@ -194,7 +214,9 @@ function cadastrarLivro() {
             ></textarea>
           </div>
 
+          <!-- DATA E BOTÃO -->
           <div class="linha final-formulario">
+
             <div class="campo data">
               <label>Data do Cadastro</label>
               <input
@@ -206,12 +228,13 @@ function cadastrarLivro() {
             <button type="submit" class="botao-cadastrar">
               Cadastrar <span>▣</span>
             </button>
+
           </div>
 
         </form>
       </section>
-    </main>
 
+    </main>
   </div>
 </template>
 
@@ -274,6 +297,12 @@ function cadastrarLivro() {
   text-align: left;
   padding: 10px 17px;
   cursor: pointer;
+
+  /* Estilo dos links e botões */
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
 }
 
 .opcao span {
@@ -286,6 +315,10 @@ function cadastrarLivro() {
   color: #76520b;
   border: 2px solid #dcae22;
   box-shadow: 0 0 0 2px #80631d;
+}
+
+.opcao:hover:not(.ativo) {
+  background: #23804b;
 }
 
 .sair {
