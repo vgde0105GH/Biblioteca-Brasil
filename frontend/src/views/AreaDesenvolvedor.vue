@@ -11,9 +11,18 @@ const conta = ref<ContaAutenticada | null>(null);
 const mensagem = ref("");
 const enviando = ref(false);
 onMounted(async () => {
-  try { conta.value = await consultarSessaoDev(); }
-  catch (erro) {
-    await roteador.replace({ name: "login-dev", query: { motivo: erro instanceof ErroApi && [401, 403].includes(erro.status) ? "restrito" : "indisponivel" } });
+  try {
+    conta.value = await consultarSessaoDev();
+  } catch (erro) {
+    await roteador.replace({
+      name: "login-dev",
+      query: {
+        motivo:
+          erro instanceof ErroApi && [401, 403].includes(erro.status)
+            ? "restrito"
+            : "indisponivel",
+      },
+    });
   }
 });
 async function sair() {
@@ -22,8 +31,11 @@ async function sair() {
     await sairDaConta();
     conta.value = null;
     await roteador.replace({ name: "login-dev" });
-  } catch { mensagem.value = "Não foi possível sair. Tente novamente."; }
-  finally { enviando.value = false; }
+  } catch {
+    mensagem.value = "Não foi possível sair. Tente novamente.";
+  } finally {
+    enviando.value = false;
+  }
 }
 </script>
 
@@ -34,12 +46,23 @@ async function sair() {
         <h1 id="titulo-dev">Área do desenvolvedor</h1>
         <p class="subtitulo-formulario">Biblioteca Brasil</p>
       </header>
-      <p v-if="!conta" class="estado-login" role="status">Confirmando seu acesso…</p>
+      <p v-if="!conta" class="estado-login" role="status">
+        Confirmando seu acesso…
+      </p>
       <div v-else class="conta-conectada">
-        <CircleCheck class="icone-sucesso" :size="48" :stroke-width="1.4" aria-hidden="true" />
-        <p class="estado-login" role="status">Olá, {{ conta.nome }}. Seu acesso Dev está confirmado.</p>
+        <CircleCheck
+          class="icone-sucesso"
+          :size="48"
+          :stroke-width="1.4"
+          aria-hidden="true"
+        />
+        <p class="estado-login" role="status">
+          Olá, {{ conta.nome }}. Seu acesso Dev está confirmado.
+        </p>
         <p v-if="mensagem" class="aviso-conta" role="alert">{{ mensagem }}</p>
-        <button class="acao-conta" :disabled="enviando" @click="sair">{{ enviando ? "Saindo…" : "Sair da conta" }}</button>
+        <button class="acao-conta" :disabled="enviando" @click="sair">
+          {{ enviando ? "Saindo…" : "Sair da conta" }}
+        </button>
       </div>
     </section>
   </LayoutConta>

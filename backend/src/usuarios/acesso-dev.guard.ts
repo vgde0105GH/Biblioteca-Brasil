@@ -1,4 +1,9 @@
-import { CanActivate, ExecutionContext, ForbiddenException, Injectable } from "@nestjs/common";
+import {
+  CanActivate,
+  ExecutionContext,
+  ForbiddenException,
+  Injectable,
+} from "@nestjs/common";
 import type { Request } from "express";
 import { lerTokenSessao } from "./cookie-sessao";
 import { PerfilConta } from "./perfil-conta";
@@ -17,7 +22,9 @@ export class AcessoDevGuard implements CanActivate {
     const requisicao = contexto.switchToHttp().getRequest<RequisicaoDev>();
     const conta = await this.contas.consultarSessao(lerTokenSessao(requisicao));
     if (conta.perfil !== PerfilConta.Dev)
-      throw new ForbiddenException("Esta área é exclusiva para desenvolvedores.");
+      throw new ForbiddenException(
+        "Esta área é exclusiva para desenvolvedores.",
+      );
     requisicao.contaDev = conta;
     return true;
   }

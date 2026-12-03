@@ -13,7 +13,11 @@ const rota = useRoute();
     <main id="inicio" class="conteudo-cadastro">
       <header class="cabecalho-acesso"><MarcaBiblioteca /></header>
       <div class="area-formulario">
-        <RouterLink v-if="rota.name !== 'inicio'" class="voltar-inicio" :to="{ name: 'inicio' }">
+        <RouterLink
+          v-if="rota.name !== 'inicio'"
+          class="voltar-inicio"
+          :to="{ name: 'inicio' }"
+        >
           <ArrowLeft :size="16" aria-hidden="true" /> Voltar para o início
         </RouterLink>
         <slot />

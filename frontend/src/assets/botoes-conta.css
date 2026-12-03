@@ -40,7 +40,10 @@
   background: var(--superficie);
   color: var(--verde) !important;
   font-size: 16px;
-  transition: background-color 180ms, border-color 180ms, transform 180ms;
+  transition:
+    background-color 180ms,
+    border-color 180ms,
+    transform 180ms;
 }
 .acao-secundaria:hover {
   background: var(--superficie-suave);
@@ -68,7 +71,8 @@
   flex-shrink: 0;
   transition: transform 220ms;
 }
-.acao-cep:hover:not(:disabled), .botao-voltar:hover {
+.acao-cep:hover:not(:disabled),
+.botao-voltar:hover {
   background: #e7f0e9;
   border-color: #9db9a7;
 }
@@ -85,7 +89,9 @@
   color: var(--verde) !important;
   font-size: inherit;
   font-weight: 600;
-  transition: border-color 180ms, color 180ms;
+  transition:
+    border-color 180ms,
+    color 180ms;
 }
 .botao-login:hover {
   color: var(--verde-escuro) !important;
