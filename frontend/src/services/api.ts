@@ -91,6 +91,12 @@ export const sairDaConta = () =>
   pedir("/api/usuarios/sessao", { method: "DELETE", withCredentials: true });
 
 export const entrarComoDev = (dados: { email: string; senha: string }) =>
-  pedir<ContaAutenticada>("/api/desenvolvedores/sessao", { method: "POST", data: dados, withCredentials: true });
+  pedir<ContaAutenticada>("/api/desenvolvedores/sessao", {
+    method: "POST",
+    data: dados,
+    withCredentials: true,
+  });
 export const consultarSessaoDev = () =>
-  pedir<ContaAutenticada>("/api/desenvolvedores/sessao", { withCredentials: true });
+  pedir<ContaAutenticada>("/api/desenvolvedores/sessao", {
+    withCredentials: true,
+  });

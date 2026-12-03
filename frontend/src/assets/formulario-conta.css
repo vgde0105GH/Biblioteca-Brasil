@@ -10,7 +10,9 @@
   background: var(--superficie);
   border: 1px solid #e4ece7;
   border-radius: 24px;
-  box-shadow: 0 24px 70px #00251c38, 0 3px 12px #002d2014;
+  box-shadow:
+    0 24px 70px #00251c38,
+    0 3px 12px #002d2014;
 }
 .cartao-cadastro::before {
   content: "";
@@ -73,11 +75,15 @@
   border-radius: 12px;
   background: var(--superficie);
   font-size: 13px;
-  transition: border-color 240ms, background-color 240ms, color 240ms;
+  transition:
+    border-color 240ms,
+    background-color 240ms,
+    color 240ms;
   line-height: 1.5;
   color: var(--suave);
 }
-.progresso-cadastro li.etapa-ativa, .progresso-cadastro li.etapa-concluida {
+.progresso-cadastro li.etapa-ativa,
+.progresso-cadastro li.etapa-concluida {
   border-color: var(--verde);
   color: var(--verde);
   background: #edf6f0;
@@ -206,7 +212,8 @@
   }
 }
 @media (max-width: 480px) {
-  .cartao-cadastro, .cartao-registro {
+  .cartao-cadastro,
+  .cartao-registro {
     padding: 28px 22px;
     border-radius: 16px;
   }
@@ -258,7 +265,10 @@
   color: var(--suave);
   font-size: 11px;
   font-weight: 600;
-  transition: color 240ms, border-color 240ms, background-color 240ms;
+  transition:
+    color 240ms,
+    border-color 240ms,
+    background-color 240ms;
 }
 .progresso-cadastro li:is(.etapa-ativa, .etapa-concluida) > span:first-child {
   border-color: var(--verde);

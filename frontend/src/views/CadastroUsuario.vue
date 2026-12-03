@@ -34,7 +34,12 @@ const {
       class="cartao-cadastro sucesso-cadastro"
       aria-labelledby="titulo-sucesso"
     >
-      <CircleCheck class="icone-sucesso" :size="52" :stroke-width="1.4" aria-hidden="true" />
+      <CircleCheck
+        class="icone-sucesso"
+        :size="52"
+        :stroke-width="1.4"
+        aria-hidden="true"
+      />
       <h1 id="titulo-sucesso" ref="tituloSucesso" tabindex="-1">
         Que bom ter você por aqui!
       </h1>
@@ -86,7 +91,11 @@ const {
         :mostrar-rodape="etapa === 2"
         @enviar="cadastrar"
       >
-        <Transition :name="etapa === 2 ? 'etapa-avancar' : 'etapa-voltar'" mode="out-in" @after-enter="focarEtapaAtiva">
+        <Transition
+          :name="etapa === 2 ? 'etapa-avancar' : 'etapa-voltar'"
+          mode="out-in"
+          @after-enter="focarEtapaAtiva"
+        >
           <EtapaDadosPessoais
             v-if="etapa === 1"
             key="dados"

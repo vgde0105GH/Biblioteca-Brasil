@@ -13,23 +13,41 @@ const roteador = createRouter({
       name: "login",
       component: () => import("@/views/AcessoUsuario.vue"),
     },
-    { path: "/dev/login", name: "login-dev", component: () => import("@/views/AcessoDesenvolvedor.vue") },
     {
-      path: "/dev", name: "painel-dev", component: () => import("@/views/AreaDesenvolvedor.vue"),
+      path: "/dev/login",
+      name: "login-dev",
+      component: () => import("@/views/AcessoDesenvolvedor.vue"),
+    },
+    {
+      path: "/dev",
+      name: "painel-dev",
+      component: () => import("@/views/AreaDesenvolvedor.vue"),
       beforeEnter: async () => {
         try {
           const conta = await consultarSessaoDev();
           if (conta?.perfil === "dev") return true;
           return { name: "login-dev", query: { motivo: "restrito" } };
         } catch (erro) {
-          const motivo = erro instanceof ErroApi && [401, 403].includes(erro.status) ? "restrito" : "indisponivel";
+          const motivo =
+            erro instanceof ErroApi && [401, 403].includes(erro.status)
+              ? "restrito"
+              : "indisponivel";
           return { name: "login-dev", query: { motivo } };
         }
       },
     },
     { path: "/:caminho(.*)*", redirect: "/" },
   ],
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: (destino) =>
+    destino.hash
+      ? {
+          el: destino.hash,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "instant"
+            : "smooth",
+        }
+      : { top: 0 },
 });
 
 const titulos: Record<string, string> = {
@@ -41,6 +59,7 @@ const titulos: Record<string, string> = {
 };
 
 roteador.afterEach((rota) => {
-  document.title = (titulos[String(rota.name)] ?? "Início") + " | Biblioteca Brasil";
+  document.title =
+    (titulos[String(rota.name)] ?? "Início") + " | Biblioteca Brasil";
 });
 export default roteador;
