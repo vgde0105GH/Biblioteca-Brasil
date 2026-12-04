@@ -1,0 +1,108 @@
+.acao-conta,
+.acao-secundaria,
+.acao-cep,
+.botao-voltar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--raio-controle);
+  line-height: 1.5;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pagina-conta .acao-conta {
+  position: relative;
+  overflow: hidden;
+  min-height: 54px;
+  padding: 12px 20px;
+  border: 1px solid var(--verde);
+  background: var(--verde);
+  color: var(--superficie);
+  font-size: 16px;
+  box-shadow: 0 4px 12px #00603c1c;
+}
+.acoes-etapa .acao-conta,
+.rodape-formulario .acao-conta {
+  width: 100%;
+}
+.acao-conta:hover:not(:disabled) {
+  background: var(--verde-escuro);
+  border-color: var(--verde-escuro);
+}
+.acao-conta:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.acao-secundaria {
+  min-height: 54px;
+  padding: 12px 18px;
+  border: 1px solid var(--verde);
+  background: var(--superficie);
+  color: var(--verde) !important;
+  font-size: 16px;
+  transition:
+    background-color 180ms,
+    border-color 180ms,
+    transform 180ms;
+}
+.acao-secundaria:hover {
+  background: var(--superficie-suave);
+  border-color: var(--verde-escuro);
+}
+.acao-cep,
+.botao-voltar {
+  border: 1px solid var(--borda);
+  background: var(--superficie-suave);
+  color: var(--verde);
+  font-size: 14px;
+  gap: 7px;
+}
+.acao-cep {
+  min-height: 50px;
+  padding: 11px 14px;
+}
+.botao-voltar {
+  min-height: 44px;
+  padding: 9px 16px;
+}
+.botao-voltar svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 220ms;
+}
+.acao-cep:hover:not(:disabled),
+.botao-voltar:hover {
+  background: #e7f0e9;
+  border-color: #9db9a7;
+}
+.acao-cep:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.botao-login {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+  color: var(--verde) !important;
+  font-size: inherit;
+  font-weight: 600;
+  transition:
+    border-color 180ms,
+    color 180ms;
+}
+.botao-login:hover {
+  color: var(--verde-escuro) !important;
+  border-bottom-color: var(--verde);
+}
+.cartao-registro .acao-conta {
+  min-height: 50px;
+  font-size: 15px;
+}
+@media (max-width: 480px) {
+  .acao-cep {
+    padding-inline: 12px;
+  }
+}
