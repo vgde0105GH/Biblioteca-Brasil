@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
@@ -64,7 +63,7 @@ function cadastrarLivro() {
 <template>
   <div class="pagina">
 
-    <!-- MENU LATERAL -->
+    <!-- MENU LATERAL DIMINUÍDO -->
     <aside class="menu">
 
       <div class="logo">
@@ -73,38 +72,40 @@ function cadastrarLivro() {
       </div>
 
       <nav>
-        <button class="opcao">
+        <RouterLink to="/" class="opcao">
           <span>⌂</span>
           Página Inicial
-        </button>
+        </RouterLink>
 
-        <button class="opcao">
+        <RouterLink to="/livros" class="opcao">
           <span>▣</span>
           Todos os Livros
-        </button>
+        </RouterLink>
 
-        <button class="opcao ativo">
+        <RouterLink to="/registro" class="opcao ativo">
           <span>▤</span>
           Cadastrar Livros
-        </button>
+        </RouterLink>
 
         <RouterLink to="/lidos" class="opcao">
           <span>✓</span>
           Livros Lidos
         </RouterLink>
-      </nav>
-      <RouterLink to="/agendados" class="opcao">
-  ▦ Livros Agendados
-</RouterLink>
 
-      <button class="sair">
+        <RouterLink to="/agendados" class="opcao">
+          <span>▦</span>
+          Livros Agendados
+        </RouterLink>
+      </nav>
+
+      <RouterLink to="/" class="sair">
         <span>⇥</span>
         Sair
-      </button>
+      </RouterLink>
 
     </aside>
 
-    <!-- CONTEÚDO PRINCIPAL -->
+    <!-- ÁREA PRINCIPAL -->
     <main class="conteudo">
 
       <section class="formulario">
@@ -117,7 +118,6 @@ function cadastrarLivro() {
 
         <form @submit.prevent="cadastrarLivro">
 
-          <!-- CÓDIGO, PRATELEIRA E ESTANTE -->
           <div class="linha tres-colunas">
 
             <div class="campo">
@@ -150,7 +150,6 @@ function cadastrarLivro() {
 
           </div>
 
-          <!-- TÍTULO -->
           <div class="campo campo-titulo">
             <label>*Título do Livro</label>
             <input
@@ -160,7 +159,6 @@ function cadastrarLivro() {
             >
           </div>
 
-          <!-- ANO E AUTOR -->
           <div class="linha duas-colunas">
 
             <div class="campo">
@@ -185,7 +183,6 @@ function cadastrarLivro() {
 
           </div>
 
-          <!-- EDITORA E CLASSIFICAÇÃO -->
           <div class="linha duas-colunas">
 
             <div class="campo">
@@ -208,7 +205,6 @@ function cadastrarLivro() {
 
           </div>
 
-          <!-- OBSERVAÇÕES -->
           <div class="campo observacoes">
             <label>Observações</label>
             <textarea
@@ -217,7 +213,6 @@ function cadastrarLivro() {
             ></textarea>
           </div>
 
-          <!-- DATA E BOTÃO -->
           <div class="linha final-formulario">
 
             <div class="campo data">
@@ -253,13 +248,12 @@ function cadastrarLivro() {
   font-family: Arial, sans-serif;
 }
 
-/* MENU LATERAL */
-
+/* MENU LATERAL COMPACTO */
 .menu {
-  width: 270px;
-  min-width: 270px;
+  width: 225px;
+  min-width: 225px;
   background: #176b3c;
-  padding: 25px 18px;
+  padding: 20px 14px;
   display: flex;
   flex-direction: column;
 }
@@ -268,40 +262,38 @@ function cadastrarLivro() {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   color: white;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 
 .logo h2 {
-  font-size: 25px;
-  line-height: 25px;
+  font-size: 20px;
+  line-height: 21px;
   margin: 0;
 }
 
 .icone-livro {
-  font-size: 55px;
+  font-size: 36px;
 }
 
 .menu nav {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .opcao {
   width: 100%;
-  min-height: 51px;
+  min-height: 42px;
   border: 1px solid white;
-  border-radius: 9px;
+  border-radius: 8px;
   background: transparent;
   color: white;
-  font-size: 18px;
+  font-size: 15px;
   text-align: left;
-  padding: 10px 17px;
+  padding: 8px 12px;
   cursor: pointer;
-
-  /* Estilo dos links e botões */
   display: flex;
   align-items: center;
   text-decoration: none;
@@ -309,7 +301,7 @@ function cadastrarLivro() {
 }
 
 .opcao span {
-  font-size: 24px;
+  font-size: 19px;
   margin-right: 8px;
 }
 
@@ -318,6 +310,7 @@ function cadastrarLivro() {
   color: #76520b;
   border: 2px solid #dcae22;
   box-shadow: 0 0 0 2px #80631d;
+  font-weight: bold;
 }
 
 .opcao:hover:not(.ativo) {
@@ -326,22 +319,25 @@ function cadastrarLivro() {
 
 .sair {
   margin-top: auto;
-  height: 47px;
+  height: 40px;
   border-radius: 8px;
   border: 1px solid white;
   background: #d52d2d;
   color: white;
-  font-size: 18px;
+  font-size: 15px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
 .sair span {
-  font-size: 23px;
-  margin-right: 8px;
+  font-size: 19px;
+  margin-right: 6px;
 }
 
 /* ÁREA PRINCIPAL */
-
 .conteudo {
   flex: 1;
   min-width: 0;
@@ -355,13 +351,12 @@ function cadastrarLivro() {
 }
 
 /* FORMULÁRIO */
-
 .formulario {
   width: 100%;
-  max-width: 575px;
+  max-width: 520px;
   background: #d1ebd5;
   border-radius: 13px;
-  padding: 10px 12px 18px;
+  padding: 8px 12px 12px;
   box-shadow: 0 2px 7px #00000018;
 }
 
@@ -371,22 +366,21 @@ function cadastrarLivro() {
   font-weight: bold;
   padding: 0 0 11px;
   border-bottom: 1px solid #c5dfc9;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
 }
 
 .icone-grande {
-  font-size: 65px;
-  height: 95px;
+  font-size: 55px;
+  height: 70px;
   display: flex;
   align-items: center;
 }
 
 /* CAMPOS */
-
 .linha {
   display: grid;
-  gap: 22px;
-  margin-bottom: 13px;
+  gap: 18px;
+  margin-bottom: 9px;
 }
 
 .tres-colunas {
@@ -404,9 +398,9 @@ function cadastrarLivro() {
 }
 
 .campo label {
-  font-size: 16px;
+  font-size: 14px;
   color: #111;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .campo input,
@@ -415,14 +409,14 @@ function cadastrarLivro() {
   border: 1px solid #777;
   border-radius: 7px;
   background: white;
-  padding: 7px 11px;
-  font-size: 16px;
+  padding: 6px 9px;
+  font-size: 14px;
   outline: none;
   font-family: Arial, sans-serif;
 }
 
 .campo input {
-  height: 34px;
+  height: 31px;
 }
 
 .campo input:focus,
@@ -435,104 +429,40 @@ function cadastrarLivro() {
 }
 
 .campo-titulo input {
-  height: 35px;
+  height: 32px;
 }
 
 .observacoes {
   margin-top: 2px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .observacoes textarea {
   resize: vertical;
-  min-height: 59px;
+  min-height: 48px;
 }
 
 .final-formulario {
-  grid-template-columns: 220px auto;
+  grid-template-columns: 1fr auto;
   align-items: end;
-  justify-content: start;
-  margin-bottom: 0;
-}
-
-.data input {
-  height: 35px;
 }
 
 .botao-cadastrar {
-  width: 130px;
-  height: 37px;
-  border: none;
-  border-radius: 9px;
-  background: #15964f;
+  height: 36px;
+  padding: 0 18px;
+  background: #176b3c;
   color: white;
-  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 2px 5px #00000025;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .botao-cadastrar:hover {
-  background: #087b3b;
-}
-
-.botao-cadastrar span {
-  margin-left: 5px;
-  font-size: 18px;
-}
-
-/* RESPONSIVIDADE */
-
-@media (max-width: 750px) {
-  .menu {
-    width: 190px;
-    min-width: 190px;
-    padding: 15px 10px;
-  }
-
-  .logo h2 {
-    font-size: 18px;
-  }
-
-  .opcao {
-    font-size: 14px;
-    padding: 8px;
-  }
-
-  .conteudo {
-    margin: 10px;
-    padding: 20px 10px;
-  }
-
-  .tres-colunas {
-    grid-template-columns: 1fr;
-  }
-
-  .duas-colunas {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 520px) {
-  .pagina {
-    flex-direction: column;
-  }
-
-  .menu {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .menu nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .sair {
-    margin-top: 15px;
-  }
-
-  .final-formulario {
-    grid-template-columns: 1fr;
-  }
+  background: #11522d;
 }
 </style>
