@@ -9,6 +9,11 @@ const roteador = createRouter({
     { path: "/", name: "inicio", component: InicioBiblioteca },
     { path: "/cadastro", name: "cadastro", component: CadastroUsuario },
     {
+      path: "/termos-de-uso",
+      name: "termos-de-uso",
+      component: () => import("@/views/TermosDeUso.vue"),
+    },
+    {
       path: "/login",
       name: "login",
       component: () => import("@/views/AcessoUsuario.vue"),
@@ -47,11 +52,12 @@ const roteador = createRouter({
             ? "instant"
             : "smooth",
         }
-      : { top: 0 },
+      : { top: 0, behavior: "instant" },
 });
 
 const titulos: Record<string, string> = {
   inicio: "Início",
+  "termos-de-uso": "Termos de uso",
   "login-dev": "Acesso Dev",
   "painel-dev": "Área do desenvolvedor",
   login: "Entrar",

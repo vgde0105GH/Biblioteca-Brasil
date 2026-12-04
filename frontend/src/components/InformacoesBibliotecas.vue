@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ArrowUp } from "@lucide/vue";
 import { bibliotecas } from "@/dados/bibliotecas";
 import ResumoBiblioteca from "@/components/ResumoBiblioteca.vue";
 </script>
@@ -19,11 +18,6 @@ import ResumoBiblioteca from "@/components/ResumoBiblioteca.vue";
         :style="{ '--atraso': indice * 120 + 'ms' }"
       />
     </div>
-    <footer class="rodape-bibliotecas">
-      <a href="#topo" class="voltar-ao-topo">
-        <ArrowUp :size="20" aria-hidden="true" />Voltar ao topo
-      </a>
-    </footer>
   </section>
 </template>
 

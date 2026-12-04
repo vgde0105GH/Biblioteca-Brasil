@@ -3,8 +3,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100svh;
-  padding: 96px max(24px, calc((100vw - 1480px) / 2)) 64px;
+  padding: 92px max(24px, calc((100vw - 1280px) / 2));
   color: #fff;
 }
 .lista-bibliotecas {
@@ -13,6 +12,10 @@
 }
 .resumo-biblioteca {
   min-width: 0;
+  transition: border-color 700ms ease;
+}
+.animacao-preparada:not(.biblioteca-visivel) {
+  border-color: transparent;
 }
 .resumo-biblioteca + .resumo-biblioteca {
   border-left: 1px solid #ffffff30;
@@ -32,13 +35,6 @@
 .titulo-cena {
   margin: 0;
   font-weight: 500;
-}
-.tipo-biblioteca {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 16px;
-  line-height: 1.5;
-  font-weight: 400;
 }
 .nome-biblioteca {
   display: block;
@@ -65,25 +61,6 @@
   font-size: 16px;
   line-height: 1.8;
 }
-.rodape-bibliotecas {
-  margin-top: 64px;
-  text-align: center;
-}
-.pagina-inicio .voltar-ao-topo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 44px;
-  color: #fff;
-  font-size: 13px;
-}
-.voltar-ao-topo svg {
-  transition: transform 220ms;
-}
-.voltar-ao-topo:hover svg {
-  transform: translateY(-4px);
-}
 .animacao-preparada
   :is(.sequencia-biblioteca, .titulo-cena, .texto-acervo, .texto-equipe) {
   transition:
@@ -107,7 +84,7 @@
 }
 @media (max-width: 899px) {
   .informacoes-bibliotecas {
-    padding-block: 72px 48px;
+    padding-block: 56px 48px;
   }
   .lista-bibliotecas {
     grid-template-columns: 1fr;
@@ -134,9 +111,6 @@
   .texto-acervo {
     font-size: 18px;
   }
-  .rodape-bibliotecas {
-    margin-top: 32px;
-  }
   .animacao-preparada
     :is(.sequencia-biblioteca, .titulo-cena, .texto-acervo, .texto-equipe) {
     --atraso: 0ms;
@@ -148,8 +122,5 @@
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-  }
-  .voltar-ao-topo svg {
-    transition: none;
   }
 }

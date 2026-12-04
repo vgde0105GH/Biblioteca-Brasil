@@ -2,25 +2,45 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 
 export function usarCenarioInicio() {
   const pagina = ref<HTMLElement | null>(null);
-  const explorandoBibliotecas = ref(false);
-  let observador: IntersectionObserver | undefined;
+  let secaoSobre: HTMLElement | null = null;
+  let quadro = 0;
+
+  function atualizarCenario() {
+    if (!pagina.value || !secaoSobre) return;
+    const distancia = innerHeight - secaoSobre.getBoundingClientRect().top;
+    const progresso = Math.min(Math.max(distancia / (innerHeight * 0.8), 0), 1);
+    pagina.value.style.setProperty(
+      "--deslocamento-fundo",
+      (-progresso * 16).toFixed(2) + "px",
+    );
+    // A mesma curva acompanha a descida e a volta, sem trocar o fundo de uma vez.
+    const suavizado = progresso * progresso * (3 - 2 * progresso);
+    pagina.value.style.setProperty(
+      "--sombra-inicio",
+      (suavizado * 0.58).toFixed(4),
+    );
+  }
+
+  function acompanharRolagem() {
+    if (quadro) return;
+    quadro = requestAnimationFrame(() => {
+      quadro = 0;
+      atualizarCenario();
+    });
+  }
 
   onMounted(() => {
-    const bibliotecas = pagina.value?.querySelector("#bibliotecas");
-    if (!bibliotecas) return;
-    if (!("IntersectionObserver" in window)) {
-      explorandoBibliotecas.value = true;
-      return;
-    }
-    observador = new IntersectionObserver(
-      ([entrada]) => {
-        explorandoBibliotecas.value = entrada.isIntersecting;
-      },
-      { rootMargin: "0px 0px -160px 0px" },
-    );
-    observador.observe(bibliotecas);
+    secaoSobre = pagina.value?.querySelector<HTMLElement>("#sobre") ?? null;
+    window.addEventListener("scroll", acompanharRolagem, { passive: true });
+    window.addEventListener("resize", acompanharRolagem);
+    atualizarCenario();
   });
 
-  onBeforeUnmount(() => observador?.disconnect());
-  return { pagina, explorandoBibliotecas };
+  onBeforeUnmount(() => {
+    cancelAnimationFrame(quadro);
+    window.removeEventListener("scroll", acompanharRolagem);
+    window.removeEventListener("resize", acompanharRolagem);
+  });
+
+  return { pagina };
 }
