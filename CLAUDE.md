@@ -67,7 +67,7 @@ localhost:3000        localhost:8080         (online, fora do Docker)
 
 ## Etapa atual da interface
 
-- O frontend contém tela inicial, cadastro, login comum e acesso Dev, solicitados pelo usuário.
+- O frontend contém tela inicial, termos de uso, cadastro, login comum e acesso Dev, solicitados pelo usuário.
 - A tela inicial fica em /. Seus botões abrem /login e /cadastro. Caminhos desconhecidos voltam ao início.
 - Tela inicial, cadastro e login estão autorizados. Não recriar livros ou retiradas sem solicitação.
 - Manter node_modules local para o VS Code reconhecer imports e tipos; não incluir no Git.
@@ -95,7 +95,7 @@ localhost:3000        localhost:8080         (online, fora do Docker)
 - Esta seção é informativa; não autoriza recriar módulos de livros ou retiradas nem novas tabelas.
 - Respeitar movimento reduzido e manter todos os valores legíveis para leitores de tela.
 
-- Na apresentação das bibliotecas, manter o fundo verde ilustrado contínuo do início. O usuário rejeitou a seção branca; usar cenas com movimento ligado à rolagem, sem capturar roda do mouse ou impedir rolagem natural.
+- Na apresentação das bibliotecas, manter o fundo verde ilustrado contínuo do início. O usuário rejeitou a seção branca; manter a sombra progressiva na passagem para as informações e a entrada por blocos, sem capturar roda do mouse ou impedir rolagem natural.
 
 - Apresentar o acervo e a equipe de cada unidade em dois parágrafos curtos, com as três unidades lado a lado no computador, centralizadas e com entrada suave por bloco ao aparecer na rolagem. Em telas estreitas, adaptar para uma coluna legível. Não apagar palavras isoladas nem prender a tela com sticky. Preservar todos os números fornecidos, sem contadores ou painéis de indicadores.
 
@@ -105,3 +105,19 @@ localhost:3000        localhost:8080         (online, fora do Docker)
 - Executar Prettier 3.10.1 pelo Docker. A .prettierignore exclui .env, dependências, builds, arquivos de lock, documentação e imagens.
 - Não compactar código nem dividir arquivos sem uma responsabilidade clara apenas para diminuir linhas.
 - Formatação não altera a autenticação: atualmente são sessões opacas por cookie, não JWT. Não afirmar conformidade com JWT sem implementação e verificação próprias.
+
+## Conteúdo público autorizado
+
+- Manter o visual verde ilustrado na inicial. Sobre o site, convite de cadastro e rodapé complementam esse visual, com entrada suave ao rolar.
+- Termos de uso e privacidade ficam em /termos-de-uso. O texto é uma base para revisão antes da publicação; não inventar responsável nem contato.
+- O Instagram permanece como Em breve até receber o perfil oficial em frontend/src/dados/redes-sociais.ts.
+
+- A pedido do usuário, não exibir o bloco ‘Mais perto dos livros. Mais perto de você.’ e seu parágrafo, nem a faixa de totais ‘3 unidades / 19.500 livros / Até 5 livros’. Preservar os passos de orientação, os textos das três unidades, o convite ao cadastro e o rodapé.
+
+## Mensagens de commit
+
+- Escrever os commits em inglês, com descrição específica do resultado da alteração.
+- Não repetir mensagens genéricas como "refactor components for improved readability and structure".
+- Usar feat para funcionalidades, fix para correções, style para acabamento visual e docs para documentação. Reservar refactor para reorganização interna real, sempre com descrição concreta.
+- Não criar commits vazios nem alterar arquivos sem necessidade para mudar a mensagem exibida na lista do GitHub.
+- Não reescrever commits já publicados ou de integrantes da equipe sem autorização específica.

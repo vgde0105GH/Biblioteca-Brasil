@@ -21,7 +21,6 @@ Swagger: http://localhost:8080/api/docs
 Builds: docker compose build api web.
 Não usar npm install no computador. Dependências são instaladas pelo Docker.
 Manter node_modules local para o VS Code reconhecer tipos; a pasta fica fora do Git.
-
 ## DBeaver: usuários e sessões
 
 O banco MySQL continua no alwaysdata. Não criar um banco local.
@@ -62,6 +61,7 @@ Primeiro nome e sobrenome são enviados juntos em nome. A confirmação da senha
 | / | Início com opções Entrar e Cadastrar |
 | /login | Acesso à conta |
 | /cadastro | Cadastro em duas etapas |
+| /termos-de-uso | Termos de uso e privacidade |
 | /dev/login | Login de desenvolvedores |
 | /dev | Área protegida de desenvolvedor |
 
@@ -143,7 +143,7 @@ O link Área de desenvolvedores está no login comum. A sessão retorna nome e p
 ## Conferir cadastros no DBeaver
 
 O formulário já grava no MySQL do alwaysdata pela API Nest. As tabelas usuarios e sessoes_usuarios
-foram conferidas na conexão real. Todos os perfis compartilham usuarios e usam a coluna categoria;
+podem ser consultadas na conexão real; a revisão de 07/12/2026 usou repositórios simulados e não repetiu a gravação no alwaysdata. Todos os perfis compartilham usuarios e usam a coluna categoria;
 não criar tabelas separadas para Devs, Admins ou Funcionários.
 
 Para visualizar os registros, execute backend/banco/consultar-usuarios.sql no DBeaver,
@@ -160,7 +160,8 @@ InformacoesBibliotecas.vue organiza a seção e ResumoBiblioteca.vue apresenta c
 usarAnimacaoBiblioteca.ts usa IntersectionObserver para revelar o título e os parágrafos de
 cada unidade uma vez, com pequenos intervalos. As três bibliotecas ficam lado a lado no computador e em uma coluna em telas estreitas, sem contagem,
 palavras apagadas ou cenas presas à tela. usarCenarioInicio.ts mantém o fundo contínuo e
-ajusta a sombra para leitura. O movimento reduzido mostra todos os textos diretamente.
+ajusta a sombra progressivamente com a rolagem, nos dois sentidos. O intervalo antes das
+informações foi reduzido e os separadores entram junto com os textos. O movimento reduzido mostra todos os textos diretamente.
 Não há nova dependência, endpoint ou tabela nesta etapa.
 
 Para testar, abra http://localhost:3000 e role para baixo, ou clique em Conheça as bibliotecas.
@@ -178,3 +179,33 @@ docker run --rm --mount "type=bind,source=${PWD},target=/projeto,readonly" -w /p
 Para corrigir a formatação, retire o trecho ,readonly do mount e troque --check por --write.
 O Prettier organiza espaços e quebras de linha; não verifica segurança nem permissões.
 Arquivos de lock, node_modules e dist são gerados e não devem ser divididos à mão.
+
+## Conteúdo institucional
+
+A inicial mantém o fundo verde com a biblioteca e acrescenta uma apresentação do portal,
+orientações de cadastro e retirada, os dados das três unidades e um rodapé com navegação.
+O Instagram fica como Em breve até informar a URL em frontend/src/dados/redes-sociais.ts.
+
+A rota /termos-de-uso contém uma base de termos e privacidade. Antes de publicar,
+revisar o texto e preencher a identificação do responsável e o canal oficial de atendimento.
+
+Para conferir, role a página inicial, abra os termos pelo rodapé e teste Entrar/Cadastrar.
+As animações respeitam a preferência de movimento reduzido. Não há nova tabela ou alteração de autenticação nesta etapa.
+
+## Padrões para a branch dev
+
+O padrão atual de interface, código, autenticação e conferência está em
+[design-qa.md](design-qa.md). Ele substitui os relatos antigos de aprovação visual.
+A configuração do Prettier é única; o EditorConfig padroniza UTF-8, LF e dois espaços.
+O VS Code recomenda Vue Official e Prettier e usa o formatador ao salvar código.
+Os builds usam npm ci no Docker e respeitam os package-lock.json versionados.
+
+DBeaver é um cliente opcional; MySQL é o banco e continua necessário.
+TypeORM já grava e consulta os dados, mas synchronize permanece false.
+Não há migrations configuradas nesta versão: os SQLs revisados são executados
+manualmente. Uma futura adoção de migrations permitiria aplicar o esquema pelo
+Docker, sem DBeaver. Não ativar synchronize no banco compartilhado.
+
+A autenticação atual usa sessão por cookie, não JWT. A revisão isolada passou,
+mas falta investigar os alertas de dependências do build, limitar tentativas de autenticação/cadastro e validar cookies Secure
+na configuração HTTPS antes de publicar. Consulte as evidências e limites em design-qa.md.

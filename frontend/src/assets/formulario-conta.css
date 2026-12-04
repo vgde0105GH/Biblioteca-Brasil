@@ -214,7 +214,7 @@
 @media (max-width: 480px) {
   .cartao-cadastro,
   .cartao-registro {
-    padding: 28px 22px;
+    padding: 26px 20px;
     border-radius: 16px;
   }
   .cabecalho-formulario {
@@ -231,7 +231,7 @@
   }
   .linha-conta {
     grid-template-columns: 1fr;
-    gap: 17px;
+    gap: 16px;
   }
   .campo-cep {
     gap: 8px;

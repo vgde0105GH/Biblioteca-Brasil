@@ -37,7 +37,6 @@ const acervo = computed(() => {
         {{ String(indice + 1).padStart(2, "0") }}
       </span>
       <h3 :id="biblioteca.identificador" class="titulo-cena">
-        <span class="tipo-biblioteca">Biblioteca</span>
         <span class="nome-biblioteca">{{ biblioteca.nome }}</span>
       </h3>
       <div class="historia-biblioteca">

@@ -32,7 +32,7 @@ export function usarAnimacaoBiblioteca() {
         visivel.value = true;
         observador?.disconnect();
       },
-      { threshold: 0.35, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.12, rootMargin: "0px 0px -4% 0px" },
     );
     observador.observe(elemento.value);
   });
