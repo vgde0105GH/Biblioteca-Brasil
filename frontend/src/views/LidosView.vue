@@ -1,314 +1,308 @@
-
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import { RouterLink } from 'vue-router'
+import { ref, onMounted, computed } from "vue";
+import { RouterLink } from "vue-router";
+
+import Sidebar from "../../components/Sidebar.vue";
+import Header from "../../components/Header.vue";
 
 interface Livro {
-  codigo: string
-  titulo: string
-  autor: string
-  editora: string
-  ano: string
-  classificacao: string
-  prateleira: string
-  estante: string
-  observacoes: string
-  dataCadastro: string
+  codigo: string;
+  titulo: string;
+  autor: string;
+  editora: string;
+  ano: string;
+  classificacao: string;
+  prateleira: string;
+  estante: string;
+  observacoes: string;
+  dataCadastro: string;
 }
 
-const livros = ref<Livro[]>([])
+const livros = ref<Livro[]>([]);
 
 onMounted(() => {
-  const dados = localStorage.getItem('livrosBiblioteca')
-  livros.value = dados ? JSON.parse(dados) : []
-})
+  const dados = localStorage.getItem("livrosBiblioteca");
+  livros.value = dados ? JSON.parse(dados) : [];
+});
+
+const quantidadeLivros = computed(() => livros.value.length);
 </script>
 
 <template>
   <div class="pagina">
+    <Sidebar />
 
-    <!-- MENU LATERAL -->
-    <aside class="sidebar">
-      <h2>
-        📚 Biblioteca<br />
-        Brasil
-      </h2>
+    <main class="conteudo">
+      <Header titulo="Livros lidos" />
 
-      <nav>
-        <RouterLink to="/" class="opcao">
-          ⌂ Página Inicial
-        </RouterLink>
+      <section class="secao">
+        <div class="titulo-secao">
+          <div>
+            <h2>Minha biblioteca</h2>
+            <p>Acompanhe os livros cadastrados na sua biblioteca.</p>
+          </div>
 
-        <RouterLink to="/livros" class="opcao">
-          ▣ Todos os Livros
-        </RouterLink>
-
-        <RouterLink to="/registro" class="opcao">
-          ▤ Cadastrar Livros
-        </RouterLink>
-
-        <RouterLink to="/lidos" class="opcao ativo">
-          ✓ Livros Lidos
-        </RouterLink>
-      </nav>
-      <RouterLink to="/agendados" class="opcao">
-  ▦ Livros Agendados
-</RouterLink>
-
-      <RouterLink to="/" class="sair">
-        ⇥ Sair
-      </RouterLink>
-    </aside>
-
-    <!-- CONTEÚDO -->
-    <main class="area-principal">
-      <section class="painel">
-
-        <div class="cabecalho">
-          <h1>LIVROS LIDOS</h1>
-          <p>Acompanhe os livros que você já terminou de ler.</p>
-        </div>
-
-        <div v-if="livros.length === 0" class="vazio">
-          <span>📚</span>
-          <h2>Nenhum livro encontrado</h2>
-          <p>Os livros cadastrados aparecerão aqui.</p>
-
-          <RouterLink to="/registro" class="botao">
-            Cadastrar Livro
-          </RouterLink>
-        </div>
-
-        <div v-else class="lista-livros">
-          <div
-            v-for="livro in livros"
-            :key="livro.codigo"
-            class="livro"
-          >
-            <div class="capa">
-              📕
-            </div>
-
-            <div class="informacoes">
-              <h3>{{ livro.titulo }}</h3>
-              <p><strong>Autor:</strong> {{ livro.autor }}</p>
-              <p><strong>Editora:</strong> {{ livro.editora }}</p>
-              <p><strong>Ano:</strong> {{ livro.ano }}</p>
-
-              <span class="status">Cadastrado</span>
-            </div>
+          <div class="contador">
+            <span>{{ quantidadeLivros }}</span>
+            <p>Livros cadastrados</p>
           </div>
         </div>
 
+        <!-- LISTA DE LIVROS -->
+        <div v-if="livros.length > 0" class="lista-livros">
+          <article
+            v-for="livro in livros"
+            :key="livro.codigo"
+            class="cartao-livro"
+          >
+            <div class="capa">📕</div>
+
+            <div class="informacoes">
+              <h3>{{ livro.titulo }}</h3>
+
+              <p>
+                <strong>Autor:</strong>
+                {{ livro.autor }}
+              </p>
+
+              <p>
+                <strong>Editora:</strong>
+                {{ livro.editora || "Não informada" }}
+              </p>
+
+              <p>
+                <strong>Ano:</strong>
+                {{ livro.ano || "Não informado" }}
+              </p>
+
+              <span class="status">
+                <span class="ponto"></span>
+                Cadastrado
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <!-- LISTA VAZIA -->
+        <div v-else class="vazio">
+          <span>📚</span>
+
+          <h2>Nenhum livro encontrado</h2>
+
+          <p>Sua biblioteca ainda não possui livros cadastrados.</p>
+
+          <RouterLink to="/feed" class="botao"> Explorar livros </RouterLink>
+        </div>
       </section>
     </main>
-
   </div>
 </template>
 
 <style scoped>
-* {
-  box-sizing: border-box;
-}
-
 .pagina {
   display: flex;
   min-height: 100vh;
-  background: #075b36;
+  background: #f5f7f5;
   font-family: Arial, sans-serif;
-  padding: 0;
 }
 
-/* MENU LATERAL */
-.sidebar {
-  width: 262px;
-  min-width: 262px;
-  min-height: 100vh;
-  background: #176b43;
-  padding: 25px 27px;
-  display: flex;
-  flex-direction: column;
-}
-
-.sidebar h2 {
-  color: white;
-  font-size: 23px;
-  line-height: 25px;
-  margin: 0 0 37px 22px;
-}
-
-.sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.opcao {
-  display: block;
-  width: 100%;
-  padding: 13px 15px;
-  border: 1px solid white;
-  border-radius: 9px;
-  color: white;
-  text-decoration: none;
-  font-size: 16px;
-  transition: 0.2s;
-}
-
-.opcao:hover {
-  background: #267d50;
-}
-
-.opcao.ativo {
-  background: #ffcc3e;
-  border-color: #e5ad19;
-  color: #765514;
-}
-
-/* BOTÃO SAIR */
-.sair {
-  display: block;
-  text-align: center;
-  margin-top: auto;
-  padding: 12px;
-  background: #df2929;
-  border: 1px solid white;
-  border-radius: 8px;
-  color: white;
-  text-decoration: none;
-  font-size: 16px;
-}
-
-/* ÁREA PRINCIPAL */
-.area-principal {
+.conteudo {
   flex: 1;
-  padding: 10px 20px 20px;
   min-width: 0;
+  padding: 30px;
+  overflow: hidden;
 }
 
-.painel {
-  min-height: calc(100vh - 30px);
-  background: #e1f4e2;
-  border-radius: 12px;
-  padding: 35px 30px;
+.secao {
+  margin-top: 30px;
 }
 
-/* CABEÇALHO */
-.cabecalho {
-  max-width: 900px;
-  margin: 0 auto 25px;
+.titulo-secao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
 }
 
-.cabecalho h1 {
-  color: #174d32;
-  font-size: 21px;
-  margin: 0 0 12px;
+.titulo-secao h2 {
+  color: #123b2a;
+  font-size: 24px;
+  margin: 0 0 8px;
 }
 
-.cabecalho p {
-  color: #526b59;
+.titulo-secao > div > p {
+  color: #68756c;
   font-size: 15px;
   margin: 0;
 }
 
-/* LISTA */
-.lista-livros {
-  max-width: 900px;
-  margin: 0 auto;
+.contador {
+  min-width: 150px;
+  padding: 12px 20px;
+  text-align: center;
+  background: white;
+  border: 1px solid #e1e9e2;
+  border-radius: 10px;
 }
 
-.livro {
+.contador span {
+  display: block;
+  color: #176b43;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.contador p {
+  margin-top: 4px;
+  color: #68756c;
+  font-size: 13px;
+}
+
+.lista-livros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.cartao-livro {
   display: flex;
   align-items: center;
-  gap: 20px;
-  background: #d0ead5;
-  padding: 18px;
-  margin-bottom: 15px;
-  border-radius: 10px;
-  box-shadow: 0 3px 8px #00000012;
+  gap: 18px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e4ebe5;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px #00000008;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.cartao-livro:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px #00000012;
 }
 
 .capa {
-  width: 75px;
-  height: 100px;
-  min-width: 75px;
-  background: #b9dfc2;
+  width: 85px;
+  height: 115px;
+  min-width: 85px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  background: #eaf2ec;
+  border-radius: 8px;
   font-size: 38px;
-  border-radius: 6px;
+}
+
+.informacoes {
+  min-width: 0;
 }
 
 .informacoes h3 {
-  color: #174d32;
+  color: #123b2a;
   font-size: 18px;
-  margin: 0 0 8px;
+  margin: 0 0 12px;
 }
 
 .informacoes p {
-  color: #526b59;
+  color: #68756c;
   font-size: 14px;
-  margin: 5px 0;
+  margin: 6px 0;
+  line-height: 1.4;
+}
+
+.informacoes strong {
+  color: #344d3b;
 }
 
 .status {
-  display: inline-block;
-  margin-top: 7px;
-  padding: 5px 12px;
-  background: #b5d9bc;
-  color: #174d32;
-  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  padding: 6px 11px;
+  background: #eaf4ec;
+  color: #176b43;
+  border-radius: 20px;
   font-size: 12px;
+  font-weight: bold;
 }
 
-/* TELA VAZIA */
+.ponto {
+  width: 7px;
+  height: 7px;
+  background: #176b43;
+  border-radius: 50%;
+}
+
 .vazio {
   max-width: 530px;
   margin: 40px auto;
-  padding: 40px;
+  padding: 50px 25px;
   text-align: center;
-  background: #d0ead5;
+  background: white;
+  border: 1px solid #e4ebe5;
   border-radius: 12px;
-  color: #526b59;
+  color: #68756c;
 }
 
-.vazio span {
-  font-size: 45px;
+.vazio > span {
+  font-size: 50px;
 }
 
 .vazio h2 {
-  color: #174d32;
+  color: #123b2a;
+  margin: 15px 0 8px;
+}
+
+.vazio p {
+  margin-bottom: 20px;
+  font-size: 14px;
 }
 
 .botao {
   display: inline-block;
-  margin-top: 15px;
   padding: 12px 20px;
-  background: #159653;
+  background: #176b43;
   color: white;
   text-decoration: none;
   border-radius: 8px;
+  transition: background 0.2s;
 }
 
-/* RESPONSIVIDADE */
+.botao:hover {
+  background: #105333;
+}
+
 @media (max-width: 700px) {
-  .sidebar {
-    width: 190px;
-    min-width: 190px;
-    padding: 20px 12px;
+  .pagina {
+    flex-direction: column;
   }
 
-  .area-principal {
-    padding: 10px;
+  .conteudo {
+    padding: 15px;
   }
 
-  .painel {
-    padding: 25px 15px;
+  .titulo-secao {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
-  .livro {
+  .lista-livros {
+    grid-template-columns: 1fr;
+  }
+
+  .cartao-livro {
+    padding: 15px;
     gap: 12px;
+  }
+
+  .capa {
+    width: 70px;
+    min-width: 70px;
+    height: 100px;
   }
 }
 </style>

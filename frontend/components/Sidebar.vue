@@ -5,39 +5,23 @@
     </div>
 
     <nav>
-      <RouterLink to="/" class="link">
-        Feed
-      </RouterLink>
+      <RouterLink to="/feed" class="link"> Feed </RouterLink>
 
-      <RouterLink to="/emprestimos" class="link">
-        Empréstimos
-      </RouterLink>
+      <RouterLink to="/emprestimos" class="link"> Empréstimos </RouterLink>
 
-      <RouterLink to="/generos" class="link">
-        Gêneros
-      </RouterLink>
+      <RouterLink to="/generos" class="link"> Gêneros </RouterLink>
 
-      <RouterLink to="/lidos" class="link">
-        Livros lidos
-      </RouterLink>
+      <RouterLink to="/lidos" class="link"> Livros lidos </RouterLink>
 
-      <RouterLink to="/agendados" class="link">
-        Agendados
-      </RouterLink>
+      <RouterLink to="/agendados" class="link"> Agendados </RouterLink>
 
-      <RouterLink to="/favoritos" class="link">
-        Favoritos
-      </RouterLink>
+      <RouterLink to="/favoritos" class="link"> Favoritos </RouterLink>
     </nav>
 
     <div class="sidebar-bottom">
-      <RouterLink to="/perfil" class="link">
-        Conta e perfil
-      </RouterLink>
+      <RouterLink to="/perfil" class="link"> Conta e perfil </RouterLink>
 
-      <button class="logout">
-        Sair
-      </button>
+      <button class="logout">Sair</button>
     </div>
   </aside>
 </template>

@@ -18,6 +18,7 @@ export function usarAcessoConta(somenteDev: boolean) {
   const conta = ref<ContaAutenticada | null>(null);
   const enviando = ref(false);
   const consultando = ref(true);
+
   const mensagem = ref(
     rota.query.motivo === "indisponivel"
       ? "Não foi possível confirmar seu acesso. Tente novamente."
@@ -27,11 +28,27 @@ export function usarAcessoConta(somenteDev: boolean) {
   );
 
   async function receberConta(resposta: ContaAutenticada | null) {
-    if (!resposta) throw new Error("A API não confirmou sua conta.");
+    console.log("Resposta recebida:", resposta);
+    console.log("Somente Dev:", somenteDev);
+
+    if (!resposta) {
+      throw new Error("A API não confirmou sua conta.");
+    }
+
     if (resposta.perfil === "dev") {
+      console.log("Redirecionando para o painel Dev...");
+
       await roteador.replace({ name: "painel-dev" });
       return;
     }
+
+    if (!somenteDev) {
+      console.log("Redirecionando para o Feed...");
+
+      await roteador.replace({ name: "feed" });
+      return;
+    }
+
     conta.value = resposta;
   }
 
@@ -41,11 +58,12 @@ export function usarAcessoConta(somenteDev: boolean) {
         await (somenteDev ? consultarSessaoDev : consultarSessao)(),
       );
     } catch (erro) {
-      if (erro instanceof ErroApi && erro.status === 403)
+      if (erro instanceof ErroApi && erro.status === 403) {
         mensagem.value =
           "Sua conta não tem acesso de desenvolvedor. Use uma conta Dev autorizada.";
-      else if (!(erro instanceof ErroApi) || erro.status !== 401)
+      } else if (!(erro instanceof ErroApi) || erro.status !== 401) {
         mensagem.value = "Não foi possível consultar sua sessão.";
+      }
     } finally {
       consultando.value = false;
     }
@@ -53,20 +71,28 @@ export function usarAcessoConta(somenteDev: boolean) {
 
   async function entrar() {
     if (enviando.value) return;
+
     mensagem.value = "";
+
     if (!email.value.trim() || !senha.value) {
       mensagem.value = "Informe seu e-mail e sua senha.";
       return;
     }
+
     enviando.value = true;
+
     try {
       const resposta = await (somenteDev ? entrarComoDev : entrarNaConta)({
         email: email.value.trim(),
         senha: senha.value,
       });
+
       senha.value = "";
+
       await receberConta(resposta);
     } catch (erro) {
+      console.error("Erro durante o login:", erro);
+
       mensagem.value =
         erro instanceof ErroApi && [401, 403].includes(erro.status)
           ? erro.message
@@ -79,6 +105,7 @@ export function usarAcessoConta(somenteDev: boolean) {
   async function sair() {
     enviando.value = true;
     mensagem.value = "";
+
     try {
       await sairDaConta();
       conta.value = null;
@@ -89,5 +116,14 @@ export function usarAcessoConta(somenteDev: boolean) {
     }
   }
 
-  return { email, senha, conta, enviando, consultando, mensagem, entrar, sair };
+  return {
+    email,
+    senha,
+    conta,
+    enviando,
+    consultando,
+    mensagem,
+    entrar,
+    sair,
+  };
 }

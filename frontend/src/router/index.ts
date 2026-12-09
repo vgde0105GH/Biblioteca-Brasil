@@ -5,9 +5,53 @@ import CadastroUsuario from "@/views/CadastroUsuario.vue";
 
 const roteador = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+
   routes: [
-    { path: "/", name: "inicio", component: InicioBiblioteca },
-    { path: "/cadastro", name: "cadastro", component: CadastroUsuario },
+    {
+      path: "/",
+      name: "inicio",
+      component: InicioBiblioteca,
+    },
+    {
+      path: "/cadastro",
+      name: "cadastro",
+      component: CadastroUsuario,
+    },
+    {
+      path: "/feed",
+      name: "feed",
+      component: () => import("@/views/FeedView.vue"),
+    },
+    {
+      path: "/emprestimos",
+      name: "emprestimos",
+      component: () => import("@/views/EmprestimosView.vue"),
+    },
+    {
+      path: "/generos",
+      name: "generos",
+      component: () => import("@/views/GenerosView.vue"),
+    },
+    {
+      path: "/lidos",
+      name: "lidos",
+      component: () => import("@/views/LidosView.vue"),
+    },
+    {
+      path: "/agendados",
+      name: "agendados",
+      component: () => import("@/views/AgendadosView.vue"),
+    },
+    {
+      path: "/favoritos",
+      name: "favoritos",
+      component: () => import("@/views/FavoritosView.vue"),
+    },
+    {
+      path: "/perfil",
+      name: "perfil",
+      component: () => import("@/views/PerfilView.vue"),
+    },
     {
       path: "/termos-de-uso",
       name: "termos-de-uso",
@@ -27,22 +71,37 @@ const roteador = createRouter({
       path: "/dev",
       name: "painel-dev",
       component: () => import("@/views/AreaDesenvolvedor.vue"),
+
       beforeEnter: async () => {
         try {
           const conta = await consultarSessaoDev();
+
           if (conta?.perfil === "dev") return true;
-          return { name: "login-dev", query: { motivo: "restrito" } };
+
+          return {
+            name: "login-dev",
+            query: { motivo: "restrito" },
+          };
         } catch (erro) {
           const motivo =
             erro instanceof ErroApi && [401, 403].includes(erro.status)
               ? "restrito"
               : "indisponivel";
-          return { name: "login-dev", query: { motivo } };
+
+          return {
+            name: "login-dev",
+            query: { motivo },
+          };
         }
       },
     },
-    { path: "/:caminho(.*)*", redirect: "/" },
+
+    {
+      path: "/:caminho(.*)*",
+      redirect: "/",
+    },
   ],
+
   scrollBehavior: (destino) =>
     destino.hash
       ? {
@@ -52,11 +111,21 @@ const roteador = createRouter({
             ? "instant"
             : "smooth",
         }
-      : { top: 0, behavior: "instant" },
+      : {
+          top: 0,
+          behavior: "instant",
+        },
 });
 
 const titulos: Record<string, string> = {
   inicio: "Início",
+  feed: "Feed",
+  emprestimos: "Empréstimos",
+  generos: "Gêneros",
+  lidos: "Livros lidos",
+  agendados: "Agendados",
+  favoritos: "Favoritos",
+  perfil: "Conta e perfil",
   "termos-de-uso": "Termos de uso",
   "login-dev": "Acesso Dev",
   "painel-dev": "Área do desenvolvedor",
@@ -68,4 +137,5 @@ roteador.afterEach((rota) => {
   document.title =
     (titulos[String(rota.name)] ?? "Início") + " | Biblioteca Brasil";
 });
+
 export default roteador;
