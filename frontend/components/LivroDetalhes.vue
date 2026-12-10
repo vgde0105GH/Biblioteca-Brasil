@@ -1,6 +1,10 @@
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useRouter } from 'vue-router'
+import { useFavoritos } from '../src/dados/useFavoritos'
+
+
 
 const props = defineProps({
   livro: {
@@ -11,10 +15,17 @@ const props = defineProps({
 
 const emit = defineEmits(['fechar'])
 
-const favorito = ref(false)
+
 const emprestimoSolicitado = ref(false)
 const retiradaAgendada = ref(false)
 const nota = ref(0)
+const router = useRouter()
+const { isFavorito, alternarFavorito } = useFavoritos()
+const favorito = computed(() => isFavorito(props.livro.id))
+
+
+
+
 
 // Dados demonstrativos
 const editora = 'Editora Exemplo'
@@ -85,6 +96,8 @@ function agendarRetirada() {
             >
               {{ emprestimoSolicitado ? 'Solicitação enviada' : 'Solicitar empréstimo' }}
             </button>
+            <button
+  
 
             <button
               class="botao-secundario"
@@ -95,11 +108,13 @@ function agendarRetirada() {
             </button>
 
             <button
-              class="botao-favorito"
-              @click="favorito = !favorito"
-            >
-              {{ favorito ? '♥ Favoritado' : '♡ Favoritos' }}
-            </button>
+  class="botao-favorito"
+  :class="{ 'favorito-ativo': favorito }"
+  @click="alternarFavorito(livro); router.push('/favoritos')"
+>
+  {{ favorito ? '♥ Favoritado' : '♡ Favoritos' }}
+</button>
+
           </div>
 
           <p v-if="emprestimoSolicitado" class="mensagem">
@@ -162,6 +177,7 @@ function agendarRetirada() {
       </section>
     </section>
   </div>
+  
 </template>
 
 <style scoped>
@@ -281,6 +297,13 @@ function agendarRetirada() {
   background: #f8e6eb;
   color: #a23c58;
 }
+
+.botao-favorito.favorito-ativo {
+  background: #d9385a;
+  color: white;
+  font-weight: bold;
+}
+
 
 .botoes button:disabled {
   opacity: 0.6;
