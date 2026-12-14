@@ -1,0 +1,131 @@
+.pagina-formulario::before {
+  animation: aproximar-acesso 5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.apresentacao-biblioteca {
+  animation: revelar-painel 850ms ease-out both;
+}
+.convite-biblioteca {
+  animation: entrada-conta 850ms 180ms both;
+}
+.cartao-cadastro {
+  animation: abrir-formulario 750ms 60ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.cabecalho-formulario {
+  animation: entrada-conta 600ms 120ms both;
+}
+.conteudo-etapa > * {
+  animation: entrada-conta 500ms 180ms both;
+}
+.conteudo-etapa > :nth-child(2) {
+  animation-delay: 230ms;
+}
+.conteudo-etapa > :nth-child(3) {
+  animation-delay: 280ms;
+}
+.conteudo-etapa > :nth-child(n + 4) {
+  animation-delay: 330ms;
+}
+.etapa-avancar-enter-active,
+.etapa-voltar-enter-active {
+  transition:
+    opacity 220ms,
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.etapa-avancar-leave-active,
+.etapa-voltar-leave-active {
+  transition:
+    opacity 140ms,
+    transform 180ms;
+}
+.etapa-avancar-enter-from,
+.etapa-voltar-leave-to {
+  opacity: 0;
+  transform: translateX(18px);
+}
+.etapa-voltar-enter-from,
+.etapa-avancar-leave-to {
+  opacity: 0;
+  transform: translateX(-18px);
+}
+.acao-conta,
+.acao-secundaria,
+.acao-cep,
+.botao-voltar {
+  transition:
+    background-color 220ms,
+    border-color 220ms,
+    box-shadow 220ms,
+    transform 220ms;
+}
+.acao-conta:not(:disabled):active,
+.acao-secundaria:active,
+.acao-cep:not(:disabled):active,
+.botao-voltar:active {
+  transform: translateY(1px) scale(0.985);
+}
+.erro-campo,
+.aviso-conta {
+  animation: entrada-conta 250ms both;
+}
+@media (hover: hover) and (pointer: fine) {
+  .acao-conta:hover:not(:disabled),
+  .acao-secundaria:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px #064b3426;
+  }
+  .acao-cep:hover:not(:disabled),
+  .botao-voltar:hover {
+    transform: translateY(-2px);
+  }
+  .acao-conta:hover .icone-acao {
+    transform: translateX(5px);
+  }
+  .botao-voltar:hover svg {
+    transform: translateX(-3px);
+  }
+}
+@keyframes entrada-conta {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes abrir-formulario {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes revelar-painel {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes aproximar-acesso {
+  from {
+    transform: scale(1.035);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pagina-formulario::before,
+  .pagina-conta *,
+  .pagina-conta *::before,
+  .pagina-conta *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

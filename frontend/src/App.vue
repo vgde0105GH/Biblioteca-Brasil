@@ -1,9 +1,16 @@
-<script setup>
-import { RouterView } from 'vue-router'
+<script setup lang="ts">
+import { RouterView } from "vue-router";
 </script>
 
 <template>
-  <main>
-    <RouterView />
-  </main>
+  <RouterView />
 </template>
+
+<style>
+html,
+body,
+#app {
+  min-height: 100%;
+  margin: 0;
+}
+</style>

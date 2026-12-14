@@ -1,7 +1,7 @@
-import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { AppController } from './app.controller';
-import { ProdutosModule } from './produtos/produtos.module';
+import { Module } from "@nestjs/common";
+import { TypeOrmModule } from "@nestjs/typeorm";
+import { SituacaoController } from "./situacao.controller";
+import { UsuariosModule } from "./usuarios/usuarios.module";
 
 // Dados do banco: vêm do arquivo .env, entregue pelo Docker
 function lerVariavel(nome: string): string {
@@ -16,20 +16,20 @@ function lerVariavel(nome: string): string {
   imports: [
     TypeOrmModule.forRootAsync({
       useFactory: () => ({
-        type: 'mysql',
-        host: lerVariavel('DB_HOST'),
+        type: "mysql",
+        host: lerVariavel("DB_HOST"),
         port: Number(process.env.DB_PORT ?? 3306),
-        username: lerVariavel('DB_USER'),
-        password: lerVariavel('DB_PASSWORD'),
-        database: lerVariavel('DB_NAME'),
+        username: lerVariavel("DB_USER"),
+        password: lerVariavel("DB_PASSWORD"),
+        database: lerVariavel("DB_NAME"),
         // registra sozinho as entidades usadas nos módulos (forFeature)
         autoLoadEntities: true,
         // NUNCA alterar as tabelas do alwaysdata automaticamente
         synchronize: false,
       }),
     }),
-    ProdutosModule,
+    UsuariosModule,
   ],
-  controllers: [AppController],
+  controllers: [SituacaoController],
 })
 export class AppModule {}

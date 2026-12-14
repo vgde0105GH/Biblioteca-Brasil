@@ -1,0 +1,131 @@
+.pagina-termos {
+  padding-block: 48px 88px;
+}
+.retornar-termos {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--dourado);
+  font-size: 14px;
+}
+.cabecalho-termos {
+  max-width: 800px;
+  margin: 28px 0 48px;
+}
+.cabecalho-termos h1 {
+  margin: 0;
+  font-size: clamp(38px, 4vw, 54px);
+  line-height: 1.15;
+  letter-spacing: -1.8px;
+  font-weight: 600;
+}
+.cabecalho-termos p {
+  margin: 18px 0 12px;
+  color: #d5e3db;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.cabecalho-termos small {
+  color: #d5e3db;
+  font-size: 13px;
+}
+.composicao-termos {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.sumario-termos {
+  padding: 24px;
+  border: 1px solid #ffffff30;
+  border-radius: 14px;
+}
+.sumario-termos h2 {
+  margin: 0 0 18px;
+  font-size: 15px;
+}
+.sumario-termos a {
+  display: block;
+  padding-block: 8px;
+  color: #d5e3db;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.sumario-termos a:hover,
+.fonte-termos:hover {
+  color: var(--dourado);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.texto-termos {
+  max-width: 760px;
+}
+.texto-termos section + section {
+  margin-top: 38px;
+}
+.texto-termos h2 {
+  margin: 0 0 16px;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+.texto-termos p {
+  margin: 0 0 16px;
+  color: #d5e3db;
+  font-size: 16px;
+  line-height: 1.9;
+}
+.fonte-termos {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--dourado);
+  font-size: 14px;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+@media (max-width: 800px) {
+  .composicao-termos {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .sumario-termos {
+    max-width: 560px;
+  }
+}
+@media (max-width: 480px) {
+  .pagina-termos {
+    padding-block: 32px 56px;
+  }
+  .cabecalho-termos {
+    margin-block: 24px 36px;
+  }
+  .cabecalho-termos p {
+    font-size: 16px;
+  }
+  .texto-termos h2 {
+    font-size: 21px;
+  }
+}
+
+.pagina-documento {
+  display: block;
+  padding: 0;
+  color: #fff;
+  background:
+    linear-gradient(#002b20eb, #002b20f7),
+    url("./fundo-biblioteca-brasil.png") center / cover fixed;
+}
+.cabecalho-documento {
+  padding-top: 36px;
+}
+.pagina-documento .cabecalho-biblioteca .marca-biblioteca > span {
+  font-size: 24px;
+}
+.pagina-documento .cabecalho-biblioteca .marca-biblioteca strong {
+  font-size: inherit;
+}
+.pagina-documento .marca-bandeira {
+  display: none;
+}
