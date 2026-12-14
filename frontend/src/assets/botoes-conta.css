@@ -13,7 +13,7 @@
 .pagina-conta .acao-conta {
   position: relative;
   overflow: hidden;
-  min-height: 54px;
+  min-height: 52px;
   padding: 12px 20px;
   border: 1px solid var(--verde);
   background: var(--verde);
@@ -34,7 +34,7 @@
   cursor: wait;
 }
 .acao-secundaria {
-  min-height: 54px;
+  min-height: 52px;
   padding: 12px 18px;
   border: 1px solid var(--verde);
   background: var(--superficie);
@@ -58,7 +58,7 @@
   gap: 7px;
 }
 .acao-cep {
-  min-height: 50px;
+  min-height: 52px;
   padding: 11px 14px;
 }
 .botao-voltar {
@@ -83,7 +83,7 @@
 .botao-login {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
   padding: 2px 0;
   border-bottom: 1px solid transparent;
   color: var(--verde) !important;
@@ -98,7 +98,7 @@
   border-bottom-color: var(--verde);
 }
 .cartao-registro .acao-conta {
-  min-height: 50px;
+  min-height: 52px;
   font-size: 15px;
 }
 @media (max-width: 480px) {

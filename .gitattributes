@@ -1,0 +1,5 @@
+# Mantém o frontend no padrão LF usado pelo Prettier e EditorConfig.
+frontend/**/*.vue text eol=lf
+frontend/**/*.ts text eol=lf
+frontend/**/*.css text eol=lf
+.gitattributes text eol=lf

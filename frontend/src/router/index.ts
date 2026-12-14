@@ -20,37 +20,37 @@ const roteador = createRouter({
     {
       path: "/feed",
       name: "feed",
-      component: () => import("@/views/FeedView.vue"),
+      component: () => import("@/views/CatalogoLivros.vue"),
     },
     {
       path: "/emprestimos",
       name: "emprestimos",
-      component: () => import("@/views/EmprestimosView.vue"),
+      component: () => import("@/views/EmprestimosUsuario.vue"),
     },
     {
       path: "/generos",
       name: "generos",
-      component: () => import("@/views/GenerosView.vue"),
+      component: () => import("@/views/GenerosLivros.vue"),
     },
     {
       path: "/lidos",
       name: "lidos",
-      component: () => import("@/views/LidosView.vue"),
+      component: () => import("@/views/LivrosLidos.vue"),
     },
     {
       path: "/agendados",
       name: "agendados",
-      component: () => import("@/views/AgendadosView.vue"),
+      component: () => import("@/views/LivrosAgendados.vue"),
     },
     {
       path: "/favoritos",
       name: "favoritos",
-      component: () => import("@/views/FavoritosView.vue"),
+      component: () => import("@/views/LivrosFavoritos.vue"),
     },
     {
       path: "/perfil",
       name: "perfil",
-      component: () => import("@/views/PerfilView.vue"),
+      component: () => import("@/views/PerfilUsuario.vue"),
     },
     {
       path: "/termos-de-uso",
@@ -119,7 +119,7 @@ const roteador = createRouter({
 
 const titulos: Record<string, string> = {
   inicio: "Início",
-  feed: "Feed",
+  feed: "Acervo",
   emprestimos: "Empréstimos",
   generos: "Gêneros",
   lidos: "Livros lidos",

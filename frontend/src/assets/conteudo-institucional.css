@@ -21,6 +21,20 @@
   align-items: center;
   min-height: 44px;
 }
+.navegacao-biblioteca .entrada-cabecalho {
+  justify-content: center;
+  padding: 8px 18px;
+  border: 1px solid #ffffff52;
+  border-radius: var(--raio-controle);
+  background: #ffffff08;
+  transition: background-color 180ms;
+}
+.navegacao-biblioteca .entrada-cabecalho:hover {
+  background: #ffffff18;
+}
+.navegacao-biblioteca .entrada-cabecalho::after {
+  display: none;
+}
 .navegacao-biblioteca a::after {
   content: "";
   position: absolute;

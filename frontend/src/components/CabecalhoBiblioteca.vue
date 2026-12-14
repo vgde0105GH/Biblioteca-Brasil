@@ -9,7 +9,9 @@ import MarcaBiblioteca from "@/components/MarcaBiblioteca.vue";
       <RouterLink :to="{ name: 'inicio', hash: '#bibliotecas' }"
         >Unidades</RouterLink
       >
-      <RouterLink :to="{ name: 'login' }">Entrar</RouterLink>
+      <RouterLink class="entrada-cabecalho" :to="{ name: 'login' }"
+        >Entrar</RouterLink
+      >
     </nav>
   </header>
 </template>
