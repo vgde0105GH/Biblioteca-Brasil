@@ -55,7 +55,34 @@ function solicitarEmprestimo() {
 
 function agendarRetirada() {
   retiradaAgendada.value = true
+  
+
+  const salvos = JSON.parse(localStorage.getItem('livrosAgendados') || '[]')
+  const codigoLivro = String(props.livro.id)
+
+  if (!salvos.some((item) => item.codigo === codigoLivro)) {
+    const hoje = new Date()
+    const prazo = new Date()
+    prazo.setDate(hoje.getDate() + 14)
+
+    salvos.push({
+      codigo: codigoLivro,
+      titulo: props.livro.titulo,
+      autor: props.livro.autor,
+      descricao: sinopse,
+      capa: props.livro.capa,
+      dataAgendada: hoje.toLocaleDateString('pt-BR'),
+      prazoLeitura: prazo.toLocaleDateString('pt-BR')
+    })
+
+    localStorage.setItem('livrosAgendados', JSON.stringify(salvos))
+  }
+
+  emit('fechar')
+  router.push('/agendados')
 }
+
+
 </script>
 
 <template>
