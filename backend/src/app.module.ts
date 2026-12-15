@@ -2,6 +2,9 @@ import { Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { SituacaoController } from "./situacao.controller";
 import { UsuariosModule } from "./usuarios/usuarios.module";
+import { BibliotecasModule } from "./bibliotecas/bibliotecas.module";
+import { LivrosModule } from "./livros/livros.module";
+import { AcervoModule } from "./acervo/acervo.module";
 
 // Dados do banco: vêm do arquivo .env, entregue pelo Docker
 function lerVariavel(nome: string): string {
@@ -29,6 +32,9 @@ function lerVariavel(nome: string): string {
       }),
     }),
     UsuariosModule,
+    BibliotecasModule,
+    LivrosModule,
+    AcervoModule,
   ],
   controllers: [SituacaoController],
 })
