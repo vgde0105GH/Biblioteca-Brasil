@@ -76,7 +76,7 @@ function agendarRetirada() {
             <span>de 5</span>
           </p>
           <button
-            class="botao-padrao secundario"
+            class="botao-padrao secundario botao-favorito"
             :aria-pressed="favorito"
             @click="alternarFavorito(livro)"
           >
