@@ -1,3 +1,4 @@
+import { Throttle } from "@nestjs/throttler";
 import {
   Body,
   Controller,
@@ -33,6 +34,7 @@ export class AcessoDevController {
   constructor(private readonly contas: UsuariosService) {}
 
   @Post("sessao")
+  @Throttle({ default: { limit: 10, ttl: 60000 } })
   @HttpCode(200)
   @Header("Cache-Control", "no-store")
   @ApiOperation({ summary: "Entra em uma conta Dev previamente autorizada" })
@@ -44,17 +46,17 @@ export class AcessoDevController {
     @Req() requisicao: Request,
     @Res({ passthrough: true }) resposta: Response,
   ) {
-    const { token, nome, perfil } = await this.contas.entrar(
+    const { token, nome, perfil, nivelAcesso } = await this.contas.entrar(
       dados,
       lerTokenSessao(requisicao),
       PerfilConta.Dev,
     );
     resposta.cookie(nomeCookieSessao, token, {
       ...opcoesCookie,
-      secure: requisicao.secure,
+      secure: process.env.COOKIE_SEGURO === "true" || requisicao.secure,
       maxAge: DURACAO_SESSAO_MS,
     });
-    return { nome, perfil };
+    return { nome, perfil, nivelAcesso };
   }
 
   @Get("sessao")

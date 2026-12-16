@@ -1,3 +1,8 @@
+import { APP_GUARD } from "@nestjs/core";
+import { ThrottlerModule, ThrottlerGuard } from "@nestjs/throttler";
+import { AcervoModule } from "./acervo/acervo.module";
+import { LeiturasModule } from "./leituras/leituras.module";
+import { EmprestimosModule } from "./emprestimos/emprestimos.module";
 import { Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { SituacaoController } from "./situacao.controller";
@@ -29,7 +34,12 @@ function lerVariavel(nome: string): string {
       }),
     }),
     UsuariosModule,
+    AcervoModule,
+    LeiturasModule,
+    EmprestimosModule,
+    ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }]),
   ],
   controllers: [SituacaoController],
+  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

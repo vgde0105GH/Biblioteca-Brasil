@@ -19,3 +19,10 @@ export function obterPerfil(categoria: CategoriaConta): PerfilConta {
       return PerfilConta.Usuario;
   }
 }
+
+// Dois níveis operacionais; categorias antigas continuam válidas no banco.
+export function obterNivelAcesso(categoria: CategoriaConta): "admin" | "user" {
+  return categoria === CategoriaConta.Admin || categoria === CategoriaConta.Dev
+    ? "admin"
+    : "user";
+}

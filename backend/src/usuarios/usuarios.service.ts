@@ -20,7 +20,7 @@ import {
 } from "./usuario.dto";
 import { CategoriaConta, Usuario } from "./usuario.entity";
 
-import { obterPerfil, PerfilConta } from "./perfil-conta";
+import { obterPerfil, obterNivelAcesso, PerfilConta } from "./perfil-conta";
 import { SessaoUsuario } from "./sessao-usuario.entity";
 
 export const DURACAO_SESSAO_MS = 24 * 60 * 60 * 1000;
@@ -133,6 +133,7 @@ export class UsuariosService {
       token,
       nome: usuario.nome,
       perfil: obterPerfil(usuario.categoria),
+      nivelAcesso: obterNivelAcesso(usuario.categoria),
     };
   }
 
@@ -155,7 +156,11 @@ export class UsuariosService {
 
   async consultarSessao(token: string) {
     const usuario = await this.obterUsuarioDaSessao(token);
-    return { nome: usuario.nome, perfil: obterPerfil(usuario.categoria) };
+    return {
+      nome: usuario.nome,
+      perfil: obterPerfil(usuario.categoria),
+      nivelAcesso: obterNivelAcesso(usuario.categoria),
+    };
   }
 
   async sair(token: string) {
