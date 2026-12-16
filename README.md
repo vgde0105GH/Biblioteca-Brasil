@@ -192,7 +192,7 @@ revisar o texto e preencher a identificação do responsável e o canal oficial 
 Para conferir, role a página inicial, abra os termos pelo rodapé e teste Entrar/Cadastrar.
 As animações respeitam a preferência de movimento reduzido. Não há nova tabela ou alteração de autenticação nesta etapa.
 
-## Padrões para a branch dev
+## Padrões do projeto
 
 O padrão atual de interface, código, autenticação e conferência está em
 [design-qa.md](design-qa.md). Ele substitui os relatos antigos de aprovação visual.
@@ -209,3 +209,11 @@ Docker, sem DBeaver. Não ativar synchronize no banco compartilhado.
 A autenticação atual usa sessão por cookie, não JWT. A revisão isolada passou,
 mas falta investigar os alertas de dependências do build, limitar tentativas de autenticação/cadastro e validar cookies Secure
 na configuração HTTPS antes de publicar. Consulte as evidências e limites em design-qa.md.
+
+## Padrão do frontend
+
+O padrão visual fica em `frontend/src/assets/padroes-visuais.css`: fonte Inter local, cores, controles, foco e movimento reduzido. As páginas do leitor usam `LayoutBiblioteca.vue`, em `src/components/layout`, com cabeçalho e menu compartilhados. Os componentes de livros ficam em `src/components/livros`.
+
+Os nomes das telas estão em português; as URLs continuam iguais. Os critérios e a verificação desta revisão estão em [design-qa.md](design-qa.md). Catálogo, favoritos, agenda e perfil ainda incluem dados demonstrativos ou locais; esta revisão não implementa empréstimos no backend. A tela da equipe `CadastroLivro.vue` foi preservada, ainda sem rota ativa.
+
+A revisão completa de responsividade incluiu 14 telas/componentes em 11 tamanhos, de 320px a 2560px, com estados de formulário, listas, perfil e área Dev. O formulário de livros preservado da equipe também usa o padrão visual, mantendo-se sem rota ativa. Consulte os resultados e limites no design-qa.md.

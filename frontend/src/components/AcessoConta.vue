@@ -22,7 +22,11 @@ const { email, senha, conta, enviando, consultando, mensagem, entrar, sair } =
       <header class="cabecalho-formulario">
         <h1 id="titulo-login">
           {{
-            somenteDev ? "Acesso Dev" : conta ? "Bem-vindo de volta" : "Login"
+            somenteDev
+              ? "Acesso Dev"
+              : conta
+                ? "Bem-vindo de volta"
+                : "Entre na sua conta"
           }}
         </h1>
         <p v-if="!conta" class="subtitulo-formulario">

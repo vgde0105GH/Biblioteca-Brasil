@@ -1,0 +1,92 @@
+/* Efeitos feitos com CSS: mude os tempos e as distâncias para ajustar. */
+.botao-favorito[aria-pressed="true"] {
+  background: #edf5ef;
+  border-color: #9bb8a4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Os cartões entram uma única vez, com um pequeno intervalo. */
+  .grade-acervo > .cartao-acervo,
+  .lista-leituras > .item-leitura {
+    animation: aparecer-item 400ms ease-out backwards;
+  }
+  :is(.grade-acervo, .lista-leituras) > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+  :is(.grade-acervo, .lista-leituras) > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+  :is(.grade-acervo, .lista-leituras) > :nth-child(4) {
+    animation-delay: 180ms;
+  }
+  :is(.grade-acervo, .lista-leituras) > :nth-child(n + 5) {
+    animation-delay: 240ms;
+  }
+  .grade-acervo > .cartao-acervo:focus-within,
+  .lista-leituras > .item-leitura:focus-within {
+    animation: none;
+  }
+
+  .botao-favorito[aria-pressed="true"] > svg {
+    animation: destacar-favorito 300ms ease-out;
+  }
+  .filtro-genero {
+    transition:
+      background-color 180ms,
+      border-color 180ms,
+      color 180ms,
+      transform 180ms;
+  }
+  .filtro-genero:active {
+    transform: scale(0.97);
+  }
+  .link-menu > svg {
+    transition: transform 180ms;
+  }
+  .notificacoes[open] .painel-notificacoes {
+    animation: revelar-pagina 180ms ease-out;
+  }
+
+  /* A seta sugere a rolagem duas vezes e depois fica parada. */
+  .convite-bibliotecas > svg {
+    animation: indicar-rolagem 1600ms 1400ms ease-in-out 2;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .filtro-genero:hover {
+    transform: translateY(-2px);
+  }
+  .link-menu:hover > svg {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes aparecer-item {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes destacar-favorito {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+@keyframes indicar-rolagem {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}

@@ -121,3 +121,25 @@ localhost:3000        localhost:8080         (online, fora do Docker)
 - Usar feat para funcionalidades, fix para correções, style para acabamento visual e docs para documentação. Reservar refactor para reorganização interna real, sempre com descrição concreta.
 - Não criar commits vazios nem alterar arquivos sem necessidade para mudar a mensagem exibida na lista do GitHub.
 - Não reescrever commits já publicados ou de integrantes da equipe sem autorização específica.
+
+## Padrão visual compartilhado
+
+- Tokens, fonte Inter local, foco e movimento reduzido ficam em frontend/src/assets/padroes-visuais.css. Usar os mesmos valores nas telas públicas e internas.
+- Páginas do leitor usam components/layout/LayoutBiblioteca.vue. Menu, cabeçalho, estados vazios e dialog são compartilhados. Componentes de livros ficam em components/livros.
+- Arquivos de telas usam nomes em português: CatalogoLivros, GenerosLivros, LivrosFavoritos, LivrosLidos, LivrosAgendados e PerfilUsuario. As rotas existentes são preservadas.
+- Estilos de responsabilidade própria ficam em assets; componentes usam scoped quando necessário. Não duplicar menu e cabeçalho por tela.
+- As telas de acervo existentes foram padronizadas visualmente. Não afirmar que dados locais, edição de perfil ou ações demonstrativas foram gravados no banco. Não implementar empréstimos no backend sem nova solicitação.
+- Dialogs usam dialog nativo para foco, Escape e bloqueio do conteúdo de fundo. Menus no celular devem ter controles de 44px e aria-expanded.
+- O fluxo de autenticação continua com cookies; não imprimir credenciais, resposta da conta ou erros HTTP completos no console.
+
+## Ícones da interface
+
+- Usar ícones SVG da biblioteca Lucide, já instalada em @lucide/vue, nos botões, menus, campos e estados da interface.
+- Não usar emojis, emoticons ou caracteres soltos como substitutos de ícones.
+- Ícones decorativos recebem aria-hidden; controles sem texto precisam de nome acessível em português. Manter tamanhos e espessuras coerentes com o componente compartilhado.
+
+## Movimentos simples
+
+- Os efeitos adicionais ficam em frontend/src/assets/efeitos-simples.css, usando transition e @keyframes. Manter código curto, comentado em português e fácil de ajustar.
+- Entradas e respostas aos cliques são curtas; a indicação de rolagem se repete apenas duas vezes. Respeitar prefers-reduced-motion e manter a rolagem natural.
+- Conferir se foco, cliques e hover continuam funcionando após as animações; ícones permanecem SVG da Lucide.

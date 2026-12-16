@@ -28,23 +28,16 @@ export function usarAcessoConta(somenteDev: boolean) {
   );
 
   async function receberConta(resposta: ContaAutenticada | null) {
-    console.log("Resposta recebida:", resposta);
-    console.log("Somente Dev:", somenteDev);
-
     if (!resposta) {
       throw new Error("A API não confirmou sua conta.");
     }
 
     if (resposta.perfil === "dev") {
-      console.log("Redirecionando para o painel Dev...");
-
       await roteador.replace({ name: "painel-dev" });
       return;
     }
 
     if (!somenteDev) {
-      console.log("Redirecionando para o Feed...");
-
       await roteador.replace({ name: "feed" });
       return;
     }
@@ -91,8 +84,6 @@ export function usarAcessoConta(somenteDev: boolean) {
 
       await receberConta(resposta);
     } catch (erro) {
-      console.error("Erro durante o login:", erro);
-
       mensagem.value =
         erro instanceof ErroApi && [401, 403].includes(erro.status)
           ? erro.message

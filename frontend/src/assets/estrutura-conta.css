@@ -1,28 +1,11 @@
-@font-face {
-  font-family: "Inter";
-  src: url("/fontes/inter-variavel.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
 .pagina-conta {
-  --tinta: #223c30;
-  --suave: #627168;
-  --verde: #00603c;
-  --verde-escuro: #00472d;
-  --borda: #d5e0d9;
-  --superficie: #fff;
-  --superficie-suave: #f3f7f4;
-  --erro: #ac293e;
-  --raio-controle: 12px;
-  --dourado: #f3d77a;
   box-sizing: border-box;
   min-height: 100svh;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(430px, 640px);
+  grid-template-columns: minmax(0, 1fr) minmax(430px, 600px);
   align-items: center;
   gap: clamp(40px, 5vw, 90px);
-  padding: 40px clamp(40px, 5.3vw, 110px);
+  padding: 40px max(40px, calc((100vw - 1400px) / 2));
   background: #005538 url("./fundo-biblioteca-brasil.png") left center / cover
     fixed no-repeat;
   color: var(--tinta);
@@ -129,6 +112,10 @@
   font-size: 18px;
   line-height: 1.55;
   max-width: 480px;
+}
+.conteudo-cadastro:has(.cartao-login) {
+  max-width: 560px;
+  justify-self: end;
 }
 .conteudo-cadastro {
   min-width: 0;
