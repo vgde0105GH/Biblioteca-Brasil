@@ -51,6 +51,30 @@ const comentarios = [
 
 function solicitarEmprestimo() {
   emprestimoSolicitado.value = true
+
+    const salvos = JSON.parse(localStorage.getItem('biblioteca_emprestimos') || '[]')
+  const jaExiste = salvos.some((item) => item.id === props.livro.id)
+
+  if (!jaExiste) {
+    const hoje = new Date()
+    const devolucao = new Date()
+    devolucao.setDate(hoje.getDate() + 14)
+
+    salvos.push({
+      id: props.livro.id,
+      titulo: props.livro.titulo,
+      autor: props.livro.autor,
+      capa: props.livro.capa,
+      dataRetirada: hoje.toLocaleDateString('pt-BR'),
+      dataDevolucao: devolucao.toISOString().split('T')[0]
+    })
+
+    localStorage.setItem('biblioteca_emprestimos', JSON.stringify(salvos))
+  }
+
+  emit('fechar')
+  router.push('/emprestimos')
+
 }
 
 function agendarRetirada() {
