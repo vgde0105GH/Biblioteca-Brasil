@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import { BookOpen } from "@lucide/vue";
+
 const propriedades = defineProps<{
   capa?: string;
   compacta?: boolean;
@@ -47,10 +47,7 @@ function conferirCapa(evento: Event) {
       role="img"
       :aria-label="`Capa tipográfica de ${titulo}`"
     >
-      <BookOpen :size="28" :stroke-width="1.2" aria-hidden="true" /><strong>{{
-        titulo
-      }}</strong
-      ><span v-if="autor">{{ autor }}</span>
+      <strong>{{ titulo }}</strong><span v-if="autor">{{ autor }}</span>
     </div>
   </div>
 </template>
@@ -67,8 +64,11 @@ function conferirCapa(evento: Event) {
   background: var(--superficie-suave);
   box-shadow:
     inset 0 0 0 1px #0001,
-    1px 3px 3px #061a1429,
-    3px 12px 14px -8px #061a1466;
+    1px 3px 3px #061a1029,
+    4px 14px 16px -9px #061a1075;
+  transition:
+    transform var(--fluidez),
+    box-shadow var(--fluidez);
 }
 .capa-livro::after {
   content: "";
@@ -98,17 +98,18 @@ img,
 .capa-alternativa {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  gap: 7cqw;
+  gap: 6cqw;
   text-align: center;
   color: white;
-  padding: 24% 10% 12%;
+  padding: 34% 10% 0;
+  isolation: isolate;
   background:
-    repeating-linear-gradient(120deg, #fff1 0 1px, transparent 1px 5px),
+    radial-gradient(#fff2 0.4px, transparent 0.8px) 0 0 / 3px 3px,
     radial-gradient(
       circle at 82% 90%,
-      hsl(calc(var(--matiz) + 55deg) 78% 53%),
+      hsl(calc(var(--matiz) + 45deg) 62% 48%),
       transparent 33%
     ),
     linear-gradient(
@@ -120,7 +121,6 @@ img,
 .capa-alternativa[data-estampa="3"] {
   align-items: flex-start;
   text-align: left;
-  justify-content: center;
   padding-inline: 13%;
 }
 .capa-alternativa[data-estampa="3"] strong {
@@ -143,9 +143,10 @@ img,
 .capa-alternativa:before {
   content: "";
   position: absolute;
+  z-index: -1;
   width: 135%;
   aspect-ratio: 1;
-  bottom: -55%;
+  bottom: -62%;
   left: -50%;
   border-radius: 50%;
   background: repeating-radial-gradient(
@@ -155,6 +156,17 @@ img,
   );
   pointer-events: none;
 }
+.capa-alternativa[data-estampa="1"]::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  width: 31%;
+  aspect-ratio: 1;
+  bottom: 15%;
+  left: 18%;
+  border-radius: 50%;
+  background: linear-gradient(#ffedc4, #ff9062);
+}
 .capa-alternativa[data-estampa="1"]::before {
   width: 100%;
   left: 0;
@@ -163,7 +175,7 @@ img,
   border-radius: 0;
   background: repeating-linear-gradient(
     135deg,
-    #ffedc459 0 2px,
+    hsl(var(--matiz) 55% 14%) 0 2px,
     transparent 2px 4cqw
   );
   clip-path: polygon(0 20%, 36% 65%, 64% 25%, 100% 80%, 100% 100%, 0 100%);
@@ -177,7 +189,7 @@ img,
 .capa-alternativa[data-estampa="2"]::before {
   width: 68%;
   left: 16%;
-  bottom: -28%;
+  bottom: -19%;
   background: repeating-linear-gradient(
     0deg,
     #fef3c7aa 0 1.6cqw,
@@ -210,26 +222,31 @@ img,
   text-transform: uppercase;
   -webkit-line-clamp: 2;
 }
-.capa-alternativa svg {
-  width: 14cqw;
-  height: 14cqw;
-  flex: none;
-  color: #ffefbc;
-}
+
 @container (max-width:165px) {
   .capa-alternativa {
-    padding-top: 36%;
+    padding-top: 42%;
     gap: 4cqw;
   }
-  .capa-alternativa svg {
-    display: none;
+  .capa-alternativa strong {
+    -webkit-line-clamp: 3;
   }
 }
 .capa-livro.capa-compacta {
   width: 100px;
   flex: 0 0 100px;
 }
+.capa-compacta .capa-alternativa {
+  padding-top: 24%;
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cartao-acervo:hover .capa-livro {
+    transform: perspective(900px) rotateY(-7deg);
+    box-shadow:
+      inset 0 0 0 1px #0001,
+      2px 4px 5px #061a1029,
+      12px 22px 26px -12px #061a108c;
+  }
   .cartao-acervo:hover .capa-livro img,
   .cartao-acervo:hover .capa-alternativa {
     transform: scale(1.05);

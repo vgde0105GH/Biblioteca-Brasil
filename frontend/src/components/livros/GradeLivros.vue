@@ -3,6 +3,7 @@ import CartaoLivro from "./CartaoLivro.vue";
 import { usarFavoritos, type Livro } from "@/composables/usarFavoritos";
 const propriedades = defineProps<{
   livros: Livro[];
+  bibliotecaId?: number;
   listaFavoritos?: ReturnType<typeof usarFavoritos>;
 }>();
 defineEmits<{ detalhes: [livro: Livro] }>();
@@ -27,6 +28,7 @@ const {
       v-for="(livro, indice) in livros"
       :key="livro.id"
       :livro="livro"
+      :biblioteca-id="bibliotecaId"
       :style="{ '--atraso': Math.min(indice, 7) * 65 + 'ms' }"
       :favorito="estaNosFavoritos(livro.id)"
       :ocupado="carregando || enviando || !!erro"

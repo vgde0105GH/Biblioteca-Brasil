@@ -34,7 +34,7 @@ withDefaults(
   border: 1px solid var(--borda);
   border-radius: var(--raio-cartao);
   background:
-    radial-gradient(ellipse at center top, #10b98110, transparent 62%),
+    radial-gradient(ellipse at center top, #22a76510, transparent 62%),
     var(--superficie);
   animation: aparecer-item 440ms ease-out backwards;
   text-align: center;
@@ -47,10 +47,10 @@ withDefaults(
   width: 66px;
   height: 66px;
   margin-bottom: 32px;
-  border: 1px solid #10b98144;
+  border: 1px solid #22a76544;
   box-shadow:
-    0 0 0 8px #10b9810c,
-    0 0 0 16px #10b98106;
+    0 0 0 8px #22a7650c,
+    0 0 0 16px #22a76506;
   border-radius: 20px;
   background: var(--verde-suave);
   color: var(--verde);

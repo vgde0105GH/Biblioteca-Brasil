@@ -6,7 +6,7 @@ export const secoesTermos = [
     titulo: "1. Sobre o portal",
     paragrafos: [
       "A Biblioteca Brasil é um portal desenvolvido como projeto acadêmico para apresentar as unidades de Porto Alegre, Santa Cruz e Curitiba e permitir o cadastro e o acesso à conta de seus usuários.",
-      "As informações sobre acervos, estantes, equipes e usuários apresentam as unidades. Esses números não constituem uma consulta em tempo real à disponibilidade de um exemplar.",
+      "As informações sobre acervos e estantes apresentam as unidades. Esses números não constituem uma consulta em tempo real à disponibilidade de um exemplar.",
     ],
   },
   {

@@ -1,5 +1,6 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 
+// Move e escurece a foto da home conforme a rolagem.
 export function usarCenarioInicio() {
   const pagina = ref<HTMLElement | null>(null);
   let secaoSobre: HTMLElement | null = null;
@@ -15,7 +16,16 @@ export function usarCenarioInicio() {
       "--ondas",
       (progresso * altura * 0.24).toFixed(2) + "px",
     );
-    estilo.setProperty("--giro", (progresso * 28).toFixed(2) + "deg");
+    estilo.setProperty("--zoom-foto", (1 + progresso * 0.12).toFixed(4));
+    estilo.setProperty(
+      "--nitidez",
+      Math.max(1 - progresso * 1.35, 0).toFixed(3),
+    );
+    const percurso = document.documentElement.scrollHeight - window.innerHeight;
+    estilo.setProperty(
+      "--progresso-pagina",
+      (percurso > 0 ? Math.min(window.scrollY / percurso, 1) : 0).toFixed(4),
+    );
     estilo.setProperty(
       "--recuo",
       (progresso * altura * 0.09).toFixed(2) + "px",

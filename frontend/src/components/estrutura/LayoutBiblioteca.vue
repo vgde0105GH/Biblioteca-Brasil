@@ -21,5 +21,5 @@ defineProps<{ titulo: string; descricao?: string }>();
   </div>
 </template>
 
-<style src="@/assets/area-biblioteca.css"></style>
-<style src="@/assets/acervo-biblioteca.css"></style>
+<style src="@/assets/estilos/gerais/layout-biblioteca.css"></style>
+<style src="@/assets/estilos/leitor/acervo-biblioteca.css"></style>

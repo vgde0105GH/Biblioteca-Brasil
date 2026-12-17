@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ArrowRight } from "@lucide/vue";
-import { usarAnimacaoBiblioteca } from "@/composables/usarAnimacaoBiblioteca";
+import { usarAnimacaoAoRolar } from "@/composables/usarAnimacaoAoRolar";
 
-const { elemento, animar, visivel } = usarAnimacaoBiblioteca();
+const { elemento, animar, visivel } = usarAnimacaoAoRolar();
 </script>
 
 <template>

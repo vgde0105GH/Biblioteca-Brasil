@@ -1,8 +1,9 @@
 import { atualizarSessao } from "@/composables/usarSessao";
+import { nextTick } from "vue";
 import { createRouter, createWebHistory } from "vue-router";
-import InicioBiblioteca from "@/views/InicioBiblioteca.vue";
+import InicioBiblioteca from "@/views/publicas/InicioBiblioteca.vue";
 import { consultarSessaoDev, consultarSessao, ErroApi } from "@/services/api";
-import CadastroUsuario from "@/views/CadastroUsuario.vue";
+import CadastroUsuario from "@/views/publicas/CadastroUsuario.vue";
 
 const roteador = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -11,25 +12,26 @@ const roteador = createRouter({
     {
       path: "/administracao/inventario",
       name: "inventario",
-      component: () => import("@/views/InventarioBiblioteca.vue"),
+      component: () => import("@/views/administracao/InventarioBiblioteca.vue"),
       meta: { exigeSessao: true, exigeAdmin: true },
     },
     {
       path: "/administracao/leitores",
       name: "leitores-administracao",
-      component: () => import("@/views/LeitoresAdministracao.vue"),
+      component: () =>
+        import("@/views/administracao/LeitoresAdministracao.vue"),
       meta: { exigeSessao: true, exigeAdmin: true },
     },
     {
       path: "/administracao",
       name: "administracao",
-      component: () => import("@/views/AdministracaoBiblioteca.vue"),
+      component: () => import("@/views/administracao/PainelAdministracao.vue"),
       meta: { exigeSessao: true, exigeAdmin: true },
     },
     {
       path: "/administracao/livros/novo",
       name: "cadastro-livro",
-      component: () => import("@/views/CadastroLivro.vue"),
+      component: () => import("@/views/administracao/CadastroLivro.vue"),
       meta: { exigeSessao: true, exigeAdmin: true },
     },
     {
@@ -46,63 +48,63 @@ const roteador = createRouter({
       path: "/feed",
       meta: { exigeSessao: true },
       name: "feed",
-      component: () => import("@/views/CatalogoLivros.vue"),
+      component: () => import("@/views/leitor/CatalogoLivros.vue"),
     },
     {
       path: "/emprestimos",
       meta: { exigeSessao: true },
       name: "emprestimos",
-      component: () => import("@/views/EmprestimosUsuario.vue"),
+      component: () => import("@/views/leitor/EmprestimosUsuario.vue"),
     },
     {
       path: "/generos",
       meta: { exigeSessao: true },
       name: "generos",
-      component: () => import("@/views/GenerosLivros.vue"),
+      component: () => import("@/views/leitor/GenerosLivros.vue"),
     },
     {
       path: "/lidos",
       meta: { exigeSessao: true },
       name: "lidos",
-      component: () => import("@/views/LivrosLidos.vue"),
+      component: () => import("@/views/leitor/LivrosLidos.vue"),
     },
     {
       path: "/agendados",
       meta: { exigeSessao: true },
       name: "agendados",
-      component: () => import("@/views/LivrosAgendados.vue"),
+      component: () => import("@/views/leitor/LivrosAgendados.vue"),
     },
     {
       path: "/favoritos",
       meta: { exigeSessao: true },
       name: "favoritos",
-      component: () => import("@/views/LivrosFavoritos.vue"),
+      component: () => import("@/views/leitor/LivrosFavoritos.vue"),
     },
     {
       path: "/perfil",
       meta: { exigeSessao: true },
       name: "perfil",
-      component: () => import("@/views/PerfilUsuario.vue"),
+      component: () => import("@/views/leitor/PerfilUsuario.vue"),
     },
     {
       path: "/termos-de-uso",
       name: "termos-de-uso",
-      component: () => import("@/views/TermosDeUso.vue"),
+      component: () => import("@/views/publicas/TermosDeUso.vue"),
     },
     {
       path: "/login",
       name: "login",
-      component: () => import("@/views/AcessoUsuario.vue"),
+      component: () => import("@/views/publicas/AcessoUsuario.vue"),
     },
     {
       path: "/dev/login",
       name: "login-dev",
-      component: () => import("@/views/AcessoDesenvolvedor.vue"),
+      component: () => import("@/views/desenvolvedor/AcessoDesenvolvedor.vue"),
     },
     {
       path: "/dev",
       name: "painel-dev",
-      component: () => import("@/views/AreaDesenvolvedor.vue"),
+      component: () => import("@/views/desenvolvedor/AreaDesenvolvedor.vue"),
 
       beforeEnter: async () => {
         try {
@@ -149,6 +151,7 @@ const roteador = createRouter({
         },
 });
 
+// Antes de abrir a tela, confiro na API o login e o acesso.
 roteador.beforeEach(async (destino) => {
   if (!destino.meta.exigeSessao) return true;
   try {
@@ -163,6 +166,7 @@ roteador.beforeEach(async (destino) => {
       name: "login",
       query: {
         acesso: destino.meta.exigeAdmin ? "admin" : undefined,
+        destino: destino.fullPath,
         motivo:
           erro instanceof ErroApi && erro.status === 401
             ? "restrito"
@@ -170,6 +174,32 @@ roteador.beforeEach(async (destino) => {
       },
     };
   }
+});
+
+// Anima a troca de telas nos navegadores com View Transitions; nos demais, troca direto.
+roteador.beforeResolve((destino, origem) => {
+  if (
+    !document.startViewTransition ||
+    !origem.matched.length ||
+    destino.path === origem.path ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+    return;
+  return new Promise<void>((liberar) => {
+    const transicao = document.startViewTransition(
+      () =>
+        new Promise<void>((concluir) => {
+          const remover = roteador.afterEach(async () => {
+            remover();
+            await nextTick();
+            concluir();
+          });
+          liberar();
+        }),
+    );
+    // Uma navegação seguinte pode interromper a animação sem afetar a troca.
+    transicao.ready.catch(() => undefined);
+  });
 });
 
 const titulos: Record<string, string> = {

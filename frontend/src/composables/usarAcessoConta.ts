@@ -29,6 +29,13 @@ export function usarAcessoConta(somenteDev: boolean) {
         : "",
   );
 
+  // Volta à tela interna pedida antes do login; o roteador confere a permissão.
+  function telaPedida() {
+    const caminho = rota.query.destino;
+    if (typeof caminho !== "string" || !/^\/(?!\/)/.test(caminho)) return null;
+    return roteador.resolve(caminho).meta.exigeSessao ? caminho : null;
+  }
+
   async function receberConta(resposta: ContaAutenticada | null) {
     if (!resposta) {
       throw new Error("A API não confirmou sua conta.");
@@ -42,7 +49,7 @@ export function usarAcessoConta(somenteDev: boolean) {
       return;
     }
     if (!somenteDev && resposta.nivelAcesso === "admin") {
-      await roteador.replace({ name: "administracao" });
+      await roteador.replace(telaPedida() ?? { name: "administracao" });
       return;
     }
     if (resposta.perfil === "dev") {
@@ -51,7 +58,7 @@ export function usarAcessoConta(somenteDev: boolean) {
     }
 
     if (!somenteDev) {
-      await roteador.replace({ name: "feed" });
+      await roteador.replace(telaPedida() ?? { name: "feed" });
       return;
     }
 

@@ -31,7 +31,7 @@ defineEmits<{ tentar: [] }>();
   content: "";
   width: 18px;
   height: 18px;
-  border: 2px solid #10b98133;
+  border: 2px solid #22a76533;
   border-top-color: var(--verde);
   border-radius: 50%;
 }

@@ -64,7 +64,7 @@ async function sair() {
     <div class="marca-menu">
       <RouterLink to="/" aria-label="Biblioteca Brasil — início">
         <BookOpen :size="30" :stroke-width="1.6" aria-hidden="true" />
-        <span>Biblioteca <strong class="cores-brasil">Brasil</strong></span>
+        <span>Biblioteca <strong>Brasil</strong></span>
       </RouterLink>
       <button
         ref="botaoMenu"
@@ -133,4 +133,4 @@ async function sair() {
   </aside>
 </template>
 
-<style scoped src="@/assets/menu-lateral.css"></style>
+<style scoped src="@/assets/estilos/gerais/menu-lateral.css"></style>

@@ -23,6 +23,7 @@ const api = axios.create({
   timeout: 15000,
 });
 
+// Guarda o status e a mensagem que o backend mandou.
 export class ErroApi extends Error {
   constructor(
     public status: number,
@@ -48,6 +49,7 @@ async function pedir<T>(
   try {
     const resposta = await api.request<T>({
       url: caminho,
+      // Envia o cookie só para a nossa API, não para sites externos.
       withCredentials: !caminho.startsWith("https://"),
       ...opcoes,
     });
@@ -96,6 +98,7 @@ export async function consultarCep(cep: string): Promise<EnderecoCep> {
   }
 }
 
+// Igual ao pedir, mas exige que venha uma resposta.
 async function obter<T>(
   caminho: string,
   opcoes: AxiosRequestConfig = {},

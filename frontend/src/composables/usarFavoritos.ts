@@ -39,6 +39,7 @@ export function usarFavoritos() {
       if (estaNosFavoritos(livro.id))
         await removerLeitura("favorito", livro.id);
       else await guardarLeitura("favorito", livro.id);
+      // Avisa as outras telas que a lista mudou.
       window.dispatchEvent(new Event("favoritos-alterados"));
     } catch (falha) {
       erro.value =

@@ -1,9 +1,29 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import { ArrowUpRight, Star, Heart } from "@lucide/vue";
 import CapaLivro from "./CapaLivro.vue";
 import type { Livro } from "@/interfaces/livro.interface";
-defineProps<{ livro: Livro; favorito: boolean; ocupado: boolean }>();
+const propriedades = defineProps<{
+  livro: Livro;
+  bibliotecaId?: number;
+  favorito: boolean;
+  ocupado: boolean;
+}>();
 defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
+// Conta exemplares aptos; a data livre só é confirmada na solicitação.
+const quantidade = computed(() =>
+  propriedades.bibliotecaId
+    ? (propriedades.livro.unidades?.find(
+        (item) => item.bibliotecaId === propriedades.bibliotecaId,
+      )?.quantidade ?? 0)
+    : propriedades.livro.exemplares,
+);
+const descricaoAcervo = computed(() => {
+  if (!quantidade.value) return "Sem exemplares";
+  return quantidade.value === 1
+    ? "1 exemplar"
+    : `${quantidade.value} exemplares`;
+});
 </script>
 <template>
   <article class="cartao-acervo cartao-interativo">
@@ -30,6 +50,9 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
           aria-hidden="true"
         />
       </button>
+      <span class="acervo-cartao" :class="{ 'sem-exemplares': !quantidade }">{{
+        descricaoAcervo
+      }}</span>
     </div>
     <div class="dados-cartao">
       <div class="linha-genero">
@@ -64,6 +87,11 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
   isolation: isolate;
   position: relative;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .cartao-acervo:has(.detalhes-cartao:active) {
+    scale: 0.98;
+  }
+}
 .moldura-livro {
   position: relative;
 }
@@ -77,12 +105,16 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #061a1499;
-  box-shadow: 0 3px 12px #061a1426;
-  border: 1px solid #ffffff70;
-  backdrop-filter: blur(12px);
+  background: #061a1073;
+  box-shadow:
+    inset 0 1px 0 #ffffff2e,
+    0 4px 14px #061a1033;
+  border: 1px solid #ffffff40;
+  backdrop-filter: blur(12px) saturate(1.4);
   color: white;
   transition:
+    scale var(--resposta),
+    color var(--resposta),
     background var(--fluidez),
     transform var(--fluidez);
 }
@@ -91,19 +123,52 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
 }
 .favoritar-capa[aria-pressed="true"] {
   color: #be123c;
-  background: #fff1f2ef;
+  background: #fff1f2db;
+  border-color: #ffffffb3;
 }
 .favoritar-capa[aria-pressed="true"] svg {
   animation: destacar-favorito 320ms;
 }
 .favoritar-capa:active {
-  background: #061a14bf;
+  background: #061a10bf;
+}
+.acervo-cartao {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid #ffffff2e;
+  border-radius: 999px;
+  background: #061a10b8;
+  backdrop-filter: blur(12px);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.acervo-cartao::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--esmeralda);
+  box-shadow: 0 0 8px var(--esmeralda);
+}
+.acervo-cartao.sem-exemplares::before {
+  background: #cbd5e1;
+  box-shadow: none;
 }
 .dados-cartao {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 18px 8px 4px;
+  padding: 22px 6px 6px;
 }
 .linha-genero {
   display: flex;
@@ -179,9 +244,6 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
   z-index: 1;
   border-radius: var(--raio-cartao);
 }
-.cartao-acervo:has(.detalhes-cartao:active) {
-  scale: 0.98;
-}
 .cartao-acervo:has(.detalhes-cartao:focus-visible) {
   outline: 2px solid var(--verde);
   outline-offset: 3px;
@@ -197,6 +259,11 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
   .favoritar-capa {
     right: 4px;
     top: 4px;
+  }
+  .acervo-cartao {
+    left: 8px;
+    bottom: 8px;
+    padding-inline: 8px;
   }
   .detalhes-cartao {
     gap: 4px;

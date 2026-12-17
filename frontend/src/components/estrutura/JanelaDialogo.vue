@@ -35,12 +35,12 @@ onMounted(() => janela.value?.showModal());
   border-radius: 24px;
   color: var(--tinta);
   background: white;
-  box-shadow: 0 24px 100px #00291e33;
+  box-shadow: 0 24px 100px #07221533;
   overflow-y: auto;
   animation: revelar-pagina 220ms ease both;
 }
 .janela-dialogo::backdrop {
-  background: #061a1499;
+  background: #061a1099;
   backdrop-filter: blur(10px);
 }
 .fechar-dialogo {

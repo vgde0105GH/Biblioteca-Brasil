@@ -4,7 +4,7 @@ import { useRouter } from "vue-router";
 import { Heart, BookCheck } from "@lucide/vue";
 import JanelaDialogo from "@/components/estrutura/JanelaDialogo.vue";
 import CapaLivro from "./CapaLivro.vue";
-import SolicitacaoEmprestimo from "./SolicitacaoEmprestimo.vue";
+import SolicitacaoEmprestimo from "@/components/emprestimos/SolicitacaoEmprestimo.vue";
 import { usarFavoritos } from "@/composables/usarFavoritos";
 import { guardarLeitura, ErroApi } from "@/services/api";
 import type { Livro } from "@/interfaces/livro.interface";
@@ -135,4 +135,4 @@ function emprestimoEnviado() {
     </div>
   </JanelaDialogo>
 </template>
-<style scoped src="@/assets/detalhes-livro.css"></style>
+<style scoped src="@/assets/estilos/leitor/detalhes-livro.css"></style>
