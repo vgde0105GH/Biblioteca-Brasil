@@ -57,7 +57,8 @@ docker run --rm --mount "type=bind,source=${PWD},target=/projeto,readonly" -w /p
 - Rotas internas usam `meta.exigeSessao` e `meta.exigeAdmin`. O `beforeEach` do roteador consulta a sessão na API a cada navegação e alimenta `usarSessao`; não há Pinia. Rota nova também precisa de título no mapa `titulos`.
 - `services/api.ts` converte respostas de erro em `ErroApi` (status e mensagem do backend), que as telas mostram. Usar `obter` quando há corpo e `pedir` para respostas 204.
 - Para leituras, usar `usarConsultaApi` (carregamento, erro e descarte de respostas antigas) com `EstadoConsulta`. Instâncias de `usarFavoritos` se sincronizam pelo evento `favoritos-alterados` do window.
-- Telas internas são envolvidas por `LayoutBiblioteca`. Os tokens ficam em `padroes-visuais.css`. Vários CSS de `assets/estilos` são importados sem `scoped` e valem globalmente: conferir colisões de classes.
+- Telas internas são envolvidas por `LayoutBiblioteca`. Não há arquivos .css: cada estilo fica no `.vue` que o usa. Os gerais ficam em `components/estilos` (`EstilosGerais` e `EstilosConta`, renderizados no `App.vue`; `EstilosAdministracao`, nas telas de administração, por último para manter a ordem). Tokens em `EstilosGerais.vue`. Blocos `<style>` sem `scoped` valem globalmente: conferir colisões de classes.
+- As animações da página inicial são TypeScript (`usarMovimento.ts`, `usarAberturaInicio.ts`, `usarAnimacaoAoRolar.ts`), com a Web Animations API, e não animam quando o sistema pede movimento reduzido.
 
 ## Banco e dados pessoais
 

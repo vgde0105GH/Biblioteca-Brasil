@@ -1,3 +1,7 @@
+<!-- Visual das telas da administração. -->
+<template></template>
+
+<style>
 .acoes-administracao {
   display: flex;
   flex-wrap: wrap;
@@ -238,3 +242,4 @@
 .resumo-administracao .metrica-alerta dd {
   color: var(--erro);
 }
+</style>

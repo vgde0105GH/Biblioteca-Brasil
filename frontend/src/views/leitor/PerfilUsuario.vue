@@ -128,7 +128,92 @@ async function salvar() {
     </template>
   </LayoutBiblioteca>
 </template>
-<style scoped src="@/assets/estilos/leitor/perfil-usuario.css"></style>
+<style scoped>
+.cartao-perfil {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 32px;
+  margin-bottom: 28px;
+  border: var(--linha-cartao);
+  border-radius: var(--raio-cartao);
+  max-width: 960px;
+  background: linear-gradient(145deg, #eefbf4, white 58%);
+  box-shadow: var(--sombra-cartao);
+}
+.area-avatar {
+  display: grid;
+  flex-shrink: 0;
+  justify-items: center;
+  gap: 12px;
+}
+.area-avatar > .foto-perfil {
+  font-size: 11px;
+  color: var(--verde);
+  box-shadow:
+    0 0 0 5px #fff,
+    var(--sombra-elevada);
+}
+.foto-perfil {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: 1px solid #cfded6;
+  border-radius: 50%;
+  background: var(--verde-suave);
+  color: var(--verde);
+}
+.foto-perfil > img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.apresentacao-perfil {
+  max-width: 100%;
+  flex: 1;
+  min-width: 0;
+}
+.rotulo-perfil {
+  color: var(--suave);
+  font-size: 14px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.apresentacao-perfil h2 {
+  margin-top: 8px;
+  font-size: clamp(22px, 2.5vw, 28px);
+  overflow-wrap: anywhere;
+}
+.apresentacao-perfil p {
+  max-width: 700px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.apresentacao-perfil .bio-perfil {
+  color: var(--verde);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .cartao-perfil {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+  .foto-perfil {
+    width: 64px;
+    height: 64px;
+  }
+  .apresentacao-perfil {
+    min-width: 0;
+  }
+}
+</style>
 <style scoped>
 .historico-perfil {
   display: flex;

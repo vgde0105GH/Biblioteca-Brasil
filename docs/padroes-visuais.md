@@ -6,7 +6,7 @@ Referência da feature/correcoes, revisada em 17/12/2026. Este documento define 
 
 - Abertura, acesso e menu em verde profundo com brilho esmeralda, linhas finas e vidro; áreas internas claras. Inter variável local.
 - A foto da biblioteca com a bandeira fica ao fundo da abertura e do acesso, escurecida para leitura. Não usar cores da bandeira em textos ou faixas.
-- Tokens centrais em `frontend/src/assets/estilos/gerais/padroes-visuais.css`: floresta #061a10, esmeralda #22a765, menta #83d6ac, verde #15673e, tinta #10241a, fundo #f8fafc, bordas #dbe4ec e erro #b42342.
+- Tokens centrais em `frontend/src/components/estilos/EstilosGerais.vue`: floresta #061a10, esmeralda #22a765, menta #83d6ac, verde #15673e, tinta #10241a, fundo #f8fafc, bordas #dbe4ec e erro #b42342.
 - Telas do leitor e da bibliotecária compartilham LayoutBiblioteca, MenuLateral, CabecalhoPagina, estados de consulta/vazios e modais em components/estrutura.
 - Cards e formulários têm bordas suaves, raio de controles de 12px e cartões de 16px; não criar uma aparência diferente por tela.
 - Ícones SVG da Lucide, decorativos com aria-hidden; controles sem texto têm nome acessível em português. Não usar emojis como ícones.

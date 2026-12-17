@@ -54,8 +54,11 @@ function mudarPagina(valor: number) {
   pagina.value = valor;
   void carregar();
 }
+// Importado por último para valer depois do layout, como antes.
+import EstilosAdministracao from "@/components/estilos/EstilosAdministracao.vue";
 </script>
 <template>
+  <EstilosAdministracao />
   <LayoutBiblioteca
     titulo="Contas e leitores"
     descricao="Pesquise o e-mail de uma conta cadastrada para conceder ou remover o acesso administrativo."
@@ -135,4 +138,3 @@ function mudarPagina(valor: number) {
     /></template>
   </LayoutBiblioteca>
 </template>
-<style src="@/assets/estilos/administracao/painel-administracao.css"></style>

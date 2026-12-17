@@ -2,7 +2,7 @@
 import { ArrowRight } from "@lucide/vue";
 import { usarAnimacaoAoRolar } from "@/composables/usarAnimacaoAoRolar";
 
-const { elemento, animar, visivel } = usarAnimacaoAoRolar();
+const { elemento } = usarAnimacaoAoRolar("ampliar");
 </script>
 
 <template>
@@ -10,11 +10,7 @@ const { elemento, animar, visivel } = usarAnimacaoAoRolar();
     class="convite-cadastro largura-institucional"
     aria-labelledby="titulo-convite"
   >
-    <div
-      ref="elemento"
-      class="faixa-cadastro bloco-animado"
-      :class="{ 'animacao-preparada': animar, 'biblioteca-visivel': visivel }"
-    >
+    <div ref="elemento" class="faixa-cadastro">
       <div>
         <h2 id="titulo-convite">Um novo capítulo começa com seu cadastro.</h2>
         <p>Crie sua conta e faça parte da Biblioteca Brasil.</p>
