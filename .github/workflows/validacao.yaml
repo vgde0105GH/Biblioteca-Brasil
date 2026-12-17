@@ -1,0 +1,38 @@
+name: Validacao do projeto
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: ["feature/**", "fix/**", develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validacao-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validar-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: docker build --target build -t biblioteca-api-teste ./backend
+      - run: docker run --rm biblioteca-api-teste npm test
+  validar-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: docker build --build-arg VITE_API_URL=http://localhost:8080 -t biblioteca-web-teste ./frontend
+  formatacao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: docker run --rm --mount "type=bind,source=${PWD},target=/projeto,readonly" -w /projeto node:24-alpine npx --yes prettier@3.10.1 --check frontend/src backend/src backend/teste frontend/package.json backend/package.json .github/workflows --ignore-unknown

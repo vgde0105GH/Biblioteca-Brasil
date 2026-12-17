@@ -1,3 +1,4 @@
+import { Throttle } from "@nestjs/throttler";
 import {
   Body,
   Controller,
@@ -6,6 +7,7 @@ import {
   Header,
   HttpCode,
   Post,
+  Query,
   Req,
   Res,
 } from "@nestjs/common";
@@ -26,12 +28,12 @@ import {
   LoginUsuarioDto,
   ContaAutenticadaDto,
 } from "./usuario.dto";
-import { DURACAO_SESSAO_MS, UsuariosService } from "./usuarios.service";
+import { UsuariosService } from "./usuarios.service";
 import {
+  apagarCookieSessao,
+  gravarCookieSessao,
   lerTokenSessao,
-  nomeCookieSessao,
-  opcoesCookie,
-} from "./cookie-sessao";
+} from "./acesso/cookie-sessao";
 
 @ApiTags("contas de usuários")
 @Controller("api/usuarios")
@@ -39,6 +41,7 @@ export class UsuariosController {
   constructor(private readonly usuariosService: UsuariosService) {}
 
   @Post()
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
   @ApiOperation({ summary: "Cadastra um leitor individual com endereço" })
   @ApiCreatedResponse({ type: ContaCriadaDto })
   @ApiBadRequestResponse()
@@ -48,26 +51,26 @@ export class UsuariosController {
   }
 
   @Post("sessao")
+  @Throttle({ default: { limit: 10, ttl: 60000 } })
   @HttpCode(200)
   @Header("Cache-Control", "no-store")
   @ApiOperation({ summary: "Entra na conta" })
   @ApiOkResponse({ type: ContaAutenticadaDto })
   @ApiUnauthorizedResponse()
   async entrar(
+    @Query("acesso") acesso: string,
     @Body() dados: LoginUsuarioDto,
     @Req() requisicao: Request,
     @Res({ passthrough: true }) resposta: Response,
   ) {
-    const { token, nome, perfil } = await this.usuariosService.entrar(
-      dados,
-      lerTokenSessao(requisicao),
-    );
-    resposta.cookie(nomeCookieSessao, token, {
-      ...opcoesCookie,
-      secure: requisicao.secure,
-      maxAge: DURACAO_SESSAO_MS,
-    });
-    return { nome, perfil };
+    const { token, nome, perfil, nivelAcesso } =
+      await this.usuariosService.entrar(
+        dados,
+        lerTokenSessao(requisicao),
+        acesso === "admin" ? "administracao" : undefined,
+      );
+    gravarCookieSessao(requisicao, resposta, token);
+    return { nome, perfil, nivelAcesso };
   }
 
   @Get("sessao")
@@ -88,9 +91,6 @@ export class UsuariosController {
     @Res({ passthrough: true }) resposta: Response,
   ) {
     await this.usuariosService.sair(lerTokenSessao(requisicao));
-    resposta.clearCookie(nomeCookieSessao, {
-      ...opcoesCookie,
-      secure: requisicao.secure,
-    });
+    apagarCookieSessao(requisicao, resposta);
   }
 }

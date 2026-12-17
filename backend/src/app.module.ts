@@ -1,3 +1,10 @@
+import { BibliotecasModule } from "./bibliotecas/bibliotecas.module";
+import { AdministracaoModule } from "./administracao/administracao.module";
+import { APP_GUARD } from "@nestjs/core";
+import { ThrottlerModule, ThrottlerGuard } from "@nestjs/throttler";
+import { AcervoModule } from "./acervo/acervo.module";
+import { LeiturasModule } from "./leituras/leituras.module";
+import { EmprestimosModule } from "./emprestimos/emprestimos.module";
 import { Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { SituacaoController } from "./situacao.controller";
@@ -29,7 +36,15 @@ function lerVariavel(nome: string): string {
       }),
     }),
     UsuariosModule,
+    BibliotecasModule,
+    AdministracaoModule,
+    AcervoModule,
+    LeiturasModule,
+    EmprestimosModule,
+    // Limite de 120 requisições por minuto para cada IP.
+    ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }]),
   ],
   controllers: [SituacaoController],
+  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

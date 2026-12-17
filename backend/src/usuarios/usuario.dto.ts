@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { PerfilConta } from "./perfil-conta";
+import { PerfilConta } from "./acesso/perfil-conta";
 import { CategoriaConta } from "./usuario.entity";
 
 export class CadastroUsuarioDto {
@@ -63,6 +63,7 @@ export class LoginUsuarioDto {
   @ApiProperty({ format: "password" }) senha!: string;
 }
 export class ContaAutenticadaDto {
+  @ApiProperty({ enum: ["admin", "user"] }) nivelAcesso!: "admin" | "user";
   @ApiProperty() nome!: string;
   @ApiProperty({ enum: PerfilConta }) perfil!: PerfilConta;
 }

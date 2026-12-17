@@ -1,0 +1,1251 @@
+{
+  "navegador": "159.0.8154.107",
+  "cenarios": 124,
+  "acoes": 20,
+  "overflow": [],
+  "fontesPequenas": [],
+  "erros": [],
+  "resultados": [
+    {
+      "rota": "/",
+      "largura": 320,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1349
+    },
+    {
+      "rota": "/login",
+      "largura": 320,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 174
+    },
+    {
+      "rota": "/cadastro",
+      "largura": 320,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 209
+    },
+    {
+      "rota": "/termos-de-uso",
+      "largura": 320,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 3638
+    },
+    {
+      "rota": "/dev/login",
+      "largura": 320,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 141
+    },
+    {
+      "rota": "/",
+      "largura": 390,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1349
+    },
+    {
+      "rota": "/login",
+      "largura": 390,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 174
+    },
+    {
+      "rota": "/cadastro",
+      "largura": 390,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 209
+    },
+    {
+      "rota": "/termos-de-uso",
+      "largura": 390,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 3638
+    },
+    {
+      "rota": "/dev/login",
+      "largura": 390,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 141
+    },
+    {
+      "rota": "/",
+      "largura": 768,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1349
+    },
+    {
+      "rota": "/login",
+      "largura": 768,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 174
+    },
+    {
+      "rota": "/cadastro",
+      "largura": 768,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 209
+    },
+    {
+      "rota": "/termos-de-uso",
+      "largura": 768,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 3638
+    },
+    {
+      "rota": "/dev/login",
+      "largura": 768,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 141
+    },
+    {
+      "rota": "/",
+      "largura": 1024,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1349
+    },
+    {
+      "rota": "/login",
+      "largura": 1024,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 174
+    },
+    {
+      "rota": "/cadastro",
+      "largura": 1024,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 209
+    },
+    {
+      "rota": "/termos-de-uso",
+      "largura": 1024,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 3638
+    },
+    {
+      "rota": "/dev/login",
+      "largura": 1024,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 141
+    },
+    {
+      "rota": "/",
+      "largura": 1440,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1349
+    },
+    {
+      "rota": "/login",
+      "largura": 1440,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 255
+    },
+    {
+      "rota": "/cadastro",
+      "largura": 1440,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 290
+    },
+    {
+      "rota": "/termos-de-uso",
+      "largura": 1440,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 3638
+    },
+    {
+      "rota": "/dev/login",
+      "largura": 1440,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 222
+    },
+    {
+      "rota": "/",
+      "largura": 1920,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1349
+    },
+    {
+      "rota": "/login",
+      "largura": 1920,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 255
+    },
+    {
+      "rota": "/cadastro",
+      "largura": 1920,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 290
+    },
+    {
+      "rota": "/termos-de-uso",
+      "largura": 1920,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 3638
+    },
+    {
+      "rota": "/dev/login",
+      "largura": 1920,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 222
+    },
+    {
+      "rota": "/",
+      "largura": 2560,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1349
+    },
+    {
+      "rota": "/login",
+      "largura": 2560,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 255
+    },
+    {
+      "rota": "/cadastro",
+      "largura": 2560,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 290
+    },
+    {
+      "rota": "/termos-de-uso",
+      "largura": 2560,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 3638
+    },
+    {
+      "rota": "/dev/login",
+      "largura": 2560,
+      "perfil": null,
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 222
+    },
+    {
+      "rota": "/cadastro",
+      "largura": 390,
+      "perfil": null,
+      "estado": "endereco",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 238
+    },
+    {
+      "rota": "/feed",
+      "largura": 320,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 978
+    },
+    {
+      "rota": "/generos",
+      "largura": 320,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 944
+    },
+    {
+      "rota": "/favoritos",
+      "largura": 320,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 411
+    },
+    {
+      "rota": "/lidos",
+      "largura": 320,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 299
+    },
+    {
+      "rota": "/emprestimos",
+      "largura": 320,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 687
+    },
+    {
+      "rota": "/agendados",
+      "largura": 320,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 348
+    },
+    {
+      "rota": "/perfil",
+      "largura": 320,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 364
+    },
+    {
+      "rota": "/feed",
+      "largura": 390,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 978
+    },
+    {
+      "rota": "/generos",
+      "largura": 390,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 944
+    },
+    {
+      "rota": "/favoritos",
+      "largura": 390,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 411
+    },
+    {
+      "rota": "/lidos",
+      "largura": 390,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 299
+    },
+    {
+      "rota": "/emprestimos",
+      "largura": 390,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 687
+    },
+    {
+      "rota": "/agendados",
+      "largura": 390,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 348
+    },
+    {
+      "rota": "/perfil",
+      "largura": 390,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 364
+    },
+    {
+      "rota": "/feed",
+      "largura": 768,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 978
+    },
+    {
+      "rota": "/generos",
+      "largura": 768,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 944
+    },
+    {
+      "rota": "/favoritos",
+      "largura": 768,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 411
+    },
+    {
+      "rota": "/lidos",
+      "largura": 768,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 299
+    },
+    {
+      "rota": "/emprestimos",
+      "largura": 768,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 687
+    },
+    {
+      "rota": "/agendados",
+      "largura": 768,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 348
+    },
+    {
+      "rota": "/perfil",
+      "largura": 768,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 364
+    },
+    {
+      "rota": "/feed",
+      "largura": 1024,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1128
+    },
+    {
+      "rota": "/generos",
+      "largura": 1024,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1094
+    },
+    {
+      "rota": "/favoritos",
+      "largura": 1024,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 561
+    },
+    {
+      "rota": "/lidos",
+      "largura": 1024,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 449
+    },
+    {
+      "rota": "/emprestimos",
+      "largura": 1024,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 837
+    },
+    {
+      "rota": "/agendados",
+      "largura": 1024,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 498
+    },
+    {
+      "rota": "/perfil",
+      "largura": 1024,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 514
+    },
+    {
+      "rota": "/feed",
+      "largura": 1440,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1128
+    },
+    {
+      "rota": "/generos",
+      "largura": 1440,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1094
+    },
+    {
+      "rota": "/favoritos",
+      "largura": 1440,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 561
+    },
+    {
+      "rota": "/lidos",
+      "largura": 1440,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 449
+    },
+    {
+      "rota": "/emprestimos",
+      "largura": 1440,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 837
+    },
+    {
+      "rota": "/agendados",
+      "largura": 1440,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 498
+    },
+    {
+      "rota": "/perfil",
+      "largura": 1440,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 514
+    },
+    {
+      "rota": "/feed",
+      "largura": 1920,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1128
+    },
+    {
+      "rota": "/generos",
+      "largura": 1920,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1094
+    },
+    {
+      "rota": "/favoritos",
+      "largura": 1920,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 561
+    },
+    {
+      "rota": "/lidos",
+      "largura": 1920,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 449
+    },
+    {
+      "rota": "/emprestimos",
+      "largura": 1920,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 837
+    },
+    {
+      "rota": "/agendados",
+      "largura": 1920,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 498
+    },
+    {
+      "rota": "/perfil",
+      "largura": 1920,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 514
+    },
+    {
+      "rota": "/feed",
+      "largura": 2560,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1128
+    },
+    {
+      "rota": "/generos",
+      "largura": 2560,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1094
+    },
+    {
+      "rota": "/favoritos",
+      "largura": 2560,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 561
+    },
+    {
+      "rota": "/lidos",
+      "largura": 2560,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 449
+    },
+    {
+      "rota": "/emprestimos",
+      "largura": 2560,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 837
+    },
+    {
+      "rota": "/agendados",
+      "largura": 2560,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 498
+    },
+    {
+      "rota": "/perfil",
+      "largura": 2560,
+      "perfil": "usuario",
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 514
+    },
+    {
+      "rota": "/feed",
+      "largura": 390,
+      "perfil": "usuario",
+      "estado": "solicitacao",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1736
+    },
+    {
+      "rota": "/emprestimos",
+      "largura": 390,
+      "perfil": "usuario",
+      "estado": "confirmacao-cancelamento",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 983
+    },
+    {
+      "rota": "/administracao",
+      "largura": 320,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1044
+    },
+    {
+      "rota": "/administracao/livros/novo",
+      "largura": 320,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 507
+    },
+    {
+      "rota": "/administracao/inventario",
+      "largura": 320,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 2231
+    },
+    {
+      "rota": "/administracao/leitores",
+      "largura": 320,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 398
+    },
+    {
+      "rota": "/administracao",
+      "largura": 390,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1044
+    },
+    {
+      "rota": "/administracao/livros/novo",
+      "largura": 390,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 507
+    },
+    {
+      "rota": "/administracao/inventario",
+      "largura": 390,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 2231
+    },
+    {
+      "rota": "/administracao/leitores",
+      "largura": 390,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 398
+    },
+    {
+      "rota": "/administracao",
+      "largura": 768,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1044
+    },
+    {
+      "rota": "/administracao/livros/novo",
+      "largura": 768,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 507
+    },
+    {
+      "rota": "/administracao/inventario",
+      "largura": 768,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 2231
+    },
+    {
+      "rota": "/administracao/leitores",
+      "largura": 768,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 398
+    },
+    {
+      "rota": "/administracao",
+      "largura": 1024,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1208
+    },
+    {
+      "rota": "/administracao/livros/novo",
+      "largura": 1024,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 671
+    },
+    {
+      "rota": "/administracao/inventario",
+      "largura": 1024,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 2395
+    },
+    {
+      "rota": "/administracao/leitores",
+      "largura": 1024,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 562
+    },
+    {
+      "rota": "/administracao",
+      "largura": 1440,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1208
+    },
+    {
+      "rota": "/administracao/livros/novo",
+      "largura": 1440,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 671
+    },
+    {
+      "rota": "/administracao/inventario",
+      "largura": 1440,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 2395
+    },
+    {
+      "rota": "/administracao/leitores",
+      "largura": 1440,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 562
+    },
+    {
+      "rota": "/administracao",
+      "largura": 1920,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1208
+    },
+    {
+      "rota": "/administracao/livros/novo",
+      "largura": 1920,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 671
+    },
+    {
+      "rota": "/administracao/inventario",
+      "largura": 1920,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 2395
+    },
+    {
+      "rota": "/administracao/leitores",
+      "largura": 1920,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 562
+    },
+    {
+      "rota": "/administracao",
+      "largura": 2560,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 1208
+    },
+    {
+      "rota": "/administracao/livros/novo",
+      "largura": 2560,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 671
+    },
+    {
+      "rota": "/administracao/inventario",
+      "largura": 2560,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 2395
+    },
+    {
+      "rota": "/administracao/leitores",
+      "largura": 2560,
+      "perfil": "admin",
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 562
+    },
+    {
+      "rota": "/administracao/inventario",
+      "largura": 390,
+      "perfil": "admin",
+      "estado": "cadastro-exemplares",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 2861
+    },
+    {
+      "rota": "/administracao/inventario",
+      "largura": 390,
+      "perfil": "admin",
+      "estado": "manutencao",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 3347
+    },
+    {
+      "rota": "/dev",
+      "largura": 320,
+      "perfil": "dev",
+      "estado": "inicial",
+      "larguraDocumento": 320,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 187
+    },
+    {
+      "rota": "/dev",
+      "largura": 390,
+      "perfil": "dev",
+      "estado": "inicial",
+      "larguraDocumento": 390,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 187
+    },
+    {
+      "rota": "/dev",
+      "largura": 768,
+      "perfil": "dev",
+      "estado": "inicial",
+      "larguraDocumento": 768,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 187
+    },
+    {
+      "rota": "/dev",
+      "largura": 1024,
+      "perfil": "dev",
+      "estado": "inicial",
+      "larguraDocumento": 1024,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 187
+    },
+    {
+      "rota": "/dev",
+      "largura": 1440,
+      "perfil": "dev",
+      "estado": "inicial",
+      "larguraDocumento": 1440,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 268
+    },
+    {
+      "rota": "/dev",
+      "largura": 1920,
+      "perfil": "dev",
+      "estado": "inicial",
+      "larguraDocumento": 1920,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 268
+    },
+    {
+      "rota": "/dev",
+      "largura": 2560,
+      "perfil": "dev",
+      "estado": "inicial",
+      "larguraDocumento": 2560,
+      "sobreposicoes": 0,
+      "camposPequenos": [],
+      "corpo": 268
+    }
+  ],
+  "dados": "Respostas interceptadas e nomes fictícios, sem conexão ao MySQL."
+}

@@ -9,7 +9,6 @@
     "build": "npm run typecheck && vite build"
   },
   "dependencies": {
-    "@iconify/vue": "^5.0.6",
     "@lucide/vue": "^1.84.0",
     "axios": "^1.13.0",
     "vue": "^3.5.0",

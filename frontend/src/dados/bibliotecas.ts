@@ -8,8 +8,6 @@ export const bibliotecas: BibliotecaResumo[] = [
     estantes: 50,
     livros: 7500,
     titulos: 2500,
-    funcionarios: 4,
-    usuarios: 3,
   },
   {
     identificador: "santa-cruz",
@@ -17,8 +15,6 @@ export const bibliotecas: BibliotecaResumo[] = [
     estantes: 16,
     livros: 2400,
     titulos: 1200,
-    funcionarios: 2,
-    usuarios: 2,
   },
   {
     identificador: "curitiba",
@@ -26,7 +22,5 @@ export const bibliotecas: BibliotecaResumo[] = [
     estantes: 64,
     livros: 9600,
     titulos: 3200,
-    funcionarios: 6,
-    usuarios: 4,
   },
 ];

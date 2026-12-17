@@ -1,5 +1,6 @@
 # Senha do banco: nunca vai para o GitHub
 .env*
+.ENV*
 !.env.example
 
 # Node / Vue

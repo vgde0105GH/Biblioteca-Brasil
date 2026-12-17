@@ -6,12 +6,7 @@ import {
 } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
-import {
-  LessThanOrEqual,
-  MoreThan,
-  QueryFailedError,
-  Repository,
-} from "typeorm";
+import { LessThanOrEqual, MoreThan, Repository } from "typeorm";
 import { validarCadastro } from "./cadastro.validacao";
 import {
   CadastroUsuarioDto,
@@ -20,16 +15,24 @@ import {
 } from "./usuario.dto";
 import { CategoriaConta, Usuario } from "./usuario.entity";
 
-import { obterPerfil, PerfilConta } from "./perfil-conta";
-import { SessaoUsuario } from "./sessao-usuario.entity";
+import {
+  obterPerfil,
+  obterNivelAcesso,
+  PerfilConta,
+} from "./acesso/perfil-conta";
+import { registroDuplicado } from "../comum/registro-duplicado";
+import { SessaoUsuario } from "./acesso/sessao-usuario.entity";
 
-export const DURACAO_SESSAO_MS = 24 * 60 * 60 * 1000;
+import { DURACAO_SESSAO_MS } from "./acesso/cookie-sessao";
+
+// No banco fica só o hash do token, nunca o token.
 function calcularHashToken(token: string) {
   return createHash("sha256").update(token).digest("hex");
 }
 
 const opcoesScrypt = { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 };
 
+// Hash lento (scrypt) para dificultar descobrir a senha.
 function calcularHashSenha(senha: string, sal: string): Promise<Buffer> {
   return new Promise((resolver, rejeitar) => {
     scrypt(senha, sal, 64, opcoesScrypt, (erro, hash) => {
@@ -57,6 +60,7 @@ export class UsuariosService {
       throw new ConflictException(mensagemDuplicidade);
     }
 
+    // O sal deixa o hash diferente mesmo com senhas iguais.
     const sal = randomBytes(16).toString("hex");
     const hash = await calcularHashSenha(senha, sal);
     const categoria = CategoriaConta.Individual;
@@ -70,10 +74,7 @@ export class UsuariosService {
       return { id: usuario.id, categoria };
     } catch (erro) {
       // Os índices únicos cobrem dois cadastros enviados ao mesmo tempo.
-      if (
-        erro instanceof QueryFailedError &&
-        erro.driverError.code === "ER_DUP_ENTRY"
-      ) {
+      if (registroDuplicado(erro)) {
         throw new ConflictException(mensagemDuplicidade);
       }
       throw erro;
@@ -83,7 +84,7 @@ export class UsuariosService {
   async entrar(
     dados: LoginUsuarioDto,
     tokenAnterior: string,
-    perfilExigido?: PerfilConta,
+    perfilExigido?: PerfilConta | "administracao",
   ) {
     const email =
       typeof dados?.email === "string" ? dados.email.trim().toLowerCase() : "";
@@ -95,6 +96,7 @@ export class UsuariosService {
       select: { id: true, nome: true, senhaHash: true, categoria: true },
     });
     const partes = usuario?.senhaHash.match(/^([a-f0-9]{32}):([a-f0-9]{128})$/);
+    // Calculo o hash mesmo sem conta, para não revelar se o e-mail existe.
     const hash = await calcularHashSenha(senha, partes?.[1] ?? "0".repeat(32));
     if (
       !timingSafeEqual(
@@ -106,13 +108,22 @@ export class UsuariosService {
     ) {
       throw new UnauthorizedException("E-mail ou senha inválidos.");
     }
-    if (perfilExigido && obterPerfil(usuario.categoria) !== perfilExigido)
+    if (perfilExigido === "administracao") {
+      if (obterNivelAcesso(usuario.categoria) !== "admin")
+        throw new ForbiddenException(
+          "Esta conta não tem acesso administrativo.",
+        );
+    } else if (
+      perfilExigido &&
+      obterPerfil(usuario.categoria) !== perfilExigido
+    )
       throw new ForbiddenException(
         "Esta conta não tem acesso de desenvolvedor.",
       );
     return this.criarSessao(usuario, tokenAnterior);
   }
 
+  // Apago as sessões vencidas e crio uma nova de 24 horas.
   async criarSessao(
     usuario: Pick<Usuario, "id" | "nome" | "categoria">,
     tokenAnterior: string,
@@ -133,6 +144,7 @@ export class UsuariosService {
       token,
       nome: usuario.nome,
       perfil: obterPerfil(usuario.categoria),
+      nivelAcesso: obterNivelAcesso(usuario.categoria),
     };
   }
 
@@ -155,7 +167,11 @@ export class UsuariosService {
 
   async consultarSessao(token: string) {
     const usuario = await this.obterUsuarioDaSessao(token);
-    return { nome: usuario.nome, perfil: obterPerfil(usuario.categoria) };
+    return {
+      nome: usuario.nome,
+      perfil: obterPerfil(usuario.categoria),
+      nivelAcesso: obterNivelAcesso(usuario.categoria),
+    };
   }
 
   async sair(token: string) {

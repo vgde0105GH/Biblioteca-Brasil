@@ -1,0 +1,60 @@
+@api = http://localhost:8080/api
+
+### Entrar com uma conta Admin existente. Não versionar credenciais reais.
+POST {{api}}/usuarios/sessao
+Origin: http://localhost:3000
+Content-Type: application/json
+
+{"email":"preencha-no-editor@example.invalid","senha":"preencha-no-editor"}
+
+### Consultar bibliotecas. O cliente deve reenviar o cookie da sessão.
+GET {{api}}/bibliotecas
+
+### Cadastrar um título. Substituir pelos dados reais do acervo.
+POST {{api}}/livros
+Origin: http://localhost:3000
+Content-Type: application/json
+
+{
+  "titulo":"Título do acervo",
+  "autor":"Nome do autor",
+  "genero":"Literatura",
+  "editora":"Editora",
+  "ano":2026,
+  "codigo":"CAT-001"
+}
+
+### Vincular cópias físicas a um livro e biblioteca reais.
+POST {{api}}/exemplares
+Origin: http://localhost:3000
+Content-Type: application/json
+
+{
+  "livroId":1,
+  "bibliotecaId":1,
+  "codigosPatrimonio":["PATRIMONIO-REAL-001"],
+  "andar":0,
+  "estante":1,
+  "prateleira":2,
+  "estadoConservacao":"bom"
+}
+
+### Pesquisar o inventário
+GET {{api}}/exemplares?pagina=1&bibliotecaId=1&pesquisa=
+
+### Conferir indicadores reais
+GET {{api}}/administracao/resumo
+
+### Conferir contatos mínimos de leitores
+GET {{api}}/administracao/usuarios?pagina=1&pesquisa=
+
+### Alterar conservação. Não permitido com solicitação/empréstimo ativo.
+PATCH {{api}}/exemplares/1
+Origin: http://localhost:3000
+Content-Type: application/json
+
+{"estadoConservacao":"regular","situacao":"manutencao","observacao":"Revisão pela equipe"}
+
+### Sair
+DELETE {{api}}/usuarios/sessao
+Origin: http://localhost:3000

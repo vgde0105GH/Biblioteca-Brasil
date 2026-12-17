@@ -4,6 +4,4 @@ export interface BibliotecaResumo {
   estantes: number;
   livros: number;
   titulos: number;
-  funcionarios: number;
-  usuarios: number;
 }

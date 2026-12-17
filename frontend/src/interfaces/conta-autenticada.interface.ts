@@ -1,6 +1,7 @@
 export type PerfilConta = "dev" | "admin" | "funcionario" | "usuario";
 
 export interface ContaAutenticada {
+  nivelAcesso: "admin" | "user";
   nome: string;
   perfil: PerfilConta;
 }

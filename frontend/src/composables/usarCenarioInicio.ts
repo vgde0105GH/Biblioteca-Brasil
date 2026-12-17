@@ -1,5 +1,6 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 
+// Move e escurece a foto da home conforme a rolagem.
 export function usarCenarioInicio() {
   const pagina = ref<HTMLElement | null>(null);
   let secaoSobre: HTMLElement | null = null;
@@ -7,11 +8,31 @@ export function usarCenarioInicio() {
 
   function atualizarCenario() {
     if (!pagina.value || !secaoSobre) return;
-    const distancia = innerHeight - secaoSobre.getBoundingClientRect().top;
-    const progresso = Math.min(Math.max(distancia / (innerHeight * 0.8), 0), 1);
+    const altura = Math.max(window.innerHeight, 1);
+    const limite = Math.max(secaoSobre.offsetTop, altura);
+    const progresso = Math.min(Math.max(window.scrollY / limite, 0), 1);
+    const estilo = pagina.value.style;
+    estilo.setProperty(
+      "--ondas",
+      (progresso * altura * 0.24).toFixed(2) + "px",
+    );
+    estilo.setProperty("--zoom-foto", (1 + progresso * 0.12).toFixed(4));
+    estilo.setProperty(
+      "--nitidez",
+      Math.max(1 - progresso * 1.35, 0).toFixed(3),
+    );
+    const percurso = document.documentElement.scrollHeight - window.innerHeight;
+    estilo.setProperty(
+      "--progresso-pagina",
+      (percurso > 0 ? Math.min(window.scrollY / percurso, 1) : 0).toFixed(4),
+    );
+    estilo.setProperty(
+      "--recuo",
+      (progresso * altura * 0.09).toFixed(2) + "px",
+    );
     pagina.value.style.setProperty(
       "--deslocamento-fundo",
-      (-progresso * 16).toFixed(2) + "px",
+      (-progresso * altura * 0.12).toFixed(2) + "px",
     );
     // A mesma curva acompanha a descida e a volta, sem trocar o fundo de uma vez.
     const suavizado = progresso * progresso * (3 - 2 * progresso);
