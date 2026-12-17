@@ -4,6 +4,7 @@ import { RouterLink } from "vue-router";
 
 import Sidebar from "../../components/Sidebar.vue";
 import Header from "../../components/Header.vue";
+import Icone from "../components/Icone.vue";
 
 interface Livro {
   codigo: string;
@@ -38,13 +39,13 @@ const quantidadeLivros = computed(() => livros.value.length);
       <section class="secao">
         <div class="titulo-secao">
           <div>
-            <h2>Minha biblioteca</h2>
-            <p>Acompanhe os livros cadastrados na sua biblioteca.</p>
+            <h2>Meus livros lidos</h2>
+            <p>Acompanhe os livros que você já concluiu a leitura.</p>
           </div>
 
           <div class="contador">
             <span>{{ quantidadeLivros }}</span>
-            <p>Livros cadastrados</p>
+            <p>Livros lidos</p>
           </div>
         </div>
 
@@ -55,7 +56,9 @@ const quantidadeLivros = computed(() => livros.value.length);
             :key="livro.codigo"
             class="cartao-livro"
           >
-            <div class="capa">📕</div>
+            <div class="capa">
+              <Icone name="lucide:book" color="#176b43" />
+            </div>
 
             <div class="informacoes">
               <h3>{{ livro.titulo }}</h3>
@@ -77,7 +80,7 @@ const quantidadeLivros = computed(() => livros.value.length);
 
               <span class="status">
                 <span class="ponto"></span>
-                Cadastrado
+                Concluído
               </span>
             </div>
           </article>
@@ -85,11 +88,11 @@ const quantidadeLivros = computed(() => livros.value.length);
 
         <!-- LISTA VAZIA -->
         <div v-else class="vazio">
-          <span>📚</span>
+          <Icone name="lucide:book-open" color="#176b43" />
 
-          <h2>Nenhum livro encontrado</h2>
+          <h2>Nenhum livro lido</h2>
 
-          <p>Sua biblioteca ainda não possui livros cadastrados.</p>
+          <p>Você ainda não concluiu a leitura de nenhum livro.</p>
 
           <RouterLink to="/feed" class="botao"> Explorar livros </RouterLink>
         </div>
@@ -193,7 +196,6 @@ const quantidadeLivros = computed(() => livros.value.length);
   justify-content: center;
   background: #eaf2ec;
   border-radius: 8px;
-  font-size: 38px;
 }
 
 .informacoes {
@@ -246,10 +248,6 @@ const quantidadeLivros = computed(() => livros.value.length);
   border: 1px solid #e4ebe5;
   border-radius: 12px;
   color: #68756c;
-}
-
-.vazio > span {
-  font-size: 50px;
 }
 
 .vazio h2 {

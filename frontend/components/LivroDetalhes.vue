@@ -3,8 +3,7 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useFavoritos } from '../src/dados/useFavoritos'
-
-
+import Icone from '../src/components/Icone.vue'
 
 const props = defineProps({
   livro: {
@@ -15,17 +14,12 @@ const props = defineProps({
 
 const emit = defineEmits(['fechar'])
 
-
 const emprestimoSolicitado = ref(false)
 const retiradaAgendada = ref(false)
 const nota = ref(0)
 const router = useRouter()
 const { isFavorito, alternarFavorito } = useFavoritos()
 const favorito = computed(() => isFavorito(props.livro.id))
-
-
-
-
 
 // Dados demonstrativos
 const editora = 'Editora Exemplo'
@@ -52,7 +46,7 @@ const comentarios = [
 function solicitarEmprestimo() {
   emprestimoSolicitado.value = true
 
-    const salvos = JSON.parse(localStorage.getItem('biblioteca_emprestimos') || '[]')
+  const salvos = JSON.parse(localStorage.getItem('biblioteca_emprestimos') || '[]')
   const jaExiste = salvos.some((item) => item.id === props.livro.id)
 
   if (!jaExiste) {
@@ -74,12 +68,10 @@ function solicitarEmprestimo() {
 
   emit('fechar')
   router.push('/emprestimos')
-
 }
 
 function agendarRetirada() {
   retiradaAgendada.value = true
-  
 
   const salvos = JSON.parse(localStorage.getItem('livrosAgendados') || '[]')
   const codigoLivro = String(props.livro.id)
@@ -105,15 +97,13 @@ function agendarRetirada() {
   emit('fechar')
   router.push('/agendados')
 }
-
-
 </script>
 
 <template>
   <div class="modal-fundo" @click.self="emit('fechar')">
     <section class="modal">
       <button class="fechar" @click="emit('fechar')">
-        ✕
+        <Icone name="lucide:x" color="#345442" />
       </button>
 
       <div class="livro-topo">
@@ -131,7 +121,10 @@ function agendarRetirada() {
           <p class="autor">por {{ livro.autor }}</p>
 
           <div class="nota-media">
-            <span>★ {{ notaMedia }}</span>
+            <span class="alinha-icone">
+              <Icone name="mdi:star" color="#c28b22" />
+              {{ notaMedia }}
+            </span>
             <span>{{ quantidadeAvaliacoes }} avaliações</span>
           </div>
 
@@ -147,8 +140,6 @@ function agendarRetirada() {
             >
               {{ emprestimoSolicitado ? 'Solicitação enviada' : 'Solicitar empréstimo' }}
             </button>
-            <button
-  
 
             <button
               class="botao-secundario"
@@ -159,13 +150,16 @@ function agendarRetirada() {
             </button>
 
             <button
-  class="botao-favorito"
-  :class="{ 'favorito-ativo': favorito }"
-  @click="alternarFavorito(livro); router.push('/favoritos')"
->
-  {{ favorito ? '♥ Favoritado' : '♡ Favoritos' }}
-</button>
-
+              class="botao-favorito"
+              :class="{ 'favorito-ativo': favorito }"
+              @click="alternarFavorito(livro); router.push('/favoritos')"
+            >
+              <Icone
+                :name="favorito ? 'mdi:heart' : 'mdi:heart-outline'"
+                :color="favorito ? '#ffffff' : '#a23c58'"
+              />
+              <span>{{ favorito ? 'Favoritado' : 'Favoritos' }}</span>
+            </button>
           </div>
 
           <p v-if="emprestimoSolicitado" class="mensagem">
@@ -208,7 +202,10 @@ function agendarRetirada() {
             :key="valor"
             :disabled="true"
           >
-            {{ valor <= nota ? '★' : '☆' }}
+            <Icone
+              :name="valor <= nota ? 'mdi:star' : 'mdi:star-outline'"
+              color="#c28b22"
+            />
           </button>
         </div>
       </section>
@@ -222,14 +219,17 @@ function agendarRetirada() {
           class="comentario"
         >
           <strong>{{ comentario.nome }}</strong>
-          <span>★ {{ comentario.nota }}/5</span>
+          <span class="alinha-icone">
+            <Icone name="mdi:star" color="#c28b22" />
+            {{ comentario.nota }}/5
+          </span>
           <p>{{ comentario.texto }}</p>
         </article>
       </section>
     </section>
   </div>
-  
 </template>
+
 
 <style scoped>
 .modal-fundo {
@@ -255,19 +255,18 @@ function agendarRetirada() {
   box-shadow: 0 10px 35px #0003;
 }
 
-.fechar {
-  position: sticky;
-  top: 0;
-  float: right;
-  width: 35px;
-  height: 35px;
-  border: none;
-  border-radius: 50%;
-  background: #e5eee8;
-  color: #345442;
-  font-size: 18px;
-  cursor: pointer;
+.alinha-icone {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
+
+.fechar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 
 .livro-topo {
   display: flex;
@@ -345,8 +344,9 @@ function agendarRetirada() {
 }
 
 .botao-favorito {
-  background: #f8e6eb;
-  color: #a23c58;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .botao-favorito.favorito-ativo {

@@ -1,4 +1,3 @@
-
 <template>
   <div class="generos-page">
     <Sidebar />
@@ -40,9 +39,12 @@
           >
             {{ genero }}
 
-            <span v-if="generosSelecionados.includes(genero)">
-              ✓
-            </span>
+            <Icone
+              v-if="generosSelecionados.includes(genero)"
+              name="lucide:check"
+              color="#ffffff"
+              class="icone-pequeno"
+            />
           </button>
         </div>
       </section>
@@ -83,9 +85,18 @@
               </span>
 
               <div class="book-stats">
-                <span>⭐ {{ livro.nota }}</span>
-                <span>👥 {{ livro.leitores }} leitores</span>
-                <span>💬 {{ livro.comentarios }} comentários</span>
+                <span class="stat-item">
+                  <Icone name="mdi:star" color="#c28b22" class="icone-pequeno" />
+                  {{ livro.nota }}
+                </span>
+                <span class="stat-item">
+                  <Icone name="lucide:users" color="#666666" class="icone-pequeno" />
+                  {{ livro.leitores }} leitores
+                </span>
+                <span class="stat-item">
+                  <Icone name="lucide:message-circle" color="#666666" class="icone-pequeno" />
+                  {{ livro.comentarios }} comentários
+                </span>
               </div>
 
               <button
@@ -114,6 +125,7 @@ import { ref, computed } from 'vue'
 
 import Sidebar from '../../components/Sidebar.vue'
 import Header from '../../components/Header.vue'
+import Icone from '../components/Icone.vue'
 
 const generos = [
   'Romance',
@@ -367,6 +379,18 @@ function verDetalhes(livro) {
   margin-top: 8px;
   color: #666;
   font-size: 13px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icone-pequeno {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 .details-button {

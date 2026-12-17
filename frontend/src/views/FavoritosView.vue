@@ -5,6 +5,8 @@ import BookCard from '../../components/BookCard.vue'
 import LivroDetalhes from '../../components/LivroDetalhes.vue'
 import { useFavoritos, type Livro } from '../dados/useFavoritos'
 
+
+
 const { favoritos } = useFavoritos()
 const livroSelecionado = ref<Livro | null>(null)
 

@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from "vue";
+import { RouterLink } from "vue-router";
 
 import Sidebar from "../../components/Sidebar.vue";
 import Header from "../../components/Header.vue";
+import Icone from "../components/Icone.vue";
 
 interface LivroAgendado {
   codigo: string;
@@ -30,7 +32,9 @@ function removerLivro(codigo: string) {
 
   if (!confirmar) return;
 
-  livros.value = livros.value.filter((livro) => livro.codigo !== codigo);
+  livros.value = livros.value.filter(
+    (livro: LivroAgendado) => livro.codigo !== codigo,
+  );
 
   localStorage.setItem("livrosAgendados", JSON.stringify(livros.value));
 }
@@ -72,7 +76,7 @@ function verDetalhes(livro: LivroAgendado) {
             <div class="informacoes-livro">
               <div class="capa">
                 <img v-if="livro.capa" :src="livro.capa" :alt="livro.titulo" />
-                <span v-else>📕</span>
+                <Icone v-else name="lucide:book" color="#176b43" />
               </div>
 
               <div class="descricao-livro">
@@ -86,7 +90,7 @@ function verDetalhes(livro: LivroAgendado) {
 
             <div class="datas">
               <div class="data-item">
-                <span class="icone-data">▦</span>
+                <Icone name="lucide:calendar" color="#176b43" />
                 <div>
                   <p>Data agendada</p>
                   <strong>{{ livro.dataAgendada }}</strong>
@@ -94,7 +98,7 @@ function verDetalhes(livro: LivroAgendado) {
               </div>
 
               <div class="data-item">
-                <span class="icone-data">◷</span>
+                <Icone name="lucide:clock" color="#176b43" />
                 <div>
                   <p>Prazo de leitura</p>
                   <strong>{{ livro.prazoLeitura }}</strong>
@@ -104,7 +108,8 @@ function verDetalhes(livro: LivroAgendado) {
 
             <div class="acoes">
               <button class="botao-detalhes" @click="verDetalhes(livro)">
-                📖 Ver detalhes
+                <Icone name="lucide:book-open" color="#ffffff" />
+                <span>Ver detalhes</span>
               </button>
 
               <button class="botao-remover" @click="removerLivro(livro.codigo)">
@@ -116,7 +121,7 @@ function verDetalhes(livro: LivroAgendado) {
 
         <!-- LISTA VAZIA -->
         <div v-else class="vazio">
-          <span>📅</span>
+          <Icone name="lucide:calendar" color="#176b43" />
           <h2>Nenhum livro agendado</h2>
           <p>Você ainda não possui livros programados para leitura.</p>
           <RouterLink to="/feed" class="botao-cadastrar">
@@ -127,13 +132,6 @@ function verDetalhes(livro: LivroAgendado) {
     </main>
   </div>
 </template>
-
-<script lang="ts">
-import { RouterLink } from "vue-router";
-export default {
-  components: { RouterLink },
-};
-</script>
 
 <style scoped>
 .pagina {
@@ -239,7 +237,6 @@ export default {
   background: #eaf2ec;
   border-radius: 8px;
   overflow: hidden;
-  font-size: 40px;
 }
 
 .capa img {
@@ -287,11 +284,6 @@ export default {
   gap: 12px;
 }
 
-.icone-data {
-  color: #176b43;
-  font-size: 24px;
-}
-
 .data-item p {
   margin: 0 0 5px;
   color: #68756c;
@@ -320,6 +312,10 @@ export default {
 }
 
 .botao-detalhes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   background: #176b43;
   color: white;
   border: 1px solid #176b43;
@@ -346,10 +342,6 @@ export default {
   border: 1px solid #e4ebe5;
   border-radius: 12px;
   color: #68756c;
-}
-
-.vazio > span {
-  font-size: 50px;
 }
 
 .vazio h2 {

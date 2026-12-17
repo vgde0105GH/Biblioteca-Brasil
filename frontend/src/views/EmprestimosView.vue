@@ -4,7 +4,7 @@ import { RouterLink } from "vue-router";
 
 import Sidebar from "../../components/Sidebar.vue";
 import Header from "../../components/Header.vue";
-import Icone from "../components/icone.vue";
+import Icone from "../components/Icone.vue";
 
 
 interface LivroEmprestado {
