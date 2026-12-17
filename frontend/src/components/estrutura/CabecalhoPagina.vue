@@ -28,7 +28,8 @@ function fecharNotificacoes() {
         </summary>
         <div class="painel-notificacoes">
           <strong>Notificações</strong>
-          <p>Nenhuma notificação por enquanto.</p>
+          <p>Acompanhe as datas de retirada e devolução na sua conta.</p>
+          <RouterLink to="/emprestimos">Ver meus empréstimos</RouterLink>
         </div>
       </details>
       <RouterLink to="/perfil" class="atalho-perfil"

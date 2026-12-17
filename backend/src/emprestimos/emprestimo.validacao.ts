@@ -13,6 +13,8 @@ export function dataHoje() {
   return `${parte("year")}-${parte("month")}-${parte("day")}`;
 }
 export function validarSolicitacao(dados: SolicitarEmprestimoDto) {
+  if (!Number.isSafeInteger(dados?.bibliotecaId) || dados.bibliotecaId < 1)
+    throw new BadRequestException("Selecione a biblioteca de retirada.");
   const nomeContato =
     typeof dados?.nomeContato === "string" ? dados.nomeContato.trim() : "";
   const telefoneContato =

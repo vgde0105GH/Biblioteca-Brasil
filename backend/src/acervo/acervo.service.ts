@@ -1,3 +1,4 @@
+import { DisponibilidadeAcervoService } from "./disponibilidade-acervo.service";
 import {
   ConflictException,
   Injectable,
@@ -12,14 +13,30 @@ import { validarLivro } from "./livro.validacao";
 export class AcervoService {
   constructor(
     @InjectRepository(Livro) private readonly livros: Repository<Livro>,
+    private readonly disponibilidade: DisponibilidadeAcervoService,
   ) {}
-  listar() {
-    return this.livros.find({ order: { titulo: "ASC" }, take: 500 });
+  async apresentar(livros: Livro[]) {
+    const disponibilidades = await this.disponibilidade.consultar();
+    return livros.map((livro) => {
+      const unidades = disponibilidades.filter(
+        (item) => item.livroId === livro.id,
+      );
+      return {
+        ...livro,
+        exemplares: unidades.reduce((soma, item) => soma + item.quantidade, 0),
+        unidades,
+      };
+    });
+  }
+  async listar() {
+    return this.apresentar(
+      await this.livros.find({ order: { titulo: "ASC" } }),
+    );
   }
   async consultar(id: number) {
     const livro = await this.livros.findOneBy({ id });
     if (!livro) throw new NotFoundException("Livro não encontrado.");
-    return livro;
+    return (await this.apresentar([livro]))[0];
   }
   async cadastrar(dados: CadastroLivroDto) {
     const livro = validarLivro(dados);
@@ -30,7 +47,9 @@ export class AcervoService {
         erro instanceof QueryFailedError &&
         erro.driverError.code === "ER_DUP_ENTRY"
       )
-        throw new ConflictException("Já existe um livro com esse código.");
+        throw new ConflictException(
+          "Já existe um livro com esse código ou ISBN.",
+        );
       throw erro;
     }
   }

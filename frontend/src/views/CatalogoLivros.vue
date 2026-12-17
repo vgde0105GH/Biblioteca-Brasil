@@ -1,21 +1,30 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import LayoutBiblioteca from "@/components/layout/LayoutBiblioteca.vue";
-import EstadoVazio from "@/components/layout/EstadoVazio.vue";
+import LayoutBiblioteca from "@/components/estrutura/LayoutBiblioteca.vue";
+import EstadoVazio from "@/components/estrutura/EstadoVazio.vue";
+import EstadoConsulta from "@/components/estrutura/EstadoConsulta.vue";
 import BarraPesquisa from "@/components/livros/BarraPesquisa.vue";
 import CartaoLivro from "@/components/livros/CartaoLivro.vue";
 import DetalhesLivro from "@/components/livros/DetalhesLivro.vue";
-import { livrosDemonstracao } from "@/dados/livros";
+import { usarConsultaApi } from "@/composables/usarConsultaApi";
+import { listarLivros } from "@/services/api";
 import type { Livro } from "@/interfaces/livro.interface";
 const pesquisa = ref("");
 const selecionado = ref<Livro | null>(null);
-const normalizar = (texto: string) =>
-  texto
+const {
+  dados: livros,
+  carregando,
+  erro,
+  carregar,
+} = usarConsultaApi(listarLivros, []);
+function normalizar(texto: string) {
+  return texto
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase("pt-BR");
+}
 const livrosFiltrados = computed(() =>
-  livrosDemonstracao.filter((livro) =>
+  livros.value.filter((livro) =>
     normalizar(`${livro.titulo} ${livro.autor} ${livro.genero}`).includes(
       normalizar(pesquisa.value.trim()),
     ),
@@ -28,7 +37,8 @@ const livrosFiltrados = computed(() =>
     descricao="Histórias para descobrir, guardar e compartilhar."
   >
     <BarraPesquisa v-model="pesquisa" />
-    <section aria-labelledby="titulo-acervo">
+    <EstadoConsulta :carregando="carregando" :erro="erro" @tentar="carregar" />
+    <section v-if="!carregando && !erro" aria-labelledby="titulo-acervo">
       <div class="titulo-secao">
         <h2 id="titulo-acervo">
           {{ pesquisa ? "Resultados da pesquisa" : "Descubra no acervo" }}
@@ -49,7 +59,7 @@ const livrosFiltrados = computed(() =>
       <EstadoVazio
         v-else
         titulo="Nenhum livro encontrado"
-        descricao="Tente outro título, autor ou gênero para encontrar sua próxima leitura."
+        descricao="Experimente outra pesquisa. Novos títulos aparecem assim que a biblioteca os cadastrar."
         acao=""
       />
     </section>

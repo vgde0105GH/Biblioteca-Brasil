@@ -1,12 +1,37 @@
+import { atualizarSessao } from "@/composables/usarSessao";
 import { createRouter, createWebHistory } from "vue-router";
 import InicioBiblioteca from "@/views/InicioBiblioteca.vue";
-import { consultarSessaoDev, ErroApi } from "@/services/api";
+import { consultarSessaoDev, consultarSessao, ErroApi } from "@/services/api";
 import CadastroUsuario from "@/views/CadastroUsuario.vue";
 
 const roteador = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
 
   routes: [
+    {
+      path: "/administracao/inventario",
+      name: "inventario",
+      component: () => import("@/views/InventarioBiblioteca.vue"),
+      meta: { exigeSessao: true, exigeAdmin: true },
+    },
+    {
+      path: "/administracao/leitores",
+      name: "leitores-administracao",
+      component: () => import("@/views/LeitoresAdministracao.vue"),
+      meta: { exigeSessao: true, exigeAdmin: true },
+    },
+    {
+      path: "/administracao",
+      name: "administracao",
+      component: () => import("@/views/AdministracaoBiblioteca.vue"),
+      meta: { exigeSessao: true, exigeAdmin: true },
+    },
+    {
+      path: "/administracao/livros/novo",
+      name: "cadastro-livro",
+      component: () => import("@/views/CadastroLivro.vue"),
+      meta: { exigeSessao: true, exigeAdmin: true },
+    },
     {
       path: "/",
       name: "inicio",
@@ -19,36 +44,43 @@ const roteador = createRouter({
     },
     {
       path: "/feed",
+      meta: { exigeSessao: true },
       name: "feed",
       component: () => import("@/views/CatalogoLivros.vue"),
     },
     {
       path: "/emprestimos",
+      meta: { exigeSessao: true },
       name: "emprestimos",
       component: () => import("@/views/EmprestimosUsuario.vue"),
     },
     {
       path: "/generos",
+      meta: { exigeSessao: true },
       name: "generos",
       component: () => import("@/views/GenerosLivros.vue"),
     },
     {
       path: "/lidos",
+      meta: { exigeSessao: true },
       name: "lidos",
       component: () => import("@/views/LivrosLidos.vue"),
     },
     {
       path: "/agendados",
+      meta: { exigeSessao: true },
       name: "agendados",
       component: () => import("@/views/LivrosAgendados.vue"),
     },
     {
       path: "/favoritos",
+      meta: { exigeSessao: true },
       name: "favoritos",
       component: () => import("@/views/LivrosFavoritos.vue"),
     },
     {
       path: "/perfil",
+      meta: { exigeSessao: true },
       name: "perfil",
       component: () => import("@/views/PerfilUsuario.vue"),
     },
@@ -117,8 +149,34 @@ const roteador = createRouter({
         },
 });
 
+roteador.beforeEach(async (destino) => {
+  if (!destino.meta.exigeSessao) return true;
+  try {
+    const conta = await consultarSessao();
+    atualizarSessao(conta);
+    if (destino.meta.exigeAdmin && conta.nivelAcesso !== "admin")
+      return { name: "feed" };
+    return true;
+  } catch (erro) {
+    atualizarSessao(null);
+    return {
+      name: "login",
+      query: {
+        motivo:
+          erro instanceof ErroApi && erro.status === 401
+            ? "restrito"
+            : "indisponivel",
+      },
+    };
+  }
+});
+
 const titulos: Record<string, string> = {
   inicio: "Início",
+  administracao: "Administração",
+  inventario: "Inventário",
+  "leitores-administracao": "Contas e leitores",
+  "cadastro-livro": "Cadastrar livro",
   feed: "Acervo",
   emprestimos: "Empréstimos",
   generos: "Gêneros",

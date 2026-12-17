@@ -1,8 +1,27 @@
+import type {
+  Biblioteca,
+  Exemplar,
+  CadastroExemplares,
+  ConservacaoExemplarDados,
+  ResumoAdministracao,
+  LeitorAdministracao,
+  PaginaResultados,
+} from "@/interfaces/inventario.interface";
+import type { Livro } from "@/interfaces/livro.interface";
+import type { PerfilUsuario } from "@/interfaces/perfil-usuario.interface";
+import type {
+  Emprestimo,
+  SolicitacaoEmprestimo,
+  SituacaoEmprestimo,
+} from "@/interfaces/emprestimo.interface";
 import type { ContaAutenticada } from "@/interfaces/conta-autenticada.interface";
 import axios, { type AxiosRequestConfig } from "axios";
 import type { CadastroUsuario } from "@/interfaces/cadastro-usuario.interface";
 
-const api = axios.create({ baseURL: import.meta.env.VITE_API_URL });
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL,
+  timeout: 15000,
+});
 
 export class ErroApi extends Error {
   constructor(
@@ -27,7 +46,11 @@ async function pedir<T>(
   opcoes: AxiosRequestConfig = {},
 ): Promise<T | null> {
   try {
-    const resposta = await api.request<T>({ url: caminho, ...opcoes });
+    const resposta = await api.request<T>({
+      url: caminho,
+      withCredentials: !caminho.startsWith("https://"),
+      ...opcoes,
+    });
     return resposta.status === 204 ? null : resposta.data;
   } catch (erro) {
     if (axios.isAxiosError<{ message?: unknown }>(erro) && erro.response) {
@@ -73,30 +96,117 @@ export async function consultarCep(cep: string): Promise<EnderecoCep> {
   }
 }
 
-export const cadastrarUsuario = (cadastro: CadastroUsuario) =>
-  pedir<{ id: number; categoria: "individual" }>("/api/usuarios", {
+async function obter<T>(
+  caminho: string,
+  opcoes: AxiosRequestConfig = {},
+): Promise<T> {
+  const resposta = await pedir<T>(caminho, opcoes);
+  if (resposta === null)
+    throw new ErroApi(502, "A API não retornou os dados esperados.");
+  return resposta;
+}
+export function cadastrarUsuario(cadastro: CadastroUsuario) {
+  return obter<{ id: number; categoria: "individual" }>("/api/usuarios", {
     method: "POST",
     data: cadastro,
   });
-
-export const entrarNaConta = (dados: { email: string; senha: string }) =>
-  pedir<ContaAutenticada>("/api/usuarios/sessao", {
+}
+export function entrarNaConta(dados: { email: string; senha: string }) {
+  return obter<ContaAutenticada>("/api/usuarios/sessao", {
     method: "POST",
     data: dados,
-    withCredentials: true,
   });
-export const consultarSessao = () =>
-  pedir<ContaAutenticada>("/api/usuarios/sessao", { withCredentials: true });
-export const sairDaConta = () =>
-  pedir("/api/usuarios/sessao", { method: "DELETE", withCredentials: true });
-
-export const entrarComoDev = (dados: { email: string; senha: string }) =>
-  pedir<ContaAutenticada>("/api/desenvolvedores/sessao", {
+}
+export function consultarSessao() {
+  return obter<ContaAutenticada>("/api/usuarios/sessao");
+}
+export function sairDaConta() {
+  return pedir("/api/usuarios/sessao", { method: "DELETE" });
+}
+export function entrarComoDev(dados: { email: string; senha: string }) {
+  return obter<ContaAutenticada>("/api/desenvolvedores/sessao", {
     method: "POST",
     data: dados,
-    withCredentials: true,
   });
-export const consultarSessaoDev = () =>
-  pedir<ContaAutenticada>("/api/desenvolvedores/sessao", {
-    withCredentials: true,
+}
+export function consultarSessaoDev() {
+  return obter<ContaAutenticada>("/api/desenvolvedores/sessao");
+}
+export function listarLivros() {
+  return obter<Livro[]>("/api/livros");
+}
+export function cadastrarLivro(
+  dados: Omit<Livro, "id" | "nota" | "exemplares" | "unidades">,
+) {
+  return obter<Livro>("/api/livros", { method: "POST", data: dados });
+}
+export function consultarPerfil() {
+  return obter<PerfilUsuario>("/api/perfil");
+}
+export function atualizarPerfil(
+  dados: Pick<PerfilUsuario, "nome" | "bio" | "descricao">,
+) {
+  return obter<PerfilUsuario>("/api/perfil", { method: "PATCH", data: dados });
+}
+export function listarFavoritos() {
+  return obter<Livro[]>("/api/leituras/favorito");
+}
+export function listarLidos() {
+  return obter<Livro[]>("/api/leituras/lido");
+}
+export function guardarLeitura(tipo: "favorito" | "lido", id: number) {
+  return pedir("/api/leituras/" + tipo + "/" + id, { method: "PUT" });
+}
+export function removerLeitura(tipo: "favorito" | "lido", id: number) {
+  return pedir("/api/leituras/" + tipo + "/" + id, { method: "DELETE" });
+}
+export function listarEmprestimos() {
+  return obter<Emprestimo[]>("/api/emprestimos");
+}
+export function listarTodosEmprestimos(pagina = 1) {
+  return obter<PaginaResultados<Emprestimo>>(
+    "/api/emprestimos/administracao/todos",
+    { params: { pagina } },
+  );
+}
+export function solicitarEmprestimo(dados: SolicitacaoEmprestimo) {
+  return obter<Emprestimo>("/api/emprestimos", { method: "POST", data: dados });
+}
+export function cancelarEmprestimo(id: number) {
+  return pedir("/api/emprestimos/" + id, { method: "DELETE" });
+}
+export function atualizarSituacaoEmprestimo(
+  id: number,
+  situacao: SituacaoEmprestimo,
+) {
+  return pedir("/api/emprestimos/" + id + "/situacao", {
+    method: "PATCH",
+    data: { situacao },
   });
+}
+
+export function listarBibliotecas() {
+  return obter<Biblioteca[]>("/api/bibliotecas");
+}
+export function listarExemplares(params: {
+  pagina: number;
+  pesquisa: string;
+  bibliotecaId?: number;
+}) {
+  return obter<PaginaResultados<Exemplar>>("/api/exemplares", { params });
+}
+export function cadastrarExemplares(dados: CadastroExemplares) {
+  return obter<Exemplar[]>("/api/exemplares", { method: "POST", data: dados });
+}
+export function atualizarExemplar(id: number, dados: ConservacaoExemplarDados) {
+  return pedir("/api/exemplares/" + id, { method: "PATCH", data: dados });
+}
+export function consultarResumoAdministracao() {
+  return obter<ResumoAdministracao>("/api/administracao/resumo");
+}
+export function listarLeitoresAdministracao(pagina: number, pesquisa: string) {
+  return obter<PaginaResultados<LeitorAdministracao>>(
+    "/api/administracao/usuarios",
+    { params: { pagina, pesquisa } },
+  );
+}

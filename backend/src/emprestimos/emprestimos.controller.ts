@@ -11,6 +11,7 @@ import {
   Patch,
   Post,
   Req,
+  Query,
   UseGuards,
 } from "@nestjs/common";
 import {
@@ -76,10 +77,10 @@ export class EmprestimosController {
   @Header("Cache-Control", "no-store")
   @UseGuards(AcessoAdminGuard)
   @ApiOperation({ summary: "Admin acompanha solicitações e devoluções" })
-  @ApiOkResponse({ type: [Emprestimo] })
+  @ApiOkResponse({ description: "Página com itens, total, pagina e paginas" })
   @ApiForbiddenResponse()
-  listarTodos() {
-    return this.emprestimos.listar();
+  listarTodos(@Query("pagina") pagina = "1") {
+    return this.emprestimos.listarAdministracao(Number(pagina));
   }
   @Patch(":id/situacao")
   @HttpCode(204)

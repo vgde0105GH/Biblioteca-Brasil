@@ -1,3 +1,4 @@
+import { AcervoModule } from "../acervo/acervo.module";
 import { Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { UsuariosModule } from "../usuarios/usuarios.module";

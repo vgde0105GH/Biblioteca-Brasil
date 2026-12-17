@@ -10,6 +10,7 @@ const {
 function solicitacao() {
   return {
     livroId: 1,
+    bibliotecaId: 1,
     nomeContato: "Pessoa Teste",
     telefoneContato: "11999999999",
     retirada: dataHoje(),

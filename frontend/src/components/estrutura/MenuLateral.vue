@@ -15,7 +15,9 @@ import {
   X,
   ArrowUpRight,
 } from "@lucide/vue";
+import { atualizarSessao, usarSessao } from "@/composables/usarSessao";
 import { sairDaConta } from "@/services/api";
+const { conta } = usarSessao();
 const rota = useRoute();
 const roteador = useRouter();
 const aberto = ref(false);
@@ -46,6 +48,7 @@ async function sair() {
   erro.value = "";
   try {
     await sairDaConta();
+    atualizarSessao(null);
     await roteador.push("/login");
   } catch {
     erro.value = "Não foi possível sair. Tente novamente.";
@@ -84,6 +87,12 @@ async function sair() {
     >
       <span class="rotulo-menu">Seu espaço de leitura</span>
       <nav aria-label="Navegação do leitor">
+        <RouterLink
+          v-if="conta?.nivelAcesso === 'admin'"
+          to="/administracao"
+          class="link-menu"
+          ><Library :size="19" aria-hidden="true" />Administração</RouterLink
+        >
         <RouterLink
           v-for="atalho in atalhos"
           :key="atalho.caminho"

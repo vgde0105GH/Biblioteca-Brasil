@@ -1,3 +1,4 @@
+import { Exemplar } from "../acervo/exemplar.entity";
 import {
   Column,
   Entity,
@@ -15,6 +16,11 @@ export type SituacaoEmprestimo =
 @Index(["livroId", "situacao", "retirada", "devolucao"])
 @Index(["usuarioId", "situacao"])
 export class Emprestimo {
+  @Column({ name: "exemplar_id", type: "int", unsigned: true, nullable: true })
+  exemplarId!: number | null;
+  @ManyToOne(() => Exemplar, { nullable: true, onDelete: "RESTRICT" })
+  @JoinColumn({ name: "exemplar_id" })
+  exemplar!: Exemplar | null;
   @ApiProperty() @PrimaryGeneratedColumn({ unsigned: true }) id!: number;
   @Column({ name: "usuario_id", unsigned: true }) usuarioId!: number;
   @Column({ name: "livro_id", unsigned: true }) livroId!: number;

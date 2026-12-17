@@ -1,55 +1,69 @@
 <script setup lang="ts">
-import { BookCheck } from "@lucide/vue";
-import LayoutBiblioteca from "@/components/layout/LayoutBiblioteca.vue";
-import EstadoVazio from "@/components/layout/EstadoVazio.vue";
+import LayoutBiblioteca from "@/components/estrutura/LayoutBiblioteca.vue";
+import EstadoConsulta from "@/components/estrutura/EstadoConsulta.vue";
+import EstadoVazio from "@/components/estrutura/EstadoVazio.vue";
 import CapaLivro from "@/components/livros/CapaLivro.vue";
-import { usarListaLocal } from "@/composables/usarListaLocal";
-interface LivroLido {
-  codigo: string;
-  titulo: string;
-  autor: string;
-  editora?: string;
-  ano?: string;
+import { usarConsultaApi } from "@/composables/usarConsultaApi";
+import { listarLidos, removerLeitura, ErroApi } from "@/services/api";
+import { ref } from "vue";
+const {
+  dados: livros,
+  carregando,
+  erro,
+  carregar,
+} = usarConsultaApi(listarLidos, []);
+const removendo = ref(false);
+const mensagem = ref("");
+async function remover(id: number) {
+  if (removendo.value) return;
+  removendo.value = true;
+  mensagem.value = "";
+  try {
+    await removerLeitura("lido", id);
+    await carregar();
+  } catch (falha) {
+    mensagem.value =
+      falha instanceof ErroApi
+        ? falha.message
+        : "Não foi possível remover esta leitura.";
+  } finally {
+    removendo.value = false;
+  }
 }
-const livros = usarListaLocal<LivroLido>("livrosBiblioteca");
 </script>
 <template>
   <LayoutBiblioteca
     titulo="Livros lidos"
-    descricao="Um espaço para acompanhar sua jornada de leitura."
+    descricao="As histórias que já fazem parte da sua jornada."
   >
-    <div class="titulo-secao">
-      <h2>Minha biblioteca</h2>
-      <span class="quantidade-acervo"
-        >{{ livros.length }}
-        {{
-          livros.length === 1 ? "livro cadastrado" : "livros cadastrados"
-        }}</span
-      >
-    </div>
-    <div v-if="livros.length" class="lista-leituras">
-      <article v-for="livro in livros" :key="livro.codigo" class="item-leitura">
-        <CapaLivro compacta :titulo="livro.titulo" :autor="livro.autor" />
-        <div class="dados-leitura">
-          <h3>{{ livro.titulo }}</h3>
-          <p>{{ livro.autor }}</p>
-          <small
-            >{{ livro.editora || "Editora não informada" }} ·
-            {{ livro.ano || "Ano não informado" }}</small
+    <EstadoConsulta :carregando="carregando" :erro="erro" @tentar="carregar" />
+    <p v-if="mensagem" role="alert">{{ mensagem }}</p>
+    <template v-if="!carregando && !erro"
+      ><div v-if="livros.length" class="lista-leituras">
+        <article v-for="livro in livros" :key="livro.id" class="item-leitura">
+          <CapaLivro
+            compacta
+            :capa="livro.capa"
+            :titulo="livro.titulo"
+            :autor="livro.autor"
+          />
+          <div class="dados-leitura">
+            <h2>{{ livro.titulo }}</h2>
+            <p>{{ livro.autor }}</p>
+          </div>
+          <button
+            class="botao-padrao secundario"
+            :disabled="removendo"
+            @click="remover(livro.id)"
           >
-        </div>
-        <span class="quantidade-acervo">Cadastrado</span>
-      </article>
-    </div>
-    <EstadoVazio
-      v-else
-      titulo="Toda jornada começa com um livro"
-      descricao="Seus livros cadastrados aparecerão aqui. Explore o acervo e encontre uma nova leitura."
-      ><template #icone
-        ><BookCheck
-          :size="28"
-          :stroke-width="1.4"
-          aria-hidden="true" /></template
-    ></EstadoVazio>
+            Remover da lista
+          </button>
+        </article>
+      </div>
+      <EstadoVazio
+        v-else
+        titulo="Toda jornada começa com um livro"
+        descricao="Ao concluir uma leitura, abra o livro no acervo e escolha Já li este livro."
+    /></template>
   </LayoutBiblioteca>
 </template>

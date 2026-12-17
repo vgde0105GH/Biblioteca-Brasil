@@ -3,3 +3,12 @@ frontend/**/*.vue text eol=lf
 frontend/**/*.ts text eol=lf
 frontend/**/*.css text eol=lf
 .gitattributes text eol=lf
+
+backend/**/*.ts text eol=lf
+backend/**/*.sql text eol=lf
+*.json text eol=lf
+frontend/*.json text eol=lf
+backend/*.json text eol=lf
+
+backend/**/*.cjs text eol=lf
+.github/**/*.yaml text eol=lf

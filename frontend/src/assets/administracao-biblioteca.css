@@ -1,0 +1,128 @@
+.acoes-administracao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.formulario-inventario {
+  display: grid;
+  gap: 20px;
+  padding: clamp(20px, 4vw, 32px);
+  margin: 24px 0;
+  background: white;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+}
+.formulario-inventario h2 {
+  font-size: 22px;
+}
+.formulario-inventario p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--suave);
+}
+.formulario-inventario button {
+  justify-self: start;
+}
+.formulario-inventario .erro-inventario {
+  color: var(--erro);
+}
+.campos-inventario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.campos-inventario .campo-largo {
+  grid-column: 1/-1;
+}
+.filtros-administracao {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 28px 0;
+}
+.filtros-administracao .campo-conta {
+  flex: 1;
+  min-width: min(100%, 220px);
+}
+.filtros-administracao button {
+  flex-shrink: 0;
+}
+.lista-inventario {
+  display: grid;
+  gap: 16px;
+}
+.item-inventario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+}
+.item-inventario > div {
+  flex: 1;
+  min-width: min(100%, 200px);
+  overflow-wrap: anywhere;
+}
+.item-inventario h2 {
+  font-size: 18px;
+}
+.item-inventario p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--suave);
+}
+.rotulo-pagina {
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  color: var(--verde);
+}
+.quantidade-inventario,
+.mensagem-inventario {
+  margin: 20px 0;
+  color: var(--suave);
+  font-size: 14px;
+}
+.resumo-administracao {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.resumo-administracao > div {
+  padding: 20px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-controle);
+  background: white;
+}
+.resumo-administracao dt {
+  font-size: 13px;
+  color: var(--suave);
+}
+.resumo-administracao dd {
+  margin: 8px 0 0;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--verde-escuro);
+}
+@media (max-width: 600px) {
+  .campos-inventario {
+    grid-template-columns: 1fr;
+  }
+  .filtros-administracao {
+    align-items: stretch;
+  }
+  .filtros-administracao button,
+  .item-inventario > button {
+    width: 100%;
+  }
+  .acoes-administracao > a,
+  .acoes-administracao > button {
+    flex: 1 1 100%;
+  }
+}

@@ -1,3 +1,4 @@
+import { AcervoService } from "../acervo/acervo.service";
 import {
   BadRequestException,
   Injectable,
@@ -12,6 +13,7 @@ export class LeiturasService {
   constructor(
     @InjectRepository(Leitura) private readonly leituras: Repository<Leitura>,
     @InjectRepository(Livro) private readonly livros: Repository<Livro>,
+    private readonly acervo: AcervoService,
   ) {}
   private validarTipo(tipo: string): TipoLeitura {
     if (tipo !== "favorito" && tipo !== "lido")
@@ -24,7 +26,7 @@ export class LeiturasService {
       relations: { livro: true },
       order: { id: "DESC" },
     });
-    return registros.map((registro) => registro.livro);
+    return this.acervo.apresentar(registros.map((registro) => registro.livro));
   }
   async guardar(usuarioId: number, livroId: number, tipo: string) {
     const tipoValido = this.validarTipo(tipo);

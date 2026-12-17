@@ -1,3 +1,5 @@
+import { BibliotecasModule } from "./bibliotecas/bibliotecas.module";
+import { AdministracaoModule } from "./administracao/administracao.module";
 import { APP_GUARD } from "@nestjs/core";
 import { ThrottlerModule, ThrottlerGuard } from "@nestjs/throttler";
 import { AcervoModule } from "./acervo/acervo.module";
@@ -34,6 +36,8 @@ function lerVariavel(nome: string): string {
       }),
     }),
     UsuariosModule,
+    BibliotecasModule,
+    AdministracaoModule,
     AcervoModule,
     LeiturasModule,
     EmprestimosModule,

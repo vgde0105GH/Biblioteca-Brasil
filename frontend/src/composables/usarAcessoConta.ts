@@ -1,3 +1,4 @@
+import { atualizarSessao } from "@/composables/usarSessao";
 import { onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import type { ContaAutenticada } from "@/interfaces/conta-autenticada.interface";
@@ -23,7 +24,7 @@ export function usarAcessoConta(somenteDev: boolean) {
     rota.query.motivo === "indisponivel"
       ? "Não foi possível confirmar seu acesso. Tente novamente."
       : rota.query.motivo === "restrito"
-        ? "Entre com uma conta Dev autorizada para continuar."
+        ? "Entre na sua conta autorizada para continuar."
         : "",
   );
 
@@ -32,6 +33,11 @@ export function usarAcessoConta(somenteDev: boolean) {
       throw new Error("A API não confirmou sua conta.");
     }
 
+    atualizarSessao(resposta);
+    if (!somenteDev && resposta.nivelAcesso === "admin") {
+      await roteador.replace({ name: "administracao" });
+      return;
+    }
     if (resposta.perfil === "dev") {
       await roteador.replace({ name: "painel-dev" });
       return;

@@ -1,126 +1,151 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { Check, Plus } from "@lucide/vue";
-import LayoutBiblioteca from "@/components/layout/LayoutBiblioteca.vue";
-const criarDados = () => ({
-  codigo: "",
-  titulo: "",
-  autor: "",
-  editora: "",
-  ano: "",
-  classificacao: "",
-  prateleira: "",
-  estante: "",
-  observacoes: "",
-  dataCadastro: "",
-});
+import LayoutBiblioteca from "@/components/estrutura/LayoutBiblioteca.vue";
+import { cadastrarLivro, ErroApi } from "@/services/api";
+function criarDados() {
+  return {
+    codigo: "",
+    titulo: "",
+    subtitulo: "",
+    autor: "",
+    editora: "",
+    genero: "",
+    ano: new Date().getFullYear(),
+    isbn: "",
+    idioma: "",
+    quantidadePaginas: "",
+    capa: "",
+    descricao: "",
+  };
+}
 const livro = ref(criarDados());
 const mensagem = ref("");
-const erro = ref(false);
-interface CampoLivro {
-  nome: keyof ReturnType<typeof criarDados>;
-  rotulo: string;
-  tipo?: "text" | "number" | "date";
-  obrigatorio?: boolean;
-  largo?: boolean;
-  limite?: number;
-}
-const campos: CampoLivro[] = [
+const erro = ref("");
+const enviando = ref(false);
+const campos = [
+  { nome: "titulo", rotulo: "Título do livro", limite: 255, obrigatorio: true },
   {
-    nome: "titulo",
-    rotulo: "Título do livro",
-    obrigatorio: true,
-    largo: true,
-    limite: 200,
+    nome: "subtitulo",
+    rotulo: "Subtítulo (opcional)",
+    limite: 255,
+    obrigatorio: false,
   },
-  { nome: "autor", rotulo: "Autor", obrigatorio: true, limite: 150 },
-  { nome: "editora", rotulo: "Editora", obrigatorio: true, limite: 150 },
-  { nome: "codigo", rotulo: "Código do livro", obrigatorio: true, limite: 50 },
-  { nome: "ano", rotulo: "Ano", tipo: "number", obrigatorio: true },
   {
-    nome: "classificacao",
-    rotulo: "Classificação",
+    nome: "autor",
+    rotulo: "Autores, separados por vírgula",
+    limite: 150,
     obrigatorio: true,
-    limite: 100,
   },
-  { nome: "dataCadastro", rotulo: "Data do cadastro", tipo: "date" },
-  { nome: "prateleira", rotulo: "Prateleira (opcional)", limite: 50 },
-  { nome: "estante", rotulo: "Estante (opcional)", limite: 50 },
-];
-function cadastrarLivro() {
+  { nome: "editora", rotulo: "Editora", limite: 150, obrigatorio: true },
+  { nome: "genero", rotulo: "Gênero", limite: 100, obrigatorio: true },
+  { nome: "codigo", rotulo: "Código do título", limite: 50, obrigatorio: true },
+  { nome: "isbn", rotulo: "ISBN (opcional)", limite: 20, obrigatorio: false },
+  {
+    nome: "idioma",
+    rotulo: "Idioma (opcional)",
+    limite: 10,
+    obrigatorio: false,
+  },
+] as const;
+async function cadastrar() {
+  if (enviando.value) return;
+  enviando.value = true;
   mensagem.value = "";
-  erro.value = false;
+  erro.value = "";
   try {
-    const salvos = JSON.parse(localStorage.getItem("livrosBiblioteca") ?? "[]");
-    if (!Array.isArray(salvos)) throw new Error("Biblioteca local inválida.");
-    salvos.push({ ...livro.value });
-    localStorage.setItem("livrosBiblioteca", JSON.stringify(salvos));
+    await cadastrarLivro({
+      ...livro.value,
+      ano: Number(livro.value.ano),
+      quantidadePaginas: livro.value.quantidadePaginas
+        ? Number(livro.value.quantidadePaginas)
+        : null,
+    });
     livro.value = criarDados();
-    mensagem.value = "Livro salvo neste navegador.";
-  } catch {
-    erro.value = true;
     mensagem.value =
-      "Não foi possível salvar o livro neste navegador. Tente novamente.";
+      "Título cadastrado. Agora registre os exemplares físicos no inventário da unidade.";
+  } catch (falha) {
+    erro.value =
+      falha instanceof ErroApi
+        ? falha.message
+        : "Não foi possível cadastrar o livro.";
+  } finally {
+    enviando.value = false;
   }
 }
 </script>
 <template>
   <LayoutBiblioteca
     titulo="Cadastro de livros"
-    descricao="Organize as informações de cada leitura da sua biblioteca."
-  >
-    <form class="formulario-livro" @submit.prevent="cadastrarLivro">
-      <div class="titulo-secao">
-        <h2>Informações do livro</h2>
-        <span class="quantidade-acervo">Cadastro local</span>
-      </div>
-      <p
-        v-if="mensagem"
-        class="mensagem-livro"
-        :class="{ 'mensagem-erro': erro }"
-        :role="erro ? 'alert' : 'status'"
-      >
-        <Check v-if="!erro" :size="18" aria-hidden="true" />{{ mensagem }}
+    descricao="Cadastre o título uma única vez, mesmo quando estiver em mais de uma biblioteca."
+    ><form class="formulario-livro" @submit.prevent="cadastrar">
+      <h2>Informações da edição</h2>
+      <p v-if="mensagem" class="mensagem-livro" role="status">
+        <Check :size="18" aria-hidden="true" />{{ mensagem }}
       </p>
+      <p v-if="erro" class="mensagem-erro" role="alert">{{ erro }}</p>
       <div class="campos-livro">
-        <div
-          v-for="campo in campos"
-          :key="campo.nome"
-          class="campo-conta"
-          :class="{ 'campo-largo': campo.largo }"
-        >
+        <div v-for="campo in campos" :key="campo.nome" class="campo-conta">
           <label :for="'livro-' + campo.nome">{{ campo.rotulo }}</label><input
             :id="'livro-' + campo.nome"
             v-model="livro[campo.nome]"
-            :name="campo.nome"
-            :type="campo.tipo ?? 'text'"
             :required="campo.obrigatorio"
             :maxlength="campo.limite"
-            :min="campo.tipo === 'number' ? 1000 : undefined"
-            :max="campo.tipo === 'number' ? 9999 : undefined"
+          />
+        </div>
+        <div class="campo-conta">
+          <label for="livro-ano">Ano da publicação</label
+          ><input
+            id="livro-ano"
+            v-model="livro.ano"
+            type="number"
+            min="1"
+            max="9999"
+            required
+          />
+        </div>
+        <div class="campo-conta">
+          <label for="livro-paginas">Quantidade de páginas (opcional)</label
+          ><input
+            id="livro-paginas"
+            v-model="livro.quantidadePaginas"
+            type="number"
+            min="1"
+            max="65535"
           />
         </div>
         <div class="campo-conta campo-largo">
-          <label for="livro-observacoes">Observações (opcional)</label
+          <label for="livro-capa">Endereço HTTPS da capa (opcional)</label
+          ><input
+            id="livro-capa"
+            v-model="livro.capa"
+            type="url"
+            maxlength="1000"
+            placeholder="https://…"
+          />
+        </div>
+        <div class="campo-conta campo-largo">
+          <label for="livro-descricao">Descrição (opcional)</label
           ><textarea
-            id="livro-observacoes"
-            v-model="livro.observacoes"
-            name="observacoes"
+            id="livro-descricao"
+            v-model="livro.descricao"
             rows="4"
-            maxlength="2000"
-            placeholder="Informações adicionais sobre esta edição"
+            maxlength="4000"
           ></textarea>
         </div>
       </div>
       <footer class="acoes-formulario-livro">
-        <RouterLink to="/feed" class="botao-padrao secundario"
-          >Voltar ao acervo</RouterLink
-        ><button class="botao-padrao" type="submit">
-          <Plus :size="18" aria-hidden="true" />Cadastrar livro
+        <RouterLink
+          to="/administracao/inventario"
+          class="botao-padrao secundario"
+          >Ver inventário</RouterLink
+        ><button class="botao-padrao" :disabled="enviando">
+          <Plus :size="18" aria-hidden="true" />{{
+            enviando ? "Cadastrando…" : "Cadastrar livro"
+          }}
         </button>
       </footer>
-    </form>
-  </LayoutBiblioteca>
+    </form></LayoutBiblioteca
+  >
 </template>
-<style src="@/assets/campos-conta.css"></style>
 <style scoped src="@/assets/cadastro-livro.css"></style>

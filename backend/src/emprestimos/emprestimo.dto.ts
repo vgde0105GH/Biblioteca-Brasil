@@ -1,5 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
 export class SolicitarEmprestimoDto {
+  @ApiProperty() bibliotecaId!: number;
   @ApiProperty() livroId!: number;
   @ApiProperty({ maxLength: 150 }) nomeContato!: string;
   @ApiProperty({ maxLength: 11 }) telefoneContato!: string;

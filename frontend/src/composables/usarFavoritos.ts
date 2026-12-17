@@ -1,36 +1,69 @@
-import { ref, watch } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
+import {
+  guardarLeitura,
+  listarFavoritos,
+  removerLeitura,
+  ErroApi,
+} from "@/services/api";
 import type { Livro } from "@/interfaces/livro.interface";
 export type { Livro } from "@/interfaces/livro.interface";
-function lerFavoritos(): Livro[] {
-  try {
-    const lista = JSON.parse(
-      localStorage.getItem("biblioteca_favoritos") ?? "[]",
-    );
-    return Array.isArray(lista) ? lista : [];
-  } catch {
-    return [];
-  }
-}
-const favoritos = ref<Livro[]>(lerFavoritos());
-watch(
-  favoritos,
-  (lista) => {
-    try {
-      localStorage.setItem("biblioteca_favoritos", JSON.stringify(lista));
-    } catch {
-      /* A lista permanece disponível nesta sessão do navegador. */
-    }
-  },
-  { deep: true },
-);
 export function usarFavoritos() {
+  const favoritos = ref<Livro[]>([]);
+  const carregando = ref(true);
+  const enviando = ref(false);
+  const erro = ref("");
+  let ativo = true;
+  async function carregar() {
+    carregando.value = true;
+    erro.value = "";
+    try {
+      const livros = await listarFavoritos();
+      if (ativo) favoritos.value = livros;
+    } catch (falha) {
+      erro.value =
+        falha instanceof ErroApi
+          ? falha.message
+          : "Não foi possível consultar os favoritos.";
+    } finally {
+      carregando.value = false;
+    }
+  }
   function estaNosFavoritos(id: number) {
-    return favoritos.value.some((item) => item.id === id);
+    return favoritos.value.some((livro) => livro.id === id);
   }
-  function alternarFavorito(livro: Livro) {
-    const indice = favoritos.value.findIndex((item) => item.id === livro.id);
-    if (indice === -1) favoritos.value.push(livro);
-    else favoritos.value.splice(indice, 1);
+  async function alternarFavorito(livro: Livro) {
+    if (enviando.value || carregando.value) return;
+    enviando.value = true;
+    erro.value = "";
+    try {
+      if (estaNosFavoritos(livro.id))
+        await removerLeitura("favorito", livro.id);
+      else await guardarLeitura("favorito", livro.id);
+      window.dispatchEvent(new Event("favoritos-alterados"));
+    } catch (falha) {
+      erro.value =
+        falha instanceof ErroApi
+          ? falha.message
+          : "Não foi possível atualizar seus favoritos.";
+    } finally {
+      enviando.value = false;
+    }
   }
-  return { favoritos, estaNosFavoritos, alternarFavorito };
+  onMounted(() => {
+    void carregar();
+    window.addEventListener("favoritos-alterados", carregar);
+  });
+  onUnmounted(() => {
+    ativo = false;
+    window.removeEventListener("favoritos-alterados", carregar);
+  });
+  return {
+    favoritos,
+    carregando,
+    enviando,
+    erro,
+    carregar,
+    estaNosFavoritos,
+    alternarFavorito,
+  };
 }

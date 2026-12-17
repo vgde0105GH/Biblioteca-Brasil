@@ -5,14 +5,10 @@ import type { Response } from "express";
 @Catch(QueryFailedError)
 export class ErroBancoFilter implements ExceptionFilter {
   catch(_erro: QueryFailedError, contexto: ArgumentsHost) {
-    contexto
-      .switchToHttp()
-      .getResponse<Response>()
-      .status(503)
-      .json({
-        statusCode: 503,
-        message:
-          "Não foi possível acessar os dados. Tente novamente ou avise a equipe da biblioteca.",
-      });
+    contexto.switchToHttp().getResponse<Response>().status(503).json({
+      statusCode: 503,
+      message:
+        "Não foi possível acessar os dados. Tente novamente ou avise a equipe da biblioteca.",
+    });
   }
 }

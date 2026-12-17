@@ -1,145 +1,67 @@
-# AGENTS.md
+# Instruções para agentes — Biblioteca Brasil
 
-Instruções para agentes de IA (assistentes de código) que trabalham neste repositório.
-O conteúdo é o mesmo do `CLAUDE.md`: ao mudar um, mude o outro também.
+Manter `AGENTS.md` e `CLAUDE.md` com conteúdo idêntico. O projeto é acadêmico: explicar alterações em português, com passos pequenos e formas claras de testar.
 
-# Projeto Final Senac
+## Stack e execução
 
-```
-Navegador (Vue 3)  →  API NestJS (Node)  →  MySQL no alwaysdata
-localhost:3000        localhost:8080         (online, fora do Docker)
-```
+- Frontend: Vue 3, TypeScript, Vue Router, Axios e `<script setup lang="ts">`.
+- Backend: NestJS 11, TypeORM e mysql2. Organizar funcionalidades em módulos, DTOs, controllers e services; entidades de apoio podem compartilhar o módulo do domínio.
+- MySQL online no alwaysdata. Não criar banco local ou container MySQL. DBeaver é apenas um cliente opcional.
+- Dependências, builds e testes são executados pelo Docker. Não usar npm install/create, nest new/generate no computador. Editar manifestos e atualizar lockfiles pelo Docker.
+- Subir: `docker compose up --build`; site em localhost:3000 e API em localhost:8080. Compilar: `docker compose build api web`. Parar: `docker compose down`.
+- Os lockfiles de backend/frontend são necessários. Manter dependências locais ignoradas pelo Git quando necessárias para o VS Code reconhecer tipos; não versionar node_modules ou dist.
 
-## Stack
-- backend/: API NestJS 11 (TypeScript) + TypeORM + mysql2
-- frontend/: Vue 3 + Vite, TypeScript, Vue Router, Axios e `<script setup lang="ts">`
-- Banco: MySQL online no alwaysdata. Não criar container nem banco local.
+## Banco e dados pessoais
 
-## Tudo roda no Docker
-- Use o Docker para instalar dependências e compilar. Não use npm install, npm create nem nest new/generate no computador.
-  Escreva os arquivos diretamente; os pacotes são baixados no build do Docker.
-  Para adicionar um pacote, edite `backend/package.json` ou `frontend/package.json` à mão.
-- Subir tudo: `docker compose up --build` (site em http://localhost:3000, API em http://localhost:8080)
-- Conferir se compila: `docker compose build api` e `docker compose build web`. O build do frontend roda a checagem de tipos com `vue-tsc`.
-- Desligar: `docker compose down`
-- Não há testes automatizados nem lint. As rotas da API são testadas à mão com
-  `backend/usuarios.http` (extensão REST Client do VS Code) ou pelo Swagger em
-  http://localhost:8080/api/docs (configurado em `backend/src/main.ts`).
+- Credenciais ficam somente no .env da raiz. Não abrir, mostrar, versionar ou registrar seu conteúdo. O arquivo .env.example contém apenas placeholders.
+- `synchronize: false` deve permanecer. Não executar DDL na inicialização da API.
+- O comando TypeORM `node dist/banco/atualizar-inventario.js --aplicar` é uma manutenção explícita e verifica colunas antes de criar/adicionar. Não executar no banco compartilhado sem autorização para essa atualização concreta.
+- A ampliação de seis para nove tabelas está preparada na feature/correcoes; sua aplicação foi bloqueada pela revisão automática e aguarda confirmação explícita do usuário. Não afirmar que bibliotecas/acervo_livros/exemplares já existem antes de verificar.
+- SQL sempre parametrizado para valores. Usar Repository, QueryBuilder ou parâmetros `?`; não concatenar entrada do usuário em SQL.
+- Não expor senha, hash de senha, token, cookie, documentos ou endereço desnecessariamente em logs ou respostas. Administradores veem apenas contatos necessários ao atendimento; a lista de contas não expõe CPF ou senhas.
+- Não apagar ou promover contas existentes automaticamente. Scripts de primeiro Admin/Dev têm e-mail vazio e exigem ação consciente do responsável.
 
-## Arquitetura (o que não é óbvio)
-- **Backend em módulos do Nest**: cada entidade tem uma pasta em `backend/src/` com
-  `*.entity.ts` (tabela), `*.dto.ts` (dados enviados pelo cliente), `*.service.ts` (acesso ao banco via `Repository` do TypeORM),
-  `*.controller.ts` (rotas) e `*.module.ts`. O módulo é importado em `src/app.module.ts`.
-- **TypeORM com `synchronize: false`**: as tabelas já existem no alwaysdata e o TypeORM
-  nunca as altera. Tabela nova = executar o SQL manualmente no DBeaver. Nesta etapa, a aplicação usa usuarios e sessoes_usuarios para cadastro e login.
-- **Banco**: chega pelas variáveis `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
-  (do `.env`, via `env_file` do compose), lidas em `src/app.module.ts`. Sem elas a API não
-  sobe. O formato está em `.env.example`.
-- **URL da API no frontend é fixada no build**: `VITE_API_URL` é um build arg do Docker
-  (definido em `compose.yaml`) e é incluído no build do Vite. É `localhost:8080` porque quem chama
-  a API é o navegador, não o container. Mudou o valor? Precisa rebuildar a imagem `web`.
-- **Frontend em produção**: o build do Vite é servido por nginx; `frontend/nginx.conf` manda
-  qualquer rota para `index.html` (necessário para o Vue Router com `createWebHistory`).
-- `frontend/src/services/api.ts` usa uma instância do Axios e tem a função base `pedir()` (lança erro se a resposta não for ok e
-  retorna `null` em 204). Novas chamadas devem usá-la. Alias `@` = `frontend/src`.
+## Permissões e funcionalidades autorizadas
 
-## Adicionar uma nova entidade (caminho completo)
-1. Pasta `backend/src/<entidade>/` com entity, DTO, service, controller (`@Controller('api/...')`)
-   e module; importar o module em `backend/src/app.module.ts`. Para o Swagger: `@ApiProperty`
-   nos campos da entity e do DTO, `@ApiTags`/`@ApiOperation`/`@Api...Response` no controller
-   (modelo: `src/usuarios/`). O corpo das rotas usa o DTO, nunca `Partial<Entidade>`.
-2. Exemplos das rotas em `backend/usuarios.http`
-3. Funções em `frontend/src/services/api.ts`
-4. View em `frontend/src/views/` + rota em `frontend/src/router/index.ts`
-5. Atualizar a tabela de rotas no `README.md`
+- Há dois níveis operacionais: user e admin. O backend deriva o nível da categoria atual no banco a cada consulta de sessão. Cadastro público cria apenas individual/user.
+- Categorias individual/institucional/funcionario permanecem como user; admin e dev têm nível admin. O acesso técnico Dev anterior é preservado por compatibilidade.
+- Nesta etapa, o usuário autorizou o fluxo completo: perfil, favoritos, lidos, livros, bibliotecas, acervos, exemplares físicos, empréstimos e painel da bibliotecária/Admin.
+- User acessa o próprio perfil, listas e empréstimos. Admin cadastra títulos e exemplares, consulta inventário e contatos mínimos, confirma retiradas/devoluções e acompanha as unidades.
+- Novos empréstimos devem apontar para um exemplar físico da unidade escolhida. Validar estoque no período, limite de cinco ativos, prazo de um a quinze dias, atrasos e conflitos simultâneos no servidor.
+- Transações e locks devem preservar estoque e limite por pessoa. Não usar a antiga contagem agregada de livros.exemplares como fonte de disponibilidade.
+- Não remover ou converter silenciosamente empréstimos antigos sem exemplar. Preservar o histórico e exigir revisão antes de uma nova retirada.
+- Autenticação usa sessão opaca por cookie HttpOnly, SameSite Strict e validade de 24 horas; não é JWT. Não reintroduzir login Google ou venda de livros.
+- Todas as rotas HTTP começam por /api/. CORS local somente para http://localhost:3000, com credenciais. Toda chamada HTTP do frontend fica em frontend/src/services/api.ts.
+- HTTPS/proxy de produção não foi validado; COOKIE_SEGURO e CONFIAR_PROXY devem ser configurados conforme a infraestrutura real, sem confiar indiscriminadamente em cabeçalhos externos.
 
-## Regras
-- Os dados do banco ficam só no .env da raiz. Nunca escrever senha no código.
-- Não abrir nem mostrar o conteúdo do .env.
-- SQL sempre com parâmetros (métodos do Repository ou `?` em query manual), nunca juntando texto.
-- Rotas da API começam com /api/. CORS liberado só para http://localhost:3000.
-- Toda chamada HTTP do frontend fica em `frontend/src/services/api.ts`.
-- Nomes de variáveis, funções e comentários em português, seguindo o código existente.
+## Organização e nomes
 
-## Como me ajudar
-- Sou estudante: explique cada mudança em português, de forma simples.
-- Trabalhe em etapas pequenas e diga como eu testo cada uma.
+- Pastas internas em minúsculas, sem espaços. Manter nomes descritivos e consistentes.
+- Componentes e telas .vue em PascalCase. Composables usam nomes portugueses em camelCase, como usarFavoritos.ts; arquivos de domínio, DTOs e entidades mantêm sufixos convencionais e hífens, como acesso-admin.guard.ts e livro.entity.ts.
+- Nomes próprios de código, comentários, classes CSS e textos em português. Nomes obrigatórios de ferramentas, APIs e convenções do framework não são traduzidos.
+- Ajustar apenas nomes confusos; o usuário pediu para não renomear tudo. Preservar convenções claras do Nest e Vue.
+- Usar declarações function para funções nomeadas e arrows para callbacks. Classes CSS em português com hífens.
+- Não compactar código ou dividir arquivos sem uma responsabilidade real para reduzir linhas. Preferir componentes e services reutilizáveis.
+- Prettier 3.10.1, configuração única: dois espaços, aspas duplas e LF. Executar pelo Docker.
 
-## Etapa atual da interface
+## Interface
 
-- O frontend contém tela inicial, termos de uso, cadastro, login comum e acesso Dev, solicitados pelo usuário.
-- A tela inicial fica em /. Seus botões abrem /login e /cadastro. Caminhos desconhecidos voltam ao início.
-- Tela inicial, cadastro e login estão autorizados. Não recriar livros ou retiradas sem solicitação.
-- Manter node_modules local para o VS Code reconhecer imports e tipos; não incluir no Git.
+- Preservar a identidade da Biblioteca Brasil: fundo verde com biblioteca e bandeira, Inter local, tokens compartilhados, formulários em duas etapas e cores existentes.
+- O usuário rejeitou o bloco Mais perto dos livros/Mais perto de você e a faixa 3 unidades/19.500 livros/Até 5 livros na inicial. Não recriá-los.
+- Informações institucionais de Porto Alegre, Santa Cruz e Curitiba ficam em dados/bibliotecas.ts. Não substituir esses números por contagens de contas ou estoque cadastrado.
+- Telas internas compartilham components/estrutura. Componentes de livro ficam em components/livros. Não duplicar menus/cabeçalhos por tela.
+- Usar ícones SVG da Lucide; não usar emojis ou símbolos como ícones. O © do rodapé é texto legal.
+- Não usar alert/confirm/prompt nativos. Confirmações usam os modais compartilhados com dialog nativo, foco, Escape e animação curta. Mensagens de formulário ficam próximas aos campos e devem refletir a resposta real da API.
+- Conferir celular, tablet, desktop e tela cheia, ausência de sobreposição/overflow, alvos de toque, campos com fonte mínima de 16px, teclado e movimento reduzido.
+- Manter rolagem natural. Efeitos simples em CSS; não capturar wheel. Animações devem respeitar prefers-reduced-motion.
+- Instagram permanece Em breve até receber o perfil oficial. Não inventar contato, responsável legal ou disponibilidade de livro.
 
-## Perfis e hierarquia autorizada
+## Gitflow e entrega
 
-- O sistema reconhece Devs, Admins, Funcionários e Usuários.
-- O cadastro público cria somente Usuários (categoria individual).
-- Apenas o acesso Dev e sua área protegida estão implementados nesta etapa.
-- A primeira conta Dev é autorizada manualmente no DBeaver a partir de cadastro existente,
-  usando backend/banco/autorizar-primeiro-dev.sql. Não criar senha padrão nem cadastro público Dev.
-- Regra para as próximas telas: Dev cria Admins; Admin cria Funcionários.
-- Não implementar criação ou painéis de Admins/Funcionários sem a próxima solicitação.
-- Permissões devem ser verificadas no backend com a categoria atual do banco;
-  nunca confiar em perfil enviado pelo navegador ou salvo no localStorage.
-- Categorias individual e institucional correspondem ao perfil Usuário para compatibilidade.
-- Acesso Dev em /dev/login e área protegida em /dev. Instruções em docs/perfis-e-acesso-dev.md.
-
-- O acesso é somente por e-mail e senha. O login com Google foi removido a pedido do usuário; não reintroduzir sem solicitação.
-
-## Informações institucionais na página inicial
-
-- A página inicial exibe as bibliotecas Porto Alegre, Santa Cruz e Curitiba abaixo da abertura, com animações ao rolar.
-- Os números foram fornecidos pelo usuário e ficam em frontend/src/dados/bibliotecas.ts. Não substituí-los pela contagem de contas do sistema.
-- Esta seção é informativa; não autoriza recriar módulos de livros ou retiradas nem novas tabelas.
-- Respeitar movimento reduzido e manter todos os valores legíveis para leitores de tela.
-
-- Na apresentação das bibliotecas, manter o fundo verde ilustrado contínuo do início. O usuário rejeitou a seção branca; manter a sombra progressiva na passagem para as informações e a entrada por blocos, sem capturar roda do mouse ou impedir rolagem natural.
-
-- Apresentar o acervo e a equipe de cada unidade em dois parágrafos curtos, com as três unidades lado a lado no computador, centralizadas e com entrada suave por bloco ao aparecer na rolagem. Em telas estreitas, adaptar para uma coluna legível. Não apagar palavras isoladas nem prender a tela com sticky. Preservar todos os números fornecidos, sem contadores ou painéis de indicadores.
-
-## Formatação do código
-
-- Usar a configuração .prettierrc.json da raiz: 2 espaços, aspas duplas e largura de referência de 80 caracteres.
-- Executar Prettier 3.10.1 pelo Docker. A .prettierignore exclui .env, dependências, builds, arquivos de lock, documentação e imagens.
-- Não compactar código nem dividir arquivos sem uma responsabilidade clara apenas para diminuir linhas.
-- Formatação não altera a autenticação: atualmente são sessões opacas por cookie, não JWT. Não afirmar conformidade com JWT sem implementação e verificação próprias.
-
-## Conteúdo público autorizado
-
-- Manter o visual verde ilustrado na inicial. Sobre o site, convite de cadastro e rodapé complementam esse visual, com entrada suave ao rolar.
-- Termos de uso e privacidade ficam em /termos-de-uso. O texto é uma base para revisão antes da publicação; não inventar responsável nem contato.
-- O Instagram permanece como Em breve até receber o perfil oficial em frontend/src/dados/redes-sociais.ts.
-
-- A pedido do usuário, não exibir o bloco ‘Mais perto dos livros. Mais perto de você.’ e seu parágrafo, nem a faixa de totais ‘3 unidades / 19.500 livros / Até 5 livros’. Preservar os passos de orientação, os textos das três unidades, o convite ao cadastro e o rodapé.
-
-## Mensagens de commit
-
-- Escrever os commits em inglês, com descrição específica do resultado da alteração.
-- Não repetir mensagens genéricas como "refactor components for improved readability and structure".
-- Usar feat para funcionalidades, fix para correções, style para acabamento visual e docs para documentação. Reservar refactor para reorganização interna real, sempre com descrição concreta.
-- Não criar commits vazios nem alterar arquivos sem necessidade para mudar a mensagem exibida na lista do GitHub.
-- Não reescrever commits já publicados ou de integrantes da equipe sem autorização específica.
-
-## Padrão visual compartilhado
-
-- Tokens, fonte Inter local, foco e movimento reduzido ficam em frontend/src/assets/padroes-visuais.css. Usar os mesmos valores nas telas públicas e internas.
-- Páginas do leitor usam components/layout/LayoutBiblioteca.vue. Menu, cabeçalho, estados vazios e dialog são compartilhados. Componentes de livros ficam em components/livros.
-- Arquivos de telas usam nomes em português: CatalogoLivros, GenerosLivros, LivrosFavoritos, LivrosLidos, LivrosAgendados e PerfilUsuario. As rotas existentes são preservadas.
-- Estilos de responsabilidade própria ficam em assets; componentes usam scoped quando necessário. Não duplicar menu e cabeçalho por tela.
-- As telas de acervo existentes foram padronizadas visualmente. Não afirmar que dados locais, edição de perfil ou ações demonstrativas foram gravados no banco. Não implementar empréstimos no backend sem nova solicitação.
-- Dialogs usam dialog nativo para foco, Escape e bloqueio do conteúdo de fundo. Menus no celular devem ter controles de 44px e aria-expanded.
-- O fluxo de autenticação continua com cookies; não imprimir credenciais, resposta da conta ou erros HTTP completos no console.
-
-## Ícones da interface
-
-- Usar ícones SVG da biblioteca Lucide, já instalada em @lucide/vue, nos botões, menus, campos e estados da interface.
-- Não usar emojis, emoticons ou caracteres soltos como substitutos de ícones.
-- Ícones decorativos recebem aria-hidden; controles sem texto precisam de nome acessível em português. Manter tamanhos e espessuras coerentes com o componente compartilhado.
-
-## Movimentos simples
-
-- Os efeitos adicionais ficam em frontend/src/assets/efeitos-simples.css, usando transition e @keyframes. Manter código curto, comentado em português e fácil de ajustar.
-- Entradas e respostas aos cliques são curtas; a indicação de rolagem se repete apenas duas vezes. Respeitar prefers-reduced-motion e manter a rolagem natural.
-- Conferir se foco, cliques e hover continuam funcionando após as animações; ícones permanecem SVG da Lucide.
+- A branch de trabalho solicitada é feature/correcoes, renomeada da branch de correções existente. Não criar outras branches para esta tarefa.
+- Atualizar develop nas refs remotas e trazer suas mudanças para a feature antes de integrar. Corrigir conflitos na feature.
+- Commits específicos em inglês, com datas reais. Não reescrever histórico ou branches da equipe sem autorização específica.
+- O usuário autorizou publicar a feature e fazer PR/merge para develop após testes. Não integrar uma alteração de banco não aplicada que torne develop indisponível; manter PR em rascunho enquanto houver esse bloqueio.
+- Main somente por PR aprovado por outro membro. Não fazer push/commit direto ou inventar aprovação. A main foi verificada como desprotegida; a credencial não tem administração. O responsável deve configurar a regra no GitHub.
+- Fluxo editável em Excalidraw deve representar as rotas reais da feature. Trello precisa do quadro e sprint reais; não inventar reuniões ou evidências.
+- Antes de integrar: builds Docker, testes de regras/permissões, Prettier, diff sem conflitos e revisão das telas. Diferenciar testes com API simulada dos testes reais no alwaysdata.
