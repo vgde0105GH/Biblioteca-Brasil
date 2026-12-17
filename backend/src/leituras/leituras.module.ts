@@ -7,7 +7,11 @@ import { Leitura } from "./leitura.entity";
 import { LeiturasService } from "./leituras.service";
 import { LeiturasController } from "./leituras.controller";
 @Module({
-  imports: [TypeOrmModule.forFeature([Leitura, Livro]), UsuariosModule],
+  imports: [
+    TypeOrmModule.forFeature([Leitura, Livro]),
+    UsuariosModule,
+    AcervoModule,
+  ],
   controllers: [LeiturasController],
   providers: [LeiturasService],
 })

@@ -22,7 +22,7 @@ Se faltar o arquivo de ambiente, copie `.env.example` para `.env` e preencha os 
 
 O alwaysdata hospeda o MySQL. O DBeaver é um cliente opcional para consultar esse mesmo banco. TypeORM executa as consultas da aplicação; `synchronize` permanece `false`.
 
-Existem seis tabelas confirmadas: `usuarios`, `sessoes_usuarios`, `perfis_usuarios`, `livros`, `leituras` e `emprestimos`. A versão ampliada prepara `bibliotecas`, `acervo_livros` e `exemplares`, além das referências de empréstimo físico. **A aplicação dessa ampliação foi bloqueada pela revisão automática e aguarda autorização explícita.** O código novo ainda não deve ser integrado como entrega funcionando contra o esquema anterior. Consulte [configuração do banco](docs/configuracao-banco.md) para revisar os scripts, o comando TypeORM e a ordem de instalação.
+As nove tabelas do alwaysdata foram verificadas em 17/12/2026. Consulte a [configuração do banco](docs/configuracao-banco.md) para conferir o inventário por unidade e os passos de manutenção.
 
 O cadastro público cria usuários comuns. Para o primeiro acesso administrativo, siga [permissões e acesso](docs/permissoes-acesso.md). Não há senha padrão, seleção pública de privilégios nem promoção automática de contas.
 

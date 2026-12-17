@@ -17,11 +17,11 @@ Na conexão verificada em 16/12/2026 existem seis tabelas:
 
 As quatro últimas foram criadas nesta revisão, preservando as contas anteriores. As verificações reais dessa etapa passaram e seus registros de teste foram removidos.
 
-## Ampliação preparada, pendente de autorização
+## Ampliação aplicada em 17/12/2026
 
-O código novo do inventário precisa de três tabelas adicionais e de colunas opcionais em livros/emprestimos. **Essa atualização não foi aplicada**: a revisão automática rejeitou a execução de DDL no banco compartilhado sem confirmação explícita. Não recrie os serviços com a imagem ampliada como entrega concluída antes de aplicar o esquema e verificar os fluxos reais.
+A atualização autorizada criou as três tabelas abaixo e ampliou livros e empréstimos. As nove tabelas e as unidades de Porto Alegre, Santa Cruz e Curitiba foram verificadas no alwaysdata.
 
-| Tabela preparada | Finalidade |
+| Tabela | Finalidade |
 | --- | --- |
 | `bibliotecas` | Identificador único, nome e situação das três unidades |
 | `acervo_livros` | Vínculo único entre biblioteca e título |

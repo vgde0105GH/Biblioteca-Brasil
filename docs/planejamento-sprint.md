@@ -11,7 +11,7 @@ Adequar a Biblioteca Brasil aos requisitos de permissão, persistência, padroni
 | Separar níveis user/admin | User não cadastra livros nem consulta administração; perfil não altera categoria | Testes de guards e API real |
 | Persistir perfil e listas | Salvar e recuperar dados da própria conta no MySQL | Verificação real com contas de teste |
 | Controlar empréstimos | Limite de 5, prazo até 15 dias, atraso e disponibilidade com concorrência | Testes unitários e requisições simultâneas reais |
-| Ampliar inventário físico | Patrimônio único, unidade, conservação e manutenção com permissão Admin | Código e testes sem banco prontos; DDL remoto pendente de autorização |
+| Ampliar inventário físico | Patrimônio único, unidade, conservação e manutenção com permissão Admin | Esquema aplicado e empréstimo por exemplar testado em 17/12/2026 |
 | Padronizar as telas | Menu compacto no celular, sem overflow e com campos legíveis | Matriz de 124 cenários e 20 interações com respostas simuladas |
 | Publicar fluxo de navegação | Arquivo Excalidraw editável e vinculado no README | docs/fluxo-navegacao.excalidraw |
 | Validar entrega | Builds, testes e Prettier passam; PR para develop | Workflow e resultados locais |

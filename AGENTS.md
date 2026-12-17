@@ -16,7 +16,7 @@ Manter `AGENTS.md` e `CLAUDE.md` com conteúdo idêntico. O projeto é acadêmic
 - Credenciais ficam somente no .env da raiz. Não abrir, mostrar, versionar ou registrar seu conteúdo. O arquivo .env.example contém apenas placeholders.
 - `synchronize: false` deve permanecer. Não executar DDL na inicialização da API.
 - O comando TypeORM `node dist/banco/atualizar-inventario.js --aplicar` é uma manutenção explícita e verifica colunas antes de criar/adicionar. Não executar no banco compartilhado sem autorização para essa atualização concreta.
-- A ampliação de seis para nove tabelas está preparada na feature/correcoes; sua aplicação foi bloqueada pela revisão automática e aguarda confirmação explícita do usuário. Não afirmar que bibliotecas/acervo_livros/exemplares já existem antes de verificar.
+- A ampliação para nove tabelas foi autorizada, aplicada e verificada no alwaysdata em 17/12/2026. Novas mudanças de estrutura exigem autorização específica.
 - SQL sempre parametrizado para valores. Usar Repository, QueryBuilder ou parâmetros `?`; não concatenar entrada do usuário em SQL.
 - Não expor senha, hash de senha, token, cookie, documentos ou endereço desnecessariamente em logs ou respostas. Administradores veem apenas contatos necessários ao atendimento; a lista de contas não expõe CPF ou senhas.
 - Não apagar ou promover contas existentes automaticamente. Scripts de primeiro Admin/Dev têm e-mail vazio e exigem ação consciente do responsável.

@@ -50,4 +50,6 @@ A tentativa de executar essa ampliação foi rejeitada pela revisão automática
 - Os builds de API e frontend passaram no Docker, incluindo checagem de tipos. A configuração de CI faz essas verificações sem credenciais do banco.
 - HTTPS/proxy público, Safari/Firefox, Trello e aprovação humana da main não foram validados.
 
-O merge para develop deve aguardar a atualização autorizada do esquema e a verificação dos fluxos novos com o banco real. Não houve publicação em produção ou alteração da main. A versão ampliada permanece pendente de validação com o esquema autorizado.
+## Atualização de 17/12/2026
+
+Após autorização, a ampliação foi aplicada. As nove tabelas e as três unidades foram verificadas. Nos serviços NestJS com MySQL real, duas solicitações simultâneas para um único exemplar resultaram em uma reserva e um conflito 409. A retirada e a devolução devolveram o exemplar ao estado disponível. Os registros temporários foram removidos. Os 11 testes sem banco passaram. A verificação HTTP local confirmou site e API com status 200 e catálogo sem sessão com 401.

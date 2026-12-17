@@ -37,4 +37,4 @@ Essas opções não comprovam uma configuração HTTPS pronta. A versão local f
 
 O nível Admin permite cadastrar títulos, registrar exemplares físicos, conferir inventário por unidade, acompanhar retiradas/devoluções e pesquisar contatos mínimos dos leitores. Funcionário legado permanece user; uma conta não é promovida automaticamente por ocupar um cargo. O responsável deve autorizar a bibliotecária pelo procedimento de primeiro Admin.
 
-A versão por exemplar depende da ampliação de esquema ainda não autorizada. Confira configuracao-banco.md antes de atualizar os containers.
+A estrutura por exemplar foi verificada no alwaysdata em 17/12/2026. Consulte configuracao-banco.md.
