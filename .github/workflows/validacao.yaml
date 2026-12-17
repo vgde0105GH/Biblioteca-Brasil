@@ -9,9 +9,11 @@ on:
 permissions:
   contents: read
 
+# Em feature, um envio novo cancela o anterior. Na develop, cada envio é
+# validado até o fim, para nenhum commit ficar com o X de cancelado.
 concurrency:
-  group: validacao-${{ github.ref }}
-  cancel-in-progress: true
+  group: validacao-${{ github.ref }}-${{ github.ref == 'refs/heads/develop' && github.sha || 'ultimo' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/develop' }}
 
 jobs:
   validar-api:

@@ -9,7 +9,11 @@ const propriedades = defineProps<{
   biblioteca: BibliotecaResumo;
   indice: number;
 }>();
-const { elemento, animar, visivel } = usarAnimacaoAoRolar();
+// Cada cartão gira um pouco depois do anterior.
+const { elemento, visivel } = usarAnimacaoAoRolar(
+  "girar",
+  propriedades.indice * 120,
+);
 const indicadores = computed(() => {
   const unidade = propriedades.biblioteca;
   return [
@@ -24,7 +28,6 @@ const indicadores = computed(() => {
   <article
     ref="elemento"
     class="resumo-biblioteca cartao-interativo"
-    :class="{ 'animacao-preparada': animar, 'biblioteca-visivel': visivel }"
     :aria-labelledby="biblioteca.identificador"
   >
     <div class="quadro-biblioteca">
