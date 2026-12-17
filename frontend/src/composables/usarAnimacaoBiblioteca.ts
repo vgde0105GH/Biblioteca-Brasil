@@ -7,39 +7,43 @@ export function usarAnimacaoBiblioteca() {
   let observador: IntersectionObserver | undefined;
   let preferencia: MediaQueryList | undefined;
 
-  function respeitarPreferencia() {
-    if (!preferencia?.matches) return;
+  function observarEntrada() {
+    observador?.disconnect();
     animar.value = false;
     visivel.value = true;
-    observador?.disconnect();
-  }
-
-  onMounted(() => {
-    preferencia = window.matchMedia("(prefers-reduced-motion: reduce)");
-    preferencia.addEventListener("change", respeitarPreferencia);
     if (
-      preferencia.matches ||
+      preferencia?.matches ||
       !("IntersectionObserver" in window) ||
       !elemento.value
     )
       return;
-
-    animar.value = true;
-    visivel.value = false;
+    // Deixa espaço para o deslocamento vertical antes de iniciar a entrada.
+    const limiar = 0.22;
     observador = new IntersectionObserver(
       ([entrada]) => {
-        if (!entrada.isIntersecting) return;
-        visivel.value = true;
-        observador?.disconnect();
+        if (!entrada) return;
+        // Reinicia só depois de sair por completo, sem piscar na borda da tela.
+        if (!entrada.isIntersecting) {
+          animar.value = true;
+          visivel.value = false;
+        } else if (entrada.intersectionRatio >= limiar) {
+          visivel.value = true;
+        }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -4% 0px" },
+      { threshold: [0, limiar] },
     );
     observador.observe(elemento.value);
+  }
+
+  onMounted(() => {
+    preferencia = window.matchMedia("(prefers-reduced-motion: reduce)");
+    preferencia.addEventListener("change", observarEntrada);
+    observarEntrada();
   });
 
   onBeforeUnmount(() => {
     observador?.disconnect();
-    preferencia?.removeEventListener("change", respeitarPreferencia);
+    preferencia?.removeEventListener("change", observarEntrada);
   });
 
   return { elemento, animar, visivel };

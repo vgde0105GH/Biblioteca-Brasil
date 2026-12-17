@@ -293,25 +293,25 @@ html:has(dialog[open]) {
   border-color: var(--verde);
 }
 
-/* Cores da bandeira com luminosidade suficiente sobre o verde-floresta. */
 .cores-brasil {
-  color: var(--menta);
   display: inline-block;
+  position: relative;
+  color: white;
 }
-@supports (background-clip: text) {
-  @media (forced-colors: none) {
-    .cores-brasil {
-      background: linear-gradient(
-        112deg,
-        #5cf3a6 12%,
-        #f8e259 43%,
-        #ffeb80 54%,
-        #80caff 82%
-      );
-      background-clip: text;
-      color: transparent;
-    }
-  }
+.cores-brasil::after {
+  content: "";
+  position: absolute;
+  bottom: -0.1em;
+  left: 0.03em;
+  right: 0.03em;
+  height: max(2px, 0.105em);
+  border-radius: 999px;
+  background: linear-gradient(
+    105deg,
+    #34d399 0 43%,
+    #ffdc59 43% 71%,
+    #6aa9ff 71%
+  );
 }
 .area-biblioteca
   :where(.campo-conta, form, fieldset, article, section, dl, dt, dd) {

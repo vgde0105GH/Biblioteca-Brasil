@@ -108,3 +108,27 @@
     padding-bottom: 52px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .biblioteca-visivel .passos-biblioteca li {
+    animation: entrada-passo 580ms cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+  }
+  .biblioteca-visivel .passos-biblioteca li:nth-child(2) {
+    animation-delay: 110ms;
+  }
+  .biblioteca-visivel .passos-biblioteca li:nth-child(3) {
+    animation-delay: 220ms;
+  }
+  .faixa-cadastro.biblioteca-visivel .botao-institucional {
+    animation: entrada-passo 480ms 180ms backwards;
+  }
+}
+@keyframes entrada-passo {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

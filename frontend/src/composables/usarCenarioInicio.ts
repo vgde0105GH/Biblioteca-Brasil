@@ -7,11 +7,22 @@ export function usarCenarioInicio() {
 
   function atualizarCenario() {
     if (!pagina.value || !secaoSobre) return;
-    const distancia = innerHeight - secaoSobre.getBoundingClientRect().top;
-    const progresso = Math.min(Math.max(distancia / (innerHeight * 0.8), 0), 1);
+    const altura = Math.max(window.innerHeight, 1);
+    const limite = Math.max(secaoSobre.offsetTop, altura);
+    const progresso = Math.min(Math.max(window.scrollY / limite, 0), 1);
+    const estilo = pagina.value.style;
+    estilo.setProperty(
+      "--ondas",
+      (progresso * altura * 0.24).toFixed(2) + "px",
+    );
+    estilo.setProperty("--giro", (progresso * 28).toFixed(2) + "deg");
+    estilo.setProperty(
+      "--recuo",
+      (progresso * altura * 0.09).toFixed(2) + "px",
+    );
     pagina.value.style.setProperty(
       "--deslocamento-fundo",
-      (-progresso * 16).toFixed(2) + "px",
+      (-progresso * altura * 0.12).toFixed(2) + "px",
     );
     // A mesma curva acompanha a descida e a volta, sem trocar o fundo de uma vez.
     const suavizado = progresso * progresso * (3 - 2 * progresso);
