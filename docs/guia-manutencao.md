@@ -29,12 +29,12 @@ Tela (views) → services/api.ts → controller → service → entidade → ban
 | `components/emprestimos` | Pedido e lista de empréstimos |
 | `components/exemplares` | Cadastro e manutenção das cópias físicas |
 | `components/campos` | Campos de texto e senha |
-| `composables` | Lógica reaproveitada pelas telas (`usar...`) |
+| `composables` | Lógica reaproveitada pelas telas (`usar...`), inclusive as animações |
 | `services/api.ts` | Todas as chamadas à API |
 | `router/index.ts` | Endereços das telas, títulos e permissões |
 | `dados` | Textos e números fixos |
 | `interfaces` | Formato dos dados (TypeScript) |
-| `assets/estilos` | CSS, nas mesmas divisões das telas |
+| `components/estilos` | Estilos usados em todo o site (cada tela tem os seus no próprio `.vue`) |
 | `assets/imagens` | Imagens |
 
 ## Backend (`backend/src`)
@@ -68,7 +68,9 @@ O final do nome diz o que o arquivo faz:
 
 | Mudança | Arquivo |
 | --- | --- |
-| Cores, fontes e espaçamentos | `frontend/src/assets/estilos/gerais/padroes-visuais.css` |
+| Cores, fontes e espaçamentos | `frontend/src/components/estilos/EstilosGerais.vue` |
+| Visual de uma tela | O bloco `<style>` no fim do próprio `.vue` |
+| Animações da página inicial | `frontend/src/composables/usarAberturaInicio.ts` (entrada) e `usarMovimento.ts` (rolagem) |
 | Texto principal da página inicial | `frontend/src/views/publicas/InicioBiblioteca.vue` |
 | Foto de fundo | `frontend/src/assets/imagens/fundo-biblioteca-brasil.webp` |
 | Números das três unidades | `frontend/src/dados/bibliotecas.ts` |

@@ -1,8 +1,0 @@
-Titulo,Descricao,Situacao
-Validar niveis user e admin,User nao pode cadastrar livros ou acessar administracao; conferir guard no backend,Pronto para revisao
-Conferir perfil e listas no MySQL,Salvar e recuperar apenas dados da propria conta,Pronto para revisao
-Validar emprestimos concorrentes,Respeitar cinco livros ativos e quinze dias sem conflito de disponibilidade,Pronto para revisao
-Conferir responsividade,Validar celular tablet desktop tela cheia teclado e movimento reduzido,Pronto para revisao
-Revisar fluxo de navegacao,Abrir e revisar o arquivo Excalidraw com os integrantes,Pronto para revisao
-Ativar protecao da main,Responsavel deve exigir PR e aprovacao de outro membro sem bypass,Pendente do responsavel
-Definir e registrar sprint real,Preencher quadro periodo responsaveis e cerimonias efetivamente realizadas,Pendente do time
