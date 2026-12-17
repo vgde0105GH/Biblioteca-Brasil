@@ -4,7 +4,9 @@ Portal acadêmico com Vue 3 e TypeScript, API NestJS 11, TypeORM e MySQL no alwa
 
 ## Executar
 
-Abra o Docker Desktop. Na raiz do projeto:
+1. Abra o Docker Desktop.
+2. Na primeira vez, copie `.env.example` para `.env` e preencha os dados do banco no alwaysdata.
+3. Na raiz do projeto:
 
 ```powershell
 docker compose up --build
@@ -16,7 +18,7 @@ docker compose up --build
 - Parar: `docker compose down`
 - Compilar: `docker compose build api web`
 
-Se faltar o arquivo de ambiente, copie `.env.example` para `.env` e preencha os dados da sua conta alwaysdata no editor. Não envie o arquivo nem as credenciais ao GitHub. Não substitua um `.env` já preenchido. Dependências são instaladas somente no Docker.
+Não envie o `.env` nem as credenciais ao GitHub. Não substitua um `.env` já preenchido. Dependências são instaladas somente no Docker.
 
 ## Banco e primeiro acesso
 
@@ -81,9 +83,20 @@ A bibliotecária usa o nível Admin. O inventário diferencia título, acervo da
 
 ## Organização e verificação
 
+**Para dar manutenção, comece pelo [guia de manutenção](docs/guia-manutencao.md)**: ele explica as pastas e mostra qual arquivo abrir para cada mudança.
+
+```text
+backend/src     API, uma pasta por assunto
+backend/banco   scripts SQL
+backend/teste   testes das regras
+frontend/src    site: views (telas), components, composables, services
+docs            documentação
+compose.yaml    sobe o site e a API
+```
+
 - Backend em módulos Nest: usuários/perfil, acervo/exemplares, bibliotecas, administração, leituras e empréstimos.
-- Frontend com componentes compartilhados em `frontend/src/components/estrutura` e `livros`, funções de estado em `composables` e chamadas HTTP centralizadas em `services/api.ts`.
-- Padrões visuais e resultados: [design-qa.md](design-qa.md).
+- Frontend com componentes compartilhados em `frontend/src/components`, funções de estado em `composables` e chamadas HTTP centralizadas em `services/api.ts`.
+- Padrões visuais e resultados: [padrões visuais](docs/padroes-visuais.md).
 - Fluxo editável: [fluxo-navegacao.excalidraw](docs/fluxo-navegacao.excalidraw), com instruções em [fluxo das telas](docs/fluxo-navegacao.md).
 - Gitflow e proteção da main: [contribuição e revisão](docs/contribuicao-gitflow.md).
 - Trello e Scrum: [organização das sprints](docs/planejamento-sprint.md).
