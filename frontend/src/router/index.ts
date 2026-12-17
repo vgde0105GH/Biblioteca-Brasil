@@ -162,6 +162,7 @@ roteador.beforeEach(async (destino) => {
     return {
       name: "login",
       query: {
+        acesso: destino.meta.exigeAdmin ? "admin" : undefined,
         motivo:
           erro instanceof ErroApi && erro.status === 401
             ? "restrito"

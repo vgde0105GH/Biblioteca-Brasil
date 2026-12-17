@@ -49,6 +49,7 @@ export interface ResumoAdministracao {
   manutencao: number;
 }
 export interface LeitorAdministracao {
+  podeAlterarAcesso: boolean;
   id: number;
   nome: string;
   email: string;

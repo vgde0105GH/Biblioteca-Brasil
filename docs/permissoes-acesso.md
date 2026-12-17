@@ -14,7 +14,9 @@ As categorias antigas não foram apagadas. O acesso técnico Dev foi preservado 
 
 Cadastre a pessoa pela tela pública, usando sua própria senha. Um responsável já autorizado pelo banco pode executar `backend/banco/autorizar-primeiro-admin.sql`, preenchendo o e-mail dessa conta no script. O valor inicial está vazio e não promove ninguém. Essa ação deve ser feita conscientemente pelo responsável; não foi promovida automaticamente nenhuma conta existente nesta correção.
 
-Depois, use `/login`. Admin abre `/administracao`; User abre o acervo. Alterações posteriores de categoria passam a valer quando a API consulta a sessão novamente. Não há senha de Admin padrão.
+Em `/login`, escolha **User** ou **Admin**. O servidor exige uma conta Admin ou Dev para entrar pela opção Admin. O login comum continua direcionando os leitores ao acervo e os administradores ao painel.
+
+Em **Contas e leitores**, procure o e-mail de uma conta individual cadastrada e confirme **Tornar administrador**. Para revogar, confirme **Remover acesso admin**. A conta retorna à categoria individual e mantém seu histórico. A API encerra as sessões da conta alterada nas duas operações. O próprio acesso e as categorias Dev, funcionário e institucional ficam protegidos. Não há senha padrão no código.
 
 ## Proteções implementadas
 

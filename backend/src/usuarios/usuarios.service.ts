@@ -83,7 +83,7 @@ export class UsuariosService {
   async entrar(
     dados: LoginUsuarioDto,
     tokenAnterior: string,
-    perfilExigido?: PerfilConta,
+    perfilExigido?: PerfilConta | "administracao",
   ) {
     const email =
       typeof dados?.email === "string" ? dados.email.trim().toLowerCase() : "";
@@ -106,7 +106,15 @@ export class UsuariosService {
     ) {
       throw new UnauthorizedException("E-mail ou senha inválidos.");
     }
-    if (perfilExigido && obterPerfil(usuario.categoria) !== perfilExigido)
+    if (perfilExigido === "administracao") {
+      if (obterNivelAcesso(usuario.categoria) !== "admin")
+        throw new ForbiddenException(
+          "Esta conta não tem acesso administrativo.",
+        );
+    } else if (
+      perfilExigido &&
+      obterPerfil(usuario.categoria) !== perfilExigido
+    )
       throw new ForbiddenException(
         "Esta conta não tem acesso de desenvolvedor.",
       );

@@ -111,8 +111,12 @@ export function cadastrarUsuario(cadastro: CadastroUsuario) {
     data: cadastro,
   });
 }
-export function entrarNaConta(dados: { email: string; senha: string }) {
+export function entrarNaConta(
+  dados: { email: string; senha: string },
+  somenteAdmin = false,
+) {
   return obter<ContaAutenticada>("/api/usuarios/sessao", {
+    params: somenteAdmin ? { acesso: "admin" } : undefined,
     method: "POST",
     data: dados,
   });
@@ -203,6 +207,15 @@ export function atualizarExemplar(id: number, dados: ConservacaoExemplarDados) {
 }
 export function consultarResumoAdministracao() {
   return obter<ResumoAdministracao>("/api/administracao/resumo");
+}
+export function alterarAcessoAdministrativo(
+  id: number,
+  administrador: boolean,
+) {
+  return pedir(`/api/administracao/usuarios/${id}/acesso`, {
+    method: "PATCH",
+    data: { administrador },
+  });
 }
 export function listarLeitoresAdministracao(pagina: number, pesquisa: string) {
   return obter<PaginaResultados<LeitorAdministracao>>(

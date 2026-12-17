@@ -1,7 +1,14 @@
-import { Injectable, BadRequestException } from "@nestjs/common";
+import {
+  Injectable,
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+  NotFoundException,
+} from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { LessThan, Repository } from "typeorm";
-import { Usuario } from "../usuarios/usuario.entity";
+import { CategoriaConta, Usuario } from "../usuarios/usuario.entity";
+import { SessaoUsuario } from "../usuarios/sessao-usuario.entity";
 import { obterNivelAcesso } from "../usuarios/perfil-conta";
 import { Livro } from "../acervo/livro.entity";
 import { Exemplar } from "../acervo/exemplar.entity";
@@ -54,13 +61,54 @@ export class AdministracaoService {
       manutencao,
     };
   }
-  async listarUsuarios(pagina = "1", pesquisa = "") {
+  async alterarAcesso(autorId: number, id: number, administrador: boolean) {
+    if (
+      !Number.isSafeInteger(id) ||
+      id < 1 ||
+      typeof administrador !== "boolean"
+    )
+      throw new BadRequestException(
+        "Informe uma conta e uma permissão válida.",
+      );
+    if (autorId === id)
+      throw new ForbiddenException("Você não pode alterar o próprio acesso.");
+    await this.usuarios.manager.transaction(async (gerenciador) => {
+      // A mesma ordem de bloqueio evita que dois admins se removam simultaneamente.
+      const contas = await gerenciador
+        .createQueryBuilder(Usuario, "usuario")
+        .select(["usuario.id", "usuario.categoria"])
+        .where("usuario.id IN (:...ids)", { ids: [autorId, id] })
+        .orderBy("usuario.id", "ASC")
+        .setLock("pessimistic_write")
+        .getMany();
+      const autor = contas.find((conta) => conta.id === autorId);
+      const alvo = contas.find((conta) => conta.id === id);
+      if (!autor || obterNivelAcesso(autor.categoria) !== "admin")
+        throw new ForbiddenException("Seu acesso administrativo foi retirado.");
+      if (!alvo) throw new NotFoundException("Conta não encontrada.");
+      const anterior = administrador
+        ? CategoriaConta.Individual
+        : CategoriaConta.Admin;
+      if (alvo.categoria !== anterior)
+        throw new ConflictException(
+          "Esta conta não permite essa alteração. Atualize a lista.",
+        );
+      await gerenciador.update(Usuario, id, {
+        categoria: administrador
+          ? CategoriaConta.Admin
+          : CategoriaConta.Individual,
+      });
+      await gerenciador.delete(SessaoUsuario, { usuario: { id } });
+    });
+  }
+  async listarUsuarios(autorId: number, pagina = "1", pesquisa = "") {
     const numero = Number(pagina);
     if (
       !Number.isSafeInteger(numero) ||
       numero < 1 ||
       numero > 100000 ||
-      pesquisa.length > 100
+      typeof pesquisa !== "string" ||
+      pesquisa.length > 254
     )
       throw new BadRequestException("Filtro de leitores inválido.");
     const consulta = this.usuarios
@@ -85,6 +133,11 @@ export class AdministracaoService {
         id: conta.id,
         nome: conta.nome,
         email: conta.email,
+        podeAlterarAcesso:
+          conta.id !== autorId &&
+          [CategoriaConta.Admin, CategoriaConta.Individual].includes(
+            conta.categoria,
+          ),
         nivelAcesso: obterNivelAcesso(conta.categoria),
       })),
       total,

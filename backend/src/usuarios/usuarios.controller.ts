@@ -7,6 +7,7 @@ import {
   Header,
   HttpCode,
   Post,
+  Query,
   Req,
   Res,
 } from "@nestjs/common";
@@ -57,12 +58,17 @@ export class UsuariosController {
   @ApiOkResponse({ type: ContaAutenticadaDto })
   @ApiUnauthorizedResponse()
   async entrar(
+    @Query("acesso") acesso: string,
     @Body() dados: LoginUsuarioDto,
     @Req() requisicao: Request,
     @Res({ passthrough: true }) resposta: Response,
   ) {
     const { token, nome, perfil, nivelAcesso } =
-      await this.usuariosService.entrar(dados, lerTokenSessao(requisicao));
+      await this.usuariosService.entrar(
+        dados,
+        lerTokenSessao(requisicao),
+        acesso === "admin" ? "administracao" : undefined,
+      );
     resposta.cookie(nomeCookieSessao, token, {
       ...opcoesCookie,
       secure: process.env.COOKIE_SEGURO === "true" || requisicao.secure,

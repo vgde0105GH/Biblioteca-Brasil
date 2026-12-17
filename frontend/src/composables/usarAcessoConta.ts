@@ -14,6 +14,7 @@ import {
 export function usarAcessoConta(somenteDev: boolean) {
   const roteador = useRouter();
   const rota = useRoute();
+  const somenteAdmin = ref(!somenteDev && rota.query.acesso === "admin");
   const email = ref("");
   const senha = ref("");
   const conta = ref<ContaAutenticada | null>(null);
@@ -34,6 +35,12 @@ export function usarAcessoConta(somenteDev: boolean) {
     }
 
     atualizarSessao(resposta);
+    if (somenteAdmin.value && resposta.nivelAcesso !== "admin") {
+      conta.value = resposta;
+      mensagem.value =
+        "Sua conta não tem acesso administrativo. Saia para usar outra conta.";
+      return;
+    }
     if (!somenteDev && resposta.nivelAcesso === "admin") {
       await roteador.replace({ name: "administracao" });
       return;
@@ -81,10 +88,13 @@ export function usarAcessoConta(somenteDev: boolean) {
     enviando.value = true;
 
     try {
-      const resposta = await (somenteDev ? entrarComoDev : entrarNaConta)({
+      const dados = {
         email: email.value.trim(),
         senha: senha.value,
-      });
+      };
+      const resposta = await (somenteDev
+        ? entrarComoDev(dados)
+        : entrarNaConta(dados, somenteAdmin.value));
 
       senha.value = "";
 
@@ -105,6 +115,8 @@ export function usarAcessoConta(somenteDev: boolean) {
 
     try {
       await sairDaConta();
+      atualizarSessao(null);
+      mensagem.value = "";
       conta.value = null;
     } catch {
       mensagem.value = "Não foi possível sair. Tente novamente.";
@@ -114,6 +126,7 @@ export function usarAcessoConta(somenteDev: boolean) {
   }
 
   return {
+    somenteAdmin,
     email,
     senha,
     conta,

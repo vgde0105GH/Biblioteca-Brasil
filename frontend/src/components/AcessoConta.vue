@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight, CircleCheck } from "@lucide/vue";
+import { ArrowRight, CircleCheck, UserRound, ShieldCheck } from "@lucide/vue";
 import LayoutConta from "@/components/LayoutConta.vue";
 import CampoTexto from "@/components/input/CampoTexto.vue";
 import CampoSenha from "@/components/input/CampoSenha.vue";
@@ -9,8 +9,17 @@ import { nomesPerfis } from "@/interfaces/conta-autenticada.interface";
 const propriedades = withDefaults(defineProps<{ somenteDev?: boolean }>(), {
   somenteDev: false,
 });
-const { email, senha, conta, enviando, consultando, mensagem, entrar, sair } =
-  usarAcessoConta(propriedades.somenteDev);
+const {
+  email,
+  senha,
+  conta,
+  enviando,
+  consultando,
+  mensagem,
+  entrar,
+  sair,
+  somenteAdmin,
+} = usarAcessoConta(propriedades.somenteDev);
 </script>
 
 <template>
@@ -31,9 +40,11 @@ const { email, senha, conta, enviando, consultando, mensagem, entrar, sair } =
         </h1>
         <p v-if="!conta" class="subtitulo-formulario">
           {{
-            somenteDev
-              ? "Entre com sua conta de desenvolvedor."
-              : "Acesse sua conta e continue sua leitura."
+            somenteAdmin
+              ? "Acesse o painel de administração."
+              : somenteDev
+                ? "Entre com sua conta de desenvolvedor."
+                : "Acesse sua conta e continue sua leitura."
           }}
         </p>
       </header>
@@ -64,6 +75,33 @@ const { email, senha, conta, enviando, consultando, mensagem, entrar, sair } =
         @submit.prevent="entrar"
       >
         <fieldset class="campos-cadastro conteudo-etapa" :disabled="enviando">
+          <div
+            v-if="!somenteDev"
+            class="tipo-acesso"
+            role="group"
+            aria-label="Tipo de acesso"
+          >
+            <button
+              type="button"
+              :aria-pressed="!somenteAdmin"
+              @click="
+                somenteAdmin = false;
+                mensagem = '';
+              "
+            >
+              <UserRound :size="18" aria-hidden="true" />User
+            </button>
+            <button
+              type="button"
+              :aria-pressed="somenteAdmin"
+              @click="
+                somenteAdmin = true;
+                mensagem = '';
+              "
+            >
+              <ShieldCheck :size="18" aria-hidden="true" />Admin
+            </button>
+          </div>
           <CampoTexto
             id="login-email"
             v-model="email"
@@ -80,8 +118,9 @@ const { email, senha, conta, enviando, consultando, mensagem, entrar, sair } =
             autocomplete="current-password"
             placeholder="Digite sua senha"
           />
-          <div class="acoes-login">
+          <div class="acoes-login" :class="{ 'acoes-admin': somenteAdmin }">
             <RouterLink
+              v-if="!somenteAdmin"
               class="acao-secundaria"
               :to="{ name: somenteDev ? 'login' : 'cadastro' }"
               >{{ somenteDev ? "Login comum" : "Cadastrar" }}</RouterLink
@@ -93,7 +132,10 @@ const { email, senha, conta, enviando, consultando, mensagem, entrar, sair } =
           </div>
         </fieldset>
       </form>
-      <footer v-if="!somenteDev && !conta" class="acesso-existente">
+      <footer
+        v-if="!somenteDev && !conta"
+        class="acesso-existente acessos-restritos"
+      >
         <RouterLink class="botao-login" :to="{ name: 'login-dev' }"
           >Área de desenvolvedores</RouterLink
         >
@@ -101,3 +143,50 @@ const { email, senha, conta, enviando, consultando, mensagem, entrar, sair } =
     </section>
   </LayoutConta>
 </template>
+<style scoped>
+.tipo-acesso {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--superficie-suave);
+  grid-column: 1 / -1;
+}
+.tipo-acesso button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--verde);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tipo-acesso button[aria-pressed="true"] {
+  background: var(--verde);
+  color: white;
+}
+.tipo-acesso button:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+}
+.acoes-login.acoes-admin {
+  grid-template-columns: 1fr;
+}
+.acessos-restritos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 20px;
+}
+.acessos-restritos .botao-login {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+}
+</style>

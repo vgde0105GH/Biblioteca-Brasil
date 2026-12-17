@@ -4,6 +4,53 @@ const assert = require("node:assert/strict");
 const { AcessoSessaoGuard } = require("../dist/usuarios/acesso-sessao.guard");
 const { AcessoAdminGuard } = require("../dist/usuarios/acesso-admin.guard");
 const { lerTokenSessao } = require("../dist/usuarios/cookie-sessao");
+const {
+  AdministracaoService,
+} = require("../dist/administracao/administracao.service");
+
+test("não permite alterar o próprio acesso nem aceitar permissões inválidas", async () => {
+  const servico = new AdministracaoService({});
+  await assert.rejects(servico.alterarAcesso(1, 1, false), { status: 403 });
+  await assert.rejects(servico.alterarAcesso(1, 2, "true"), { status: 400 });
+});
+
+test("confere o autor após o bloqueio e preserva contas técnicas e institucionais", async () => {
+  for (const [autor, alvo, status] of [
+    ["individual", "individual", 403],
+    ["admin", "dev", 409],
+    ["admin", "institucional", 409],
+    ["admin", "funcionario", 409],
+  ]) {
+    const consulta = {
+      select() {
+        return this;
+      },
+      where() {
+        return this;
+      },
+      orderBy() {
+        return this;
+      },
+      setLock(modo) {
+        assert.equal(modo, "pessimistic_write");
+        return this;
+      },
+      getMany() {
+        return [
+          { id: 1, categoria: autor },
+          { id: 2, categoria: alvo },
+        ];
+      },
+    };
+    const servico = new AdministracaoService({
+      manager: {
+        transaction: (executar) =>
+          executar({ createQueryBuilder: () => consulta }),
+      },
+    });
+    await assert.rejects(servico.alterarAcesso(1, 2, true), { status });
+  }
+});
 function contexto(requisicao) {
   return {
     switchToHttp() {

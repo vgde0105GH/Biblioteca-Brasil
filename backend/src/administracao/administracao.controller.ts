@@ -1,4 +1,18 @@
-import { Controller, Get, Header, Query, UseGuards } from "@nestjs/common";
+import {
+  Body,
+  Controller,
+  Get,
+  Header,
+  Query,
+  UseGuards,
+  Req,
+  Param,
+  ParseIntPipe,
+  Patch,
+  HttpCode,
+} from "@nestjs/common";
+import type { RequisicaoAutenticada } from "../usuarios/acesso-sessao.guard";
+import { AlterarAcessoDto } from "./alterar-acesso.dto";
 import {
   ApiForbiddenResponse,
   ApiOkResponse,
@@ -26,7 +40,32 @@ export class AdministracaoController {
   @Header("Cache-Control", "no-store")
   @ApiOperation({ summary: "Admin consulta contatos mínimos com paginação" })
   @ApiOkResponse()
-  listar(@Query("pagina") pagina = "1", @Query("pesquisa") pesquisa = "") {
-    return this.administracao.listarUsuarios(pagina, pesquisa);
+  listar(
+    @Req() requisicao: RequisicaoAutenticada,
+    @Query("pagina") pagina = "1",
+    @Query("pesquisa") pesquisa = "",
+  ) {
+    return this.administracao.listarUsuarios(
+      requisicao.usuario.id,
+      pagina,
+      pesquisa,
+    );
+  }
+
+  @Patch("usuarios/:id/acesso")
+  @HttpCode(204)
+  @ApiOperation({
+    summary: "Concede ou retira acesso administrativo de outra conta",
+  })
+  alterar(
+    @Req() requisicao: RequisicaoAutenticada,
+    @Param("id", ParseIntPipe) id: number,
+    @Body() dados: AlterarAcessoDto,
+  ) {
+    return this.administracao.alterarAcesso(
+      requisicao.usuario.id,
+      id,
+      dados?.administrador,
+    );
   }
 }
