@@ -47,17 +47,20 @@ function fecharNotificacoes() {
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding-bottom: 28px;
+  position: relative;
+  z-index: 2;
+  animation: revelar-pagina 360ms ease-out backwards;
+  padding-bottom: 24px;
   margin-bottom: 28px;
   border-bottom: 1px solid var(--borda);
 }
 .rotulo-pagina {
   display: block;
   margin-bottom: 7px;
-  color: var(--suave);
+  color: var(--verde);
   font-size: 11px;
   letter-spacing: 1.5px;
-  font-weight: 500;
+  font-weight: 650;
   text-transform: uppercase;
 }
 .cabecalho-pagina h1 {
@@ -98,12 +101,13 @@ summary {
 }
 .atalho-perfil {
   padding: 10px 14px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 550;
 }
 .atalho-perfil:hover,
 summary:hover {
   background: var(--verde-suave);
+  box-shadow: var(--sombra-botao);
   border-color: var(--esmeralda);
 }
 summary {
@@ -132,20 +136,35 @@ summary::-webkit-details-marker {
   font-size: 12px;
 }
 @media (max-width: 600px) {
+  .atalhos-cabecalho {
+    position: absolute;
+    top: 0;
+    right: 0;
+    gap: 8px;
+  }
+  .atalho-perfil {
+    padding: 0;
+  }
+  .atalho-perfil span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .rotulo-pagina {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0 104px 14px 0;
+    letter-spacing: 1px;
+  }
   .painel-notificacoes {
-    left: 0;
-    right: auto;
+    right: -52px;
   }
   .cabecalho-pagina {
-    flex-direction: column;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 16px;
-    padding-bottom: 24px;
-    margin-bottom: 24px;
-  }
-  .atalhos-cabecalho {
-    gap: 8px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
   }
 }
 </style>

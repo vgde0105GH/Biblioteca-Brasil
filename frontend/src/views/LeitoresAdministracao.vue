@@ -98,8 +98,9 @@ function mudarPagina(valor: number) {
     <template v-if="!carregando && !erro"
       ><div class="lista-inventario">
         <article
-          v-for="leitor in dados.itens"
+          v-for="(leitor, indice) in dados.itens"
           :key="leitor.id"
+          :style="{ '--atraso': Math.min(indice, 6) * 65 + 'ms' }"
           class="item-inventario cartao-interativo"
         >
           <div>

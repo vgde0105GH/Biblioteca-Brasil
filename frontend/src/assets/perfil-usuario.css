@@ -4,11 +4,10 @@
   gap: 32px;
   padding: 32px;
   margin-bottom: 28px;
-  border: 1px solid var(--borda);
+  border: var(--linha-cartao);
   border-radius: var(--raio-cartao);
   max-width: 960px;
-  background:
-    radial-gradient(ellipse at top right, #10b98121, transparent 60%), white;
+  background: linear-gradient(145deg, #ecfdf5, white 58%);
   box-shadow: var(--sombra-cartao);
 }
 .area-avatar {
@@ -62,7 +61,7 @@
 }
 .rotulo-perfil {
   color: var(--suave);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
 }

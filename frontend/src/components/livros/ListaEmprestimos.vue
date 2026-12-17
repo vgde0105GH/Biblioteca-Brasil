@@ -47,8 +47,9 @@ function confirmar() {
 <template>
   <div class="lista-emprestimos">
     <article
-      v-for="emprestimo in emprestimos"
+      v-for="(emprestimo, indice) in emprestimos"
       :key="emprestimo.id"
+      :style="{ '--atraso': Math.min(indice, 6) * 65 + 'ms' }"
       class="item-emprestimo cartao-interativo"
     >
       <CapaLivro

@@ -111,7 +111,7 @@ function recarregar() {
           'metrica-alerta':
             metrica.campo === 'atrasados' && resumo.atrasados > 0,
         }"
-        :style="{ '--atraso': indice * 45 + 'ms' }"
+        :style="{ '--atraso': indice * 65 + 'ms' }"
       >
         <dt>
           <component :is="metrica.icone" :size="20" aria-hidden="true" />{{

@@ -8,7 +8,7 @@
   min-width: 0;
   padding: 38px 44px;
   background: var(--superficie);
-  border: 1px solid #e4ece7;
+  border: 1px solid #ffffffa8;
   border-radius: var(--raio-cartao);
   box-shadow:
     0 24px 70px #00251c38,
@@ -17,9 +17,9 @@
 .cartao-cadastro::before {
   content: "";
   display: block;
-  width: 48px;
-  height: 3px;
-  margin-bottom: 18px;
+  width: 64px;
+  height: 4px;
+  margin-bottom: var(--espaco-m);
   border-radius: 4px;
   background: linear-gradient(90deg, var(--verde), var(--esmeralda));
 }
@@ -87,20 +87,6 @@
   border-color: var(--verde);
   color: var(--verde);
   background: var(--verde-suave);
-}
-.progresso-cadastro li > span:first-child {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--superficie-suave);
-  font-weight: 650;
-}
-.progresso-cadastro li:is(.etapa-ativa, .etapa-concluida) > span:first-child {
-  background: var(--verde);
-  color: white;
 }
 .progresso-cadastro li.etapa-ativa {
   box-shadow: 0 2px 8px #10b98112;
@@ -236,7 +222,7 @@
     margin-bottom: 24px;
   }
   .cabecalho-formulario h1 {
-    font-size: 34px;
+    font-size: clamp(25px, 7.5vw, 32px);
   }
   .cartao-registro .cabecalho-formulario h1 {
     font-size: 28px;

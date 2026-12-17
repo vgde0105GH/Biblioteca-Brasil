@@ -27,7 +27,7 @@ const {
       v-for="(livro, indice) in livros"
       :key="livro.id"
       :livro="livro"
-      :style="{ '--atraso': Math.min(indice, 7) * 45 + 'ms' }"
+      :style="{ '--atraso': Math.min(indice, 7) * 65 + 'ms' }"
       :favorito="estaNosFavoritos(livro.id)"
       :ocupado="carregando || enviando || !!erro"
       @favoritar="alternarFavorito"

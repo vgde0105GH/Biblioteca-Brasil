@@ -45,7 +45,8 @@ const campo = ref<HTMLInputElement | null>(null);
   min-width: 0;
   padding: 0 16px;
   border: 1px solid var(--borda);
-  border-radius: 12px;
+  border-radius: var(--raio-controle);
+  box-shadow: var(--sombra-cartao);
   background: white;
   transition:
     border-color 180ms,
@@ -53,9 +54,16 @@ const campo = ref<HTMLInputElement | null>(null);
 }
 .entrada-pesquisa:focus-within {
   border-color: var(--verde);
-  box-shadow: 0 0 0 3px #00603c0d;
+  box-shadow: var(--sombra-foco);
+}
+.entrada-pesquisa:focus-within > svg {
+  color: var(--verde);
+  transform: scale(1.12);
 }
 .entrada-pesquisa > svg {
+  transition:
+    color var(--resposta),
+    transform var(--fluidez);
   flex-shrink: 0;
   color: var(--suave);
 }

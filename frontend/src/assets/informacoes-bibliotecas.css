@@ -66,26 +66,25 @@
   font-size: 16px;
   line-height: 1.8;
 }
-.animacao-preparada
-  :is(.sequencia-biblioteca, .titulo-cena, .texto-acervo, .texto-equipe) {
-  transition:
-    opacity 700ms ease,
-    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--atraso, 0ms);
-}
-.animacao-preparada:not(.biblioteca-visivel):not(:focus-within)
-  :is(.sequencia-biblioteca, .titulo-cena, .texto-acervo, .texto-equipe) {
-  opacity: 0;
-  transform: translateY(24px);
-}
-.biblioteca-visivel .titulo-cena {
-  transition-delay: calc(var(--atraso, 0ms) + 80ms);
-}
-.biblioteca-visivel .texto-acervo {
-  transition-delay: calc(var(--atraso, 0ms) + 160ms);
-}
-.biblioteca-visivel .texto-equipe {
-  transition-delay: calc(var(--atraso, 0ms) + 240ms);
+@media (prefers-reduced-motion: no-preference) {
+  .resumo-biblioteca.animacao-preparada:not(.biblioteca-visivel) {
+    opacity: 0;
+  }
+  .resumo-biblioteca.biblioteca-visivel {
+    animation: aparecer-item 520ms var(--atraso, 0ms)
+      cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+  }
+  .sequencia-biblioteca svg {
+    transition:
+      transform var(--fluidez),
+      background var(--fluidez),
+      color var(--fluidez);
+  }
+  .resumo-biblioteca:hover svg {
+    transform: rotate(-6deg) scale(1.07);
+    background: var(--verde);
+    color: white;
+  }
 }
 @media (max-width: 899px) {
   .informacoes-bibliotecas {
@@ -108,17 +107,5 @@
   }
   .texto-acervo {
     font-size: 16px;
-  }
-  .animacao-preparada
-    :is(.sequencia-biblioteca, .titulo-cena, .texto-acervo, .texto-equipe) {
-    --atraso: 0ms;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .resumo-biblioteca
-    :is(.sequencia-biblioteca, .titulo-cena, .texto-acervo, .texto-equipe) {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
   }
 }

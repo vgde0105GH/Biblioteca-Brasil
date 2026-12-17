@@ -11,7 +11,7 @@ withDefaults(
 );
 </script>
 <template>
-  <div class="estado-vazio">
+  <div class="estado-vazio cartao-interativo">
     <span class="icone-vazio"
       ><slot name="icone"
         ><BookOpen :size="28" :stroke-width="1.4" aria-hidden="true" /></slot
@@ -33,20 +33,39 @@ withDefaults(
   padding: 48px 24px;
   border: 1px solid var(--borda);
   border-radius: var(--raio-cartao);
-  background: white;
+  background:
+    radial-gradient(ellipse at center top, #10b98110, transparent 62%),
+    var(--superficie);
+  animation: aparecer-item 440ms ease-out backwards;
   text-align: center;
   box-shadow: var(--sombra-cartao);
 }
 .icone-vazio {
   display: grid;
   place-items: center;
+  position: relative;
   width: 66px;
   height: 66px;
-  margin-bottom: 24px;
-  border: 1px solid #e1eadf;
+  margin-bottom: 32px;
+  border: 1px solid #10b98144;
+  box-shadow:
+    0 0 0 8px #10b9810c,
+    0 0 0 16px #10b98106;
   border-radius: 20px;
-  background: #f2f6ef;
+  background: var(--verde-suave);
   color: var(--verde);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .icone-vazio {
+    animation: surgir-icone 520ms 90ms cubic-bezier(0.2, 0.8, 0.35, 1.4)
+      backwards;
+  }
+}
+@keyframes surgir-icone {
+  from {
+    opacity: 0;
+    transform: rotate(-12deg) scale(0.6);
+  }
 }
 .estado-vazio h2 {
   font-size: 21px;

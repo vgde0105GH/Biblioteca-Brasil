@@ -8,8 +8,8 @@
   gap: 24px;
   align-items: center;
   padding: 24px;
-  background: white;
-  border: 1px solid var(--borda);
+  background: var(--superficie);
+  border: var(--linha-cartao);
   border-radius: var(--raio-cartao);
 }
 .dados-emprestimo {
@@ -29,6 +29,10 @@
   gap: var(--espaco-m) var(--espaco-gg);
   margin: var(--espaco-m) 0;
   font-variant-numeric: tabular-nums;
+  width: fit-content;
+  padding: 12px 16px;
+  border-radius: var(--raio-controle);
+  background: var(--superficie-suave);
 }
 .dados-emprestimo dt {
   font-size: 12px;
@@ -99,11 +103,23 @@
   background: var(--verde-suave);
   color: var(--verde);
 }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .item-emprestimo {
-    grid-template-columns: 1fr;
+    display: block;
   }
   .item-emprestimo > .capa-livro.capa-compacta {
-    width: 84px;
+    float: left;
+    width: clamp(64px, 19vw, 84px);
+    margin: 0 16px 14px 0;
+  }
+  .dados-emprestimo dl {
+    clear: both;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+  }
+  .acoes-emprestimo:not(:empty) {
+    margin-top: 16px;
   }
 }

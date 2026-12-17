@@ -41,8 +41,9 @@ async function remover(id: number) {
     <template v-if="!carregando && !erro"
       ><div v-if="livros.length" class="lista-leituras">
         <article
-          v-for="livro in livros"
+          v-for="(livro, indice) in livros"
           :key="livro.id"
+          :style="{ '--atraso': Math.min(indice, 6) * 65 + 'ms' }"
           class="item-leitura cartao-interativo"
         >
           <CapaLivro

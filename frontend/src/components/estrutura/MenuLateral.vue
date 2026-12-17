@@ -3,6 +3,7 @@ import { ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
   BookOpen,
+  LayoutDashboard,
   Library,
   Handshake,
   Shapes,
@@ -63,7 +64,7 @@ async function sair() {
     <div class="marca-menu">
       <RouterLink to="/" aria-label="Biblioteca Brasil — início">
         <BookOpen :size="30" :stroke-width="1.6" aria-hidden="true" />
-        <span>Biblioteca <strong>Brasil</strong></span>
+        <span>Biblioteca <strong class="cores-brasil">Brasil</strong></span>
       </RouterLink>
       <button
         ref="botaoMenu"
@@ -93,7 +94,10 @@ async function sair() {
             to="/administracao"
             :class="{ 'secao-admin': rota.path.startsWith('/administracao/') }"
             class="link-menu"
-            ><Library :size="19" aria-hidden="true" />Administração</RouterLink
+            ><LayoutDashboard
+              :size="19"
+              aria-hidden="true"
+            />Administração</RouterLink
           >
           <RouterLink
             v-for="atalho in atalhos"

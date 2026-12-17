@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LivroLuminoso from "@/components/LivroLuminoso.vue";
 import { ArrowDown, ArrowRight } from "@lucide/vue";
 import CabecalhoBiblioteca from "@/components/CabecalhoBiblioteca.vue";
 import SobreBiblioteca from "@/components/inicio/SobreBiblioteca.vue";
@@ -16,6 +17,7 @@ const { pagina } = usarCenarioInicio();
     <main id="inicio" tabindex="-1">
       <div class="abertura-inicio">
         <CabecalhoBiblioteca />
+        <LivroLuminoso class="arte-inicio" />
         <section class="apresentacao-inicio" aria-labelledby="titulo-inicio">
           <h1 id="titulo-inicio">
             <span>Sua próxima <em>história</em></span>

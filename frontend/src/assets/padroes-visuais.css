@@ -13,7 +13,16 @@
   --verde: #047857;
   --verde-escuro: #064e3b;
   --verde-suave: #ecfdf5;
-  --dourado: #f3d77a;
+  --dourado: var(--menta);
+  --vidro: rgba(255, 255, 255, 0.08);
+  --linha-cartao: 1px solid #e2e8f0cc;
+  --fundo-escuro:
+    radial-gradient(ellipse at 18% 64%, #10b9812b, transparent 49%),
+    radial-gradient(ellipse at 90% 4%, #10b98122, transparent 46%),
+    var(--floresta);
+  --sombra-foco: 0 0 0 4px #10b98120;
+  --sombra-botao: 0 4px 14px #04785725;
+  --resposta: 160ms cubic-bezier(0.2, 0.8, 0.25, 1);
   --tinta: #10241f;
   --suave: #526379;
   --borda: #dbe4ec;
@@ -23,7 +32,7 @@
   --raio-controle: 12px;
   --raio-cartao: 16px;
   --sombra-cartao: 0 2px 4px #0f172a04, 0 6px 18px #0f172a06;
-  --sombra-elevada: 0 16px 36px -10px #0f423025, 0 4px 8px #0f172a06;
+  --sombra-elevada: 0 22px 42px -14px #0f423038, 0 6px 14px #0f172a08;
   --espaco-xs: 4px;
   --espaco-p: 8px;
   --espaco-m: 16px;
@@ -106,7 +115,8 @@ html:has(dialog[open]) {
   padding: 11px 20px;
   border: 1px solid var(--verde);
   border-radius: var(--raio-controle);
-  background: var(--verde);
+  background: linear-gradient(115deg, #048662, var(--verde));
+  box-shadow: var(--sombra-botao);
   color: white;
   text-decoration: none;
   font-size: var(--texto-apoio);
@@ -124,6 +134,7 @@ html:has(dialog[open]) {
   height: 18px;
 }
 .botao-padrao.secundario {
+  box-shadow: var(--sombra-cartao);
   background: white;
   color: var(--verde);
   border-color: var(--borda);
@@ -136,7 +147,7 @@ html:has(dialog[open]) {
     background: var(--verde-escuro);
     border-color: var(--verde-escuro);
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px #00472d15;
+    box-shadow: 0 7px 20px #04785730;
   }
   .botao-padrao.secundario:hover:not(:disabled) {
     background: #eaf2ed;
@@ -144,7 +155,7 @@ html:has(dialog[open]) {
   }
 }
 .botao-padrao:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: none;
 }
 .somente-leitor {
   position: absolute;
@@ -223,7 +234,7 @@ html:has(dialog[open]) {
 }
 :where(.painel-base, .cartao-interativo) {
   background: var(--superficie);
-  border: 1px solid #e2e8f0cc;
+  border: var(--linha-cartao);
   border-radius: var(--raio-cartao);
   box-shadow: var(--sombra-cartao);
 }
@@ -250,4 +261,68 @@ html:has(dialog[open]) {
 ::selection {
   background: #99f6d8;
   color: var(--floresta);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+      button,
+      .botao-padrao,
+      .acao-conta,
+      .acao-secundaria,
+      .link-menu,
+      .atalho-perfil,
+      .entrada-cabecalho,
+      .botao-institucional,
+      summary
+    ):active:not(:disabled, .detalhes-cartao) {
+    scale: 0.95;
+    transition-duration: 90ms;
+  }
+  .campo-conta:focus-within label {
+    color: var(--verde);
+  }
+}
+:where(.campo-conta) label {
+  transition: color var(--resposta);
+}
+.campo-conta
+  :is(input, textarea, select):hover:not(:disabled, [aria-invalid="true"]) {
+  border-color: #65b59a;
+}
+.campo-conta :is(input, textarea, select):focus:not([aria-invalid="true"]) {
+  box-shadow: var(--sombra-foco);
+  border-color: var(--verde);
+}
+
+/* Cores da bandeira com luminosidade suficiente sobre o verde-floresta. */
+.cores-brasil {
+  color: var(--menta);
+  display: inline-block;
+}
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .cores-brasil {
+      background: linear-gradient(
+        112deg,
+        #5cf3a6 12%,
+        #f8e259 43%,
+        #ffeb80 54%,
+        #80caff 82%
+      );
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+.area-biblioteca
+  :where(.campo-conta, form, fieldset, article, section, dl, dt, dd) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.area-biblioteca .botao-padrao {
+  max-width: 100%;
+  text-align: center;
+}
+.area-biblioteca :is(input:not([type="checkbox"]), textarea, select) {
+  max-width: 100%;
+  min-width: 0;
 }

@@ -1,5 +1,6 @@
 .menu-lateral {
   backdrop-filter: blur(12px);
+  border-right: 1px solid var(--vidro);
   position: sticky;
   top: 0;
   flex: 0 0 244px;
@@ -8,8 +9,8 @@
   height: 100dvh;
   padding: 32px 18px 20px;
   background:
-    radial-gradient(ellipse at top left, #10b98126, transparent 46%),
-    var(--floresta);
+    radial-gradient(ellipse at top right, #10b98129, transparent 40%),
+    linear-gradient(#061a14fa, #061a14fa);
   color: #f4f8f5;
   overflow-y: auto;
 }
@@ -17,7 +18,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 10px 36px;
+  padding: 0 10px 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--vidro);
 }
 .marca-menu a {
   display: flex;
@@ -34,6 +37,7 @@
 }
 .marca-menu strong {
   display: block;
+  width: fit-content;
   font-weight: 650;
 }
 .marca-menu svg {
@@ -86,17 +90,39 @@ nav {
   color: white;
 }
 .link-menu:active {
-  transform: scale(0.975);
+  background: #10b98144;
 }
 .link-menu:is(.router-link-active, .secao-admin) svg {
   color: var(--menta);
 }
 .link-menu:is(.router-link-active, .secao-admin) {
   color: #fff;
-  background: #10b98125;
+  background: linear-gradient(95deg, #10b98140, #10b98114);
   border-color: #10b98145;
-  box-shadow: inset 3px 0 var(--menta);
+  position: relative;
+  box-shadow: 0 3px 20px #10b98110;
   font-weight: 600;
+}
+.link-menu:is(.router-link-active, .secao-admin)::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  width: 3px;
+  height: 58%;
+  border-radius: 4px;
+  background: var(--menta);
+  box-shadow: 0 0 13px var(--esmeralda);
+  animation: marcar-menu 340ms ease-out;
+}
+@keyframes marcar-menu {
+  from {
+    opacity: 0;
+    transform: scaleY(0.05);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
 }
 .base-menu {
   display: grid;
@@ -146,6 +172,7 @@ nav {
 }
 @media (max-width: 900px) {
   .menu-lateral {
+    border-bottom: 1px solid var(--vidro);
     position: relative;
     flex: none;
     width: 100%;
@@ -155,6 +182,8 @@ nav {
   }
   .marca-menu {
     padding: 0;
+    margin: 0;
+    border: 0;
   }
   .marca-menu span {
     max-width: none;

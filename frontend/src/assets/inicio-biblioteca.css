@@ -4,7 +4,7 @@
   display: block;
   padding: 0;
   background: var(--floresta);
-  --dourado: var(--menta);
+
   color: #fff;
 }
 html:has(.pagina-inicio) {
@@ -79,10 +79,52 @@ html:has(.pagina-inicio) {
 .cabecalho-inicio .entrada-cabecalho {
   gap: 8px;
   backdrop-filter: blur(14px);
-  background: #ffffff0e;
+  background: var(--vidro);
+  border: 1px solid #ffffff42;
+}
+.arte-inicio {
+  display: none;
+}
+@media (max-width: 999px) and (min-height: 700px) {
+  .abertura-inicio > .arte-inicio {
+    display: block;
+    width: clamp(140px, 23vh, 260px);
+    margin: clamp(24px, 5vh, 54px) auto 0;
+  }
+  .abertura-inicio .apresentacao-inicio {
+    margin: 0 auto;
+    padding-block: 24px 0;
+    text-align: center;
+  }
+  .abertura-inicio .apresentacao-inicio p {
+    margin-inline: auto;
+  }
+  .abertura-inicio .acoes-inicio {
+    justify-content: center;
+  }
+  .pagina-inicio .abertura-inicio {
+    padding-bottom: 36px;
+  }
+}
+@media (min-width: 1000px) {
+  .abertura-inicio > .arte-inicio {
+    display: block;
+    position: absolute;
+    width: min(35vw, 500px, 55vh);
+    right: max(4vw, calc((100vw - 1280px) / 2));
+    top: 48%;
+    translate: 0 -50%;
+    animation: revelar-pagina 680ms ease-out backwards;
+  }
+  .abertura-inicio .apresentacao-inicio {
+    max-width: min(55vw, 760px);
+  }
+  .abertura-inicio .apresentacao-inicio h1 {
+    font-size: clamp(48px, 5vw, 76px);
+  }
 }
 .cabecalho-inicio {
-  animation: entrada-conta 850ms both;
+  animation: entrada-conta 580ms both;
 }
 .apresentacao-inicio {
   width: 100%;
@@ -100,7 +142,7 @@ html:has(.pagina-inicio) {
 }
 .apresentacao-inicio h1 > span {
   display: block;
-  animation: abrir-historia 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: abrir-historia 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .apresentacao-inicio h1 > :nth-child(2) {
   animation-delay: 130ms;
@@ -116,7 +158,7 @@ html:has(.pagina-inicio) {
   color: #eef5ef;
   font-size: 20px;
   line-height: 1.6;
-  animation: abrir-historia 850ms 380ms both;
+  animation: abrir-historia 580ms 160ms both;
 }
 .apresentacao-inicio .trecho-sem-quebra {
   white-space: nowrap;
@@ -126,7 +168,7 @@ html:has(.pagina-inicio) {
   flex-wrap: wrap;
   gap: 20px;
   margin-top: 28px;
-  animation: abrir-historia 850ms 500ms both;
+  animation: abrir-historia 580ms 240ms both;
 }
 .pagina-inicio .acoes-inicio > a {
   min-width: 200px;
@@ -151,7 +193,7 @@ html:has(.pagina-inicio) {
   color: #fff !important;
 }
 .pagina-inicio .acoes-inicio a:active {
-  transform: translateY(1px) scale(0.98);
+  transform: translateY(1px) scale(1);
 }
 .acoes-inicio .icone-acao {
   flex-shrink: 0;
@@ -221,7 +263,7 @@ html:has(.pagina-inicio) {
     padding-bottom: 0;
   }
   .apresentacao-inicio h1 {
-    font-size: clamp(36px, 9.9vw, 47px);
+    font-size: clamp(30px, 9.3vw, 44px);
     line-height: 1.12;
     letter-spacing: -1.3px;
   }
@@ -271,7 +313,7 @@ html:has(.pagina-inicio) {
   color: #fff;
   font-size: 14px;
   font-weight: 500;
-  animation: abrir-historia 850ms 650ms both;
+  animation: abrir-historia 580ms 340ms both;
 }
 .convite-bibliotecas svg {
   transition: transform 220ms;

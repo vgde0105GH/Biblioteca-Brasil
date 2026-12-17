@@ -2,12 +2,14 @@
   width: 100%;
   max-width: 960px;
   padding: 32px;
-  border: 1px solid var(--borda);
+  border: var(--linha-cartao);
   border-radius: var(--raio-cartao);
   background: var(--superficie);
   box-shadow: var(--sombra-cartao);
 }
 .formulario-livro h2 {
+  padding-bottom: 16px;
+  border-bottom: var(--linha-cartao);
   font-size: 22px;
   letter-spacing: -0.03em;
 }
@@ -26,7 +28,7 @@
   width: 100%;
   min-width: 0;
   padding: 14px 15px;
-  border: 1px solid var(--borda);
+  border: var(--linha-cartao);
   border-radius: var(--raio-controle);
   background: var(--superficie-suave);
   color: var(--tinta);
@@ -35,7 +37,7 @@
   resize: vertical;
 }
 .campo-conta textarea:focus {
-  background: white;
+  background: var(--superficie);
   border-color: var(--verde);
   outline: 2px solid #00603c18;
   outline-offset: 1px;
@@ -58,7 +60,7 @@
   gap: 10px;
   margin-bottom: 24px !important;
   padding: 14px 16px;
-  border: 1px solid var(--borda);
+  border: var(--linha-cartao);
   border-radius: 12px;
   background: var(--superficie-suave);
   color: var(--verde) !important;

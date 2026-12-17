@@ -60,6 +60,8 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
   flex-direction: column;
   min-width: 0;
   padding: 12px;
+  container-type: inline-size;
+  isolation: isolate;
   position: relative;
 }
 .moldura-livro {
@@ -67,6 +69,7 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
 }
 .favoritar-capa {
   position: absolute;
+  z-index: 2;
   right: 8px;
   top: 8px;
   width: 44px;
@@ -74,7 +77,8 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #061a1480;
+  background: #061a1499;
+  box-shadow: 0 3px 12px #061a1426;
   border: 1px solid #ffffff70;
   backdrop-filter: blur(12px);
   color: white;
@@ -93,7 +97,7 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
   animation: destacar-favorito 320ms;
 }
 .favoritar-capa:active {
-  transform: scale(0.94);
+  background: #061a14bf;
 }
 .dados-cartao {
   display: flex;
@@ -116,7 +120,7 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
   font-weight: 550;
   background: var(--verde-suave);
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: 999px;
 }
 .nota-cartao {
   display: flex;
@@ -131,7 +135,8 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
 .dados-cartao h3 {
   margin: 0;
   color: var(--tinta);
-  font-size: 17px;
+  font-size: clamp(16px, 8cqw, 19px);
+  font-weight: 700;
   letter-spacing: -0.3px;
   line-height: 1.5;
 }
@@ -150,11 +155,11 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
   padding: 12px 0 8px;
   margin-top: auto;
   border: 0;
-  border-top: 1px solid #e7ece6;
+  border-top: var(--linha-cartao);
   color: var(--verde);
   background: transparent;
   font-weight: 600;
-  font-size: 12px;
+  font-size: 13px;
   text-align: left;
 }
 .detalhes-cartao svg {
@@ -163,6 +168,42 @@ defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
 @media (hover: hover) {
   .detalhes-cartao:hover svg {
     transform: translate(2px, -2px);
+  }
+}
+
+.detalhes-cartao::before {
+  /* A área de clique acompanha o cartão inteiro, inclusive a capa. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--raio-cartao);
+}
+.cartao-acervo:has(.detalhes-cartao:active) {
+  scale: 0.98;
+}
+.cartao-acervo:has(.detalhes-cartao:focus-visible) {
+  outline: 2px solid var(--verde);
+  outline-offset: 3px;
+}
+@container (max-width:165px) {
+  .dados-cartao {
+    padding: 14px 0 0;
+  }
+  .linha-genero {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .favoritar-capa {
+    right: 4px;
+    top: 4px;
+  }
+  .detalhes-cartao {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .dados-cartao p {
+    font-size: 13px;
   }
 }
 </style>

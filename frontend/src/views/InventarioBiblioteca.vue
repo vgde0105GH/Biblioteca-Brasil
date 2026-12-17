@@ -121,8 +121,9 @@ function manutencaoSalva() {
       </p>
       <div class="lista-inventario">
         <article
-          v-for="exemplar in resultado.itens"
+          v-for="(exemplar, indice) in resultado.itens"
           :key="exemplar.id"
+          :style="{ '--atraso': Math.min(indice, 6) * 65 + 'ms' }"
           class="item-inventario cartao-interativo"
         >
           <div>

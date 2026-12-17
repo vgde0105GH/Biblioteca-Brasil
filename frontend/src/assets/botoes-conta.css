@@ -16,10 +16,10 @@
   min-height: 52px;
   padding: 12px 20px;
   border: 1px solid var(--verde);
-  background: var(--verde);
+  background: linear-gradient(125deg, #048662, var(--verde));
   color: var(--superficie);
   font-size: 16px;
-  box-shadow: 0 4px 12px #00603c1c;
+  box-shadow: var(--sombra-botao);
 }
 .acoes-etapa .acao-conta,
 .rodape-formulario .acao-conta {

@@ -26,7 +26,8 @@
   padding: 8px 18px;
   border: 1px solid #ffffff52;
   border-radius: var(--raio-controle);
-  background: #ffffff08;
+  background: var(--vidro);
+  backdrop-filter: blur(12px);
   transition: background-color 180ms;
 }
 .navegacao-biblioteca .entrada-cabecalho:hover {
@@ -110,9 +111,7 @@
 .rodape-publico .marca-biblioteca strong {
   font-size: inherit;
 }
-.rodape-publico .marca-bandeira {
-  display: none;
-}
+
 @media (max-width: 700px) {
   .largura-institucional {
     width: calc(100% - 40px);

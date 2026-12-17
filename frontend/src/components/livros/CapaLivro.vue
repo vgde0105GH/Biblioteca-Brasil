@@ -42,7 +42,7 @@ function conferirCapa(evento: Event) {
     <div
       v-else
       class="capa-alternativa"
-      :data-estampa="matiz % 3"
+      :data-estampa="(matiz + titulo.length) % 4"
       :style="{ '--matiz': matiz + 'deg' }"
       role="img"
       :aria-label="`Capa tipográfica de ${titulo}`"
@@ -63,11 +63,12 @@ function conferirCapa(evento: Event) {
   min-width: 0;
   aspect-ratio: 2/3;
   overflow: hidden;
-  border-radius: 5px 8px 8px 5px;
+  border-radius: 4px 8px 8px 4px;
   background: var(--superficie-suave);
   box-shadow:
-    0 2px 3px #061a1424,
-    2px 9px 14px -5px #061a1450;
+    inset 0 0 0 1px #0001,
+    1px 3px 3px #061a1429,
+    3px 12px 14px -8px #061a1466;
 }
 .capa-livro::after {
   content: "";
@@ -76,11 +77,12 @@ function conferirCapa(evento: Event) {
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    #0003,
-    transparent 2%,
-    #fff2 3%,
-    #0002 4%,
-    transparent 6%
+    #0006,
+    #ffffff26 1.5%,
+    #0001 3%,
+    #0003 4%,
+    #fff2 5%,
+    transparent 7%
   );
   box-shadow: inset 0 0 0 1px #0001;
 }
@@ -91,7 +93,7 @@ img,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 450ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  transition: transform 300ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 .capa-alternativa {
   display: flex;
@@ -101,7 +103,7 @@ img,
   gap: 7cqw;
   text-align: center;
   color: white;
-  padding: 20% 10% 12%;
+  padding: 24% 10% 12%;
   background:
     repeating-linear-gradient(120deg, #fff1 0 1px, transparent 1px 5px),
     radial-gradient(
@@ -114,6 +116,29 @@ img,
       hsl(var(--matiz) 65% 31%),
       hsl(calc(var(--matiz) + 22deg) 56% 12%) 62%
     );
+}
+.capa-alternativa[data-estampa="3"] {
+  align-items: flex-start;
+  text-align: left;
+  justify-content: center;
+  padding-inline: 13%;
+}
+.capa-alternativa[data-estampa="3"] strong {
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 10cqw;
+  text-transform: uppercase;
+}
+.capa-alternativa[data-estampa="3"]::before {
+  left: 35%;
+  bottom: -52%;
+  border-radius: 8%;
+  rotate: 28deg;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff40 0 1px,
+    transparent 1px 2.4cqw
+  );
 }
 .capa-alternativa:before {
   content: "";
@@ -190,6 +215,15 @@ img,
   height: 14cqw;
   flex: none;
   color: #ffefbc;
+}
+@container (max-width:165px) {
+  .capa-alternativa {
+    padding-top: 36%;
+    gap: 4cqw;
+  }
+  .capa-alternativa svg {
+    display: none;
+  }
 }
 .capa-livro.capa-compacta {
   width: 100px;
