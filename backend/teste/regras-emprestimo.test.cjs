@@ -2,6 +2,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const {
   validarSolicitacao,
+  contaNoLimite,
   dataHoje,
 } = require("../dist/emprestimos/emprestimo.validacao");
 const {
@@ -38,6 +39,13 @@ test("rejeita prazo inválido, data inexistente, data passada e regras não acei
     { telefoneContato: "123" },
   ])
     assert.throws(() => validarSolicitacao({ ...solicitacao(), ...alteracao }));
+});
+test("o limite ignora reservas vencidas e mantém retiradas atrasadas", () => {
+  const hoje = "2026-12-17";
+  const reserva = { situacao: "solicitado", devolucao: "2026-12-16" };
+  assert.equal(contaNoLimite(reserva, hoje), false);
+  assert.equal(contaNoLimite({ ...reserva, devolucao: hoje }, hoje), true);
+  assert.equal(contaNoLimite({ ...reserva, situacao: "retirado" }, hoje), true);
 });
 test("reservas não simultâneas não esgotam dois exemplares", () => {
   assert.equal(

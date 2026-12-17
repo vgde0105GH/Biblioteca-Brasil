@@ -79,9 +79,12 @@ async function atualizarInventario() {
     const livros = await consulta.getTable("livros");
     const titulo = livros?.findColumnByName("titulo");
     if (titulo && Number(titulo.length) < 255) {
-      const ampliado = titulo.clone();
-      ampliado.length = "255";
-      await consulta.changeColumn("livros", titulo, ampliado);
+      if (titulo.type !== "varchar" || titulo.isNullable)
+        throw new Error("Confira o formato da coluna titulo antes de ampliar.");
+      // Evita que o TypeORM remova e recrie a coluna ao mudar o tamanho.
+      await consulta.query(
+        "ALTER TABLE livros MODIFY COLUMN titulo VARCHAR(255) NOT NULL",
+      );
     }
     const isbnUnico =
       livros?.indices.some(

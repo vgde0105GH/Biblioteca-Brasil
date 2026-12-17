@@ -15,7 +15,11 @@ import {
   SolicitarEmprestimoDto,
   AtualizarEmprestimoDto,
 } from "./emprestimo.dto";
-import { dataHoje, validarSolicitacao } from "./emprestimo.validacao";
+import {
+  contaNoLimite,
+  dataHoje,
+  validarSolicitacao,
+} from "./emprestimo.validacao";
 import { temExemplarDisponivel } from "./disponibilidade-emprestimo";
 
 @Injectable()
@@ -109,9 +113,11 @@ export class EmprestimosService {
           throw new ConflictException(
             "Regularize seus empréstimos atrasados antes de solicitar outro livro.",
           );
-        const ativos = await registros.find({
+        const pendentes = await registros.find({
           where: { usuarioId, situacao: In(["solicitado", "retirado"]) },
         });
+        const hoje = dataHoje();
+        const ativos = pendentes.filter((item) => contaNoLimite(item, hoje));
         if (ativos.length >= 5)
           throw new ConflictException(
             "O limite é de cinco livros em solicitações ou empréstimos ativos.",
