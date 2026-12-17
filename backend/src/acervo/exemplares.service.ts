@@ -5,13 +5,20 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { In, QueryFailedError, Repository } from "typeorm";
+import { In, Repository } from "typeorm";
 import { Biblioteca } from "../bibliotecas/biblioteca.entity";
 import { Emprestimo } from "../emprestimos/emprestimo.entity";
 import { Livro } from "./livro.entity";
 import { AcervoLivro } from "./acervo-livro.entity";
 import { Exemplar } from "./exemplar.entity";
 import { CadastroExemplaresDto, ManutencaoExemplarDto } from "./exemplar.dto";
+import {
+  ITENS_POR_PAGINA,
+  itensAnteriores,
+  montarPagina,
+  paginaValida,
+} from "../comum/paginacao";
+import { registroDuplicado } from "../comum/registro-duplicado";
 import { validarConservacao, validarExemplares } from "./exemplar.validacao";
 @Injectable()
 export class ExemplaresService {
@@ -21,9 +28,7 @@ export class ExemplaresService {
   ) {}
   async listar(pagina: number, pesquisa: string, bibliotecaId?: number) {
     if (
-      !Number.isSafeInteger(pagina) ||
-      pagina < 1 ||
-      pagina > 100000 ||
+      !paginaValida(pagina) ||
       pesquisa.length > 100 ||
       (bibliotecaId !== undefined &&
         (!Number.isSafeInteger(bibliotecaId) || bibliotecaId < 1))
@@ -35,8 +40,8 @@ export class ExemplaresService {
       .innerJoinAndSelect("acervo.livro", "livro")
       .innerJoinAndSelect("acervo.biblioteca", "biblioteca")
       .orderBy("exemplar.id", "DESC")
-      .skip((pagina - 1) * 40)
-      .take(40);
+      .skip(itensAnteriores(pagina))
+      .take(ITENS_POR_PAGINA);
     if (pesquisa.trim())
       consulta.andWhere(
         "(exemplar.codigoPatrimonio LIKE :pesquisa OR livro.titulo LIKE :pesquisa)",
@@ -45,19 +50,16 @@ export class ExemplaresService {
     if (bibliotecaId)
       consulta.andWhere("biblioteca.id = :bibliotecaId", { bibliotecaId });
     const [itens, total] = await consulta.getManyAndCount();
-    return {
-      itens,
-      total,
-      pagina,
-      paginas: Math.max(1, Math.ceil(total / 40)),
-    };
+    return montarPagina(itens, total, pagina);
   }
   async cadastrar(dados: CadastroExemplaresDto) {
     const validado = validarExemplares(dados);
     try {
+      // Transação: ou salva todos os exemplares, ou nenhum.
       return await this.exemplares.manager.transaction(
         "READ COMMITTED",
         async (gerenciador) => {
+          // Travo o livro para ninguém mexer no estoque ao mesmo tempo.
           const livro = await gerenciador.findOne(Livro, {
             where: { id: validado.livroId },
             lock: { mode: "pessimistic_write" },
@@ -101,10 +103,7 @@ export class ExemplaresService {
         },
       );
     } catch (erro) {
-      if (
-        erro instanceof QueryFailedError &&
-        erro.driverError.code === "ER_DUP_ENTRY"
-      )
+      if (registroDuplicado(erro))
         throw new ConflictException(
           "Um código de patrimônio já está cadastrado. Nenhum exemplar deste envio foi adicionado.",
         );
@@ -131,6 +130,7 @@ export class ExemplaresService {
         });
         if (!referencia)
           throw new NotFoundException("Exemplar não encontrado.");
+        // Travo primeiro o livro e depois o exemplar, sempre nessa ordem.
         await gerenciador.findOne(Livro, {
           where: { id: referencia.acervoLivro.livroId },
           lock: { mode: "pessimistic_write" },

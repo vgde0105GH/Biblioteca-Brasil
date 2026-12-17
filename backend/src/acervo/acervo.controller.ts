@@ -1,4 +1,4 @@
-import { AcessoAdminGuard } from "../usuarios/acesso-admin.guard";
+import { AcessoAdminGuard } from "../usuarios/acesso/acesso-admin.guard";
 import {
   Body,
   Controller,
@@ -16,7 +16,7 @@ import {
   ApiTags,
   ApiUnauthorizedResponse,
 } from "@nestjs/swagger";
-import { AcessoSessaoGuard } from "../usuarios/acesso-sessao.guard";
+import { AcessoSessaoGuard } from "../usuarios/acesso/acesso-sessao.guard";
 import { AcervoService } from "./acervo.service";
 import { CadastroLivroDto } from "./livro.dto";
 import { Livro } from "./livro.entity";

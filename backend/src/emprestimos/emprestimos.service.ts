@@ -21,6 +21,13 @@ import {
   validarSolicitacao,
 } from "./emprestimo.validacao";
 import { temExemplarDisponivel } from "./disponibilidade-emprestimo";
+import { LIMITE_LIVROS_ATIVOS } from "./regras-emprestimo";
+import {
+  ITENS_POR_PAGINA,
+  itensAnteriores,
+  montarPagina,
+  paginaValida,
+} from "../comum/paginacao";
 
 @Injectable()
 export class EmprestimosService {
@@ -55,7 +62,7 @@ export class EmprestimosService {
     return registros.map((registro) => this.apresentar(registro));
   }
   async listarAdministracao(pagina: number) {
-    if (!Number.isSafeInteger(pagina) || pagina < 1 || pagina > 100000)
+    if (!paginaValida(pagina))
       throw new BadRequestException("Página inválida.");
     const [itens, total] = await this.emprestimos.findAndCount({
       relations: {
@@ -63,21 +70,22 @@ export class EmprestimosService {
         exemplar: { acervoLivro: { biblioteca: true } },
       },
       order: { id: "DESC" },
-      skip: (pagina - 1) * 40,
-      take: 40,
+      skip: itensAnteriores(pagina),
+      take: ITENS_POR_PAGINA,
     });
-    return {
-      itens: itens.map((registro) => this.apresentar(registro)),
+    return montarPagina(
+      itens.map((registro) => this.apresentar(registro)),
       total,
       pagina,
-      paginas: Math.max(1, Math.ceil(total / 40)),
-    };
+    );
   }
+  // Confiro todas as regras e reservo um exemplar.
   async solicitar(usuarioId: number, dados: SolicitarEmprestimoDto) {
     const validado = validarSolicitacao(dados);
     return this.emprestimos.manager.transaction(
       "READ COMMITTED",
       async (gerenciador) => {
+        // Travo a conta e o livro para dois pedidos não passarem juntos.
         const usuario = await gerenciador.findOne(Usuario, {
           where: { id: usuarioId },
           lock: { mode: "pessimistic_write" },
@@ -103,62 +111,12 @@ export class EmprestimosService {
             "O livro não pertence ao acervo ativo dessa biblioteca.",
           );
         const registros = gerenciador.getRepository(Emprestimo);
-        if (
-          await registros.existsBy({
-            usuarioId,
-            situacao: "retirado",
-            devolucao: LessThan(dataHoje()),
-          })
-        )
-          throw new ConflictException(
-            "Regularize seus empréstimos atrasados antes de solicitar outro livro.",
-          );
-        const pendentes = await registros.find({
-          where: { usuarioId, situacao: In(["solicitado", "retirado"]) },
-        });
-        const hoje = dataHoje();
-        const ativos = pendentes.filter((item) => contaNoLimite(item, hoje));
-        if (ativos.length >= 5)
-          throw new ConflictException(
-            "O limite é de cinco livros em solicitações ou empréstimos ativos.",
-          );
-        if (ativos.some((item) => item.livroId === livro.id))
-          throw new ConflictException(
-            "Você já possui uma solicitação ou empréstimo ativo deste livro.",
-          );
-        const exemplares = await gerenciador
-          .getRepository(Exemplar)
-          .createQueryBuilder("exemplar")
-          .where("exemplar.acervoLivroId = :acervoId", { acervoId: acervo.id })
-          .andWhere(
-            "exemplar.situacao <> :manutencao AND exemplar.estadoConservacao <> :danificado",
-            { manutencao: "manutencao", danificado: "danificado" },
-          )
-          .orderBy("exemplar.id", "ASC")
-          .setLock("pessimistic_write")
-          .getMany();
-        if (!exemplares.length)
-          throw new ConflictException(
-            "Não há exemplar apto para empréstimo nessa biblioteca.",
-          );
-        const ocupacoes = await registros.find({
-          where: {
-            exemplarId: In(exemplares.map((item) => item.id)),
-            situacao: In(["solicitado", "retirado"]),
-          },
-        });
-        const exemplar = exemplares.find((item) =>
-          temExemplarDisponivel(
-            1,
-            validado.retirada,
-            validado.devolucao,
-            ocupacoes.filter((ocupacao) => ocupacao.exemplarId === item.id),
-          ),
+        await this.conferirLimites(registros, usuarioId, livro.id);
+        const exemplar = await this.escolherExemplar(
+          gerenciador,
+          acervo.id,
+          validado,
         );
-        if (!exemplar)
-          throw new ConflictException(
-            "Não há exemplares disponíveis nesse período. Escolha outra data ou unidade.",
-          );
         const registro = await registros.save({
           ...validado,
           usuarioId,
@@ -180,6 +138,78 @@ export class EmprestimosService {
       },
     );
   }
+  // Recusa quem está com atraso, no limite ou já tem este livro.
+  private async conferirLimites(
+    registros: Repository<Emprestimo>,
+    usuarioId: number,
+    livroId: number,
+  ) {
+    if (
+      await registros.existsBy({
+        usuarioId,
+        situacao: "retirado",
+        devolucao: LessThan(dataHoje()),
+      })
+    )
+      throw new ConflictException(
+        "Regularize seus empréstimos atrasados antes de solicitar outro livro.",
+      );
+    const pendentes = await registros.find({
+      where: { usuarioId, situacao: In(["solicitado", "retirado"]) },
+    });
+    const hoje = dataHoje();
+    const ativos = pendentes.filter((item) => contaNoLimite(item, hoje));
+    if (ativos.length >= LIMITE_LIVROS_ATIVOS)
+      throw new ConflictException(
+        `O limite é de ${LIMITE_LIVROS_ATIVOS} livros em solicitações ou empréstimos ativos.`,
+      );
+    if (ativos.some((item) => item.livroId === livroId))
+      throw new ConflictException(
+        "Você já possui uma solicitação ou empréstimo ativo deste livro.",
+      );
+  }
+  private async escolherExemplar(
+    gerenciador: EntityManager,
+    acervoId: number,
+    periodo: { retirada: string; devolucao: string },
+  ) {
+    const exemplares = await gerenciador
+      .getRepository(Exemplar)
+      .createQueryBuilder("exemplar")
+      .where("exemplar.acervoLivroId = :acervoId", { acervoId })
+      .andWhere(
+        "exemplar.situacao <> :manutencao AND exemplar.estadoConservacao <> :danificado",
+        { manutencao: "manutencao", danificado: "danificado" },
+      )
+      .orderBy("exemplar.id", "ASC")
+      .setLock("pessimistic_write")
+      .getMany();
+    if (!exemplares.length)
+      throw new ConflictException(
+        "Não há exemplar apto para empréstimo nessa biblioteca.",
+      );
+    // Procuro um exemplar livre no período inteiro.
+    const ocupacoes = await gerenciador.getRepository(Emprestimo).find({
+      where: {
+        exemplarId: In(exemplares.map((item) => item.id)),
+        situacao: In(["solicitado", "retirado"]),
+      },
+    });
+    const exemplar = exemplares.find((item) =>
+      temExemplarDisponivel(
+        1,
+        periodo.retirada,
+        periodo.devolucao,
+        ocupacoes.filter((ocupacao) => ocupacao.exemplarId === item.id),
+      ),
+    );
+    if (!exemplar)
+      throw new ConflictException(
+        "Não há exemplares disponíveis nesse período. Escolha outra data ou unidade.",
+      );
+    return exemplar;
+  }
+  // A situação do exemplar depende dos empréstimos dele.
   private async atualizarEstadoExemplar(
     gerenciador: EntityManager,
     exemplarId: number | null,
@@ -203,6 +233,7 @@ export class EmprestimosService {
       },
     );
   }
+  // O leitor só cancela o próprio pedido, antes da retirada.
   async cancelar(usuarioId: number, id: number) {
     await this.emprestimos.manager.transaction(
       "READ COMMITTED",
@@ -250,6 +281,7 @@ export class EmprestimosService {
         if (!registro)
           throw new NotFoundException("Empréstimo não encontrado.");
         const situacao = dados?.situacao;
+        // Só aceito: solicitado > retirado > devolvido, ou solicitado > cancelado.
         const retiradaValida =
           situacao === "retirado" &&
           registro.situacao === "solicitado" &&

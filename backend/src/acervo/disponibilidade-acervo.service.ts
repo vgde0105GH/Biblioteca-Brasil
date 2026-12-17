@@ -8,6 +8,7 @@ export class DisponibilidadeAcervoService {
     @InjectRepository(Exemplar)
     private readonly exemplares: Repository<Exemplar>,
   ) {}
+  // Conto os exemplares em bom estado de cada unidade.
   async consultar(livroIds?: number[]) {
     if (livroIds && !livroIds.length) return [];
     const registros = await this.exemplares

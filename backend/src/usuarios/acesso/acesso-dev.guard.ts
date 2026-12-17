@@ -7,13 +7,14 @@ import {
 import type { Request } from "express";
 import { lerTokenSessao } from "./cookie-sessao";
 import { PerfilConta } from "./perfil-conta";
-import type { ContaAutenticadaDto } from "./usuario.dto";
-import { UsuariosService } from "./usuarios.service";
+import type { ContaAutenticadaDto } from "../usuario.dto";
+import { UsuariosService } from "../usuarios.service";
 
 export interface RequisicaoDev extends Request {
   contaDev: ContaAutenticadaDto;
 }
 
+// Só deixa passar contas Dev.
 @Injectable()
 export class AcessoDevGuard implements CanActivate {
   constructor(private readonly contas: UsuariosService) {}

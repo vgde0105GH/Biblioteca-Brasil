@@ -6,7 +6,7 @@ import {
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { PerfilUsuario } from "./perfil-usuario.entity";
-import { Usuario } from "./usuario.entity";
+import { Usuario } from "../usuario.entity";
 import { AtualizarPerfilDto, PerfilUsuarioDto } from "./perfil-usuario.dto";
 
 @Injectable()

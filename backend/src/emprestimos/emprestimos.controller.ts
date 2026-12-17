@@ -1,4 +1,4 @@
-import { AcessoAdminGuard } from "../usuarios/acesso-admin.guard";
+import { AcessoAdminGuard } from "../usuarios/acesso/acesso-admin.guard";
 import {
   Body,
   Controller,
@@ -27,7 +27,7 @@ import {
 import {
   AcessoSessaoGuard,
   type RequisicaoAutenticada,
-} from "../usuarios/acesso-sessao.guard";
+} from "../usuarios/acesso/acesso-sessao.guard";
 import { EmprestimosService } from "./emprestimos.service";
 import { Emprestimo } from "./emprestimo.entity";
 import {

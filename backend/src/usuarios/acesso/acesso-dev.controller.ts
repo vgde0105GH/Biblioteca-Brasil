@@ -19,14 +19,10 @@ import {
 } from "@nestjs/swagger";
 import type { Request, Response } from "express";
 import { AcessoDevGuard, type RequisicaoDev } from "./acesso-dev.guard";
-import {
-  lerTokenSessao,
-  nomeCookieSessao,
-  opcoesCookie,
-} from "./cookie-sessao";
+import { gravarCookieSessao, lerTokenSessao } from "./cookie-sessao";
 import { PerfilConta } from "./perfil-conta";
-import { ContaAutenticadaDto, LoginUsuarioDto } from "./usuario.dto";
-import { DURACAO_SESSAO_MS, UsuariosService } from "./usuarios.service";
+import { ContaAutenticadaDto, LoginUsuarioDto } from "../usuario.dto";
+import { UsuariosService } from "../usuarios.service";
 
 @ApiTags("acesso de desenvolvedores")
 @Controller("api/desenvolvedores")
@@ -51,11 +47,7 @@ export class AcessoDevController {
       lerTokenSessao(requisicao),
       PerfilConta.Dev,
     );
-    resposta.cookie(nomeCookieSessao, token, {
-      ...opcoesCookie,
-      secure: process.env.COOKIE_SEGURO === "true" || requisicao.secure,
-      maxAge: DURACAO_SESSAO_MS,
-    });
+    gravarCookieSessao(requisicao, resposta, token);
     return { nome, perfil, nivelAcesso };
   }
 

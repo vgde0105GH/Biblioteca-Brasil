@@ -1,4 +1,4 @@
-import { CategoriaConta } from "./usuario.entity";
+import { CategoriaConta } from "../usuario.entity";
 
 export enum PerfilConta {
   Dev = "dev",

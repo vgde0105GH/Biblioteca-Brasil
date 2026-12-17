@@ -8,12 +8,18 @@ import {
 import { InjectRepository } from "@nestjs/typeorm";
 import { LessThan, Repository } from "typeorm";
 import { CategoriaConta, Usuario } from "../usuarios/usuario.entity";
-import { SessaoUsuario } from "../usuarios/sessao-usuario.entity";
-import { obterNivelAcesso } from "../usuarios/perfil-conta";
+import { SessaoUsuario } from "../usuarios/acesso/sessao-usuario.entity";
+import { obterNivelAcesso } from "../usuarios/acesso/perfil-conta";
 import { Livro } from "../acervo/livro.entity";
 import { Exemplar } from "../acervo/exemplar.entity";
 import { Biblioteca } from "../bibliotecas/biblioteca.entity";
 import { Emprestimo } from "../emprestimos/emprestimo.entity";
+import {
+  ITENS_POR_PAGINA,
+  itensAnteriores,
+  montarPagina,
+  paginaValida,
+} from "../comum/paginacao";
 import { dataHoje } from "../emprestimos/emprestimo.validacao";
 @Injectable()
 export class AdministracaoService {
@@ -98,15 +104,14 @@ export class AdministracaoService {
           ? CategoriaConta.Admin
           : CategoriaConta.Individual,
       });
+      // Encerro as sessões para o novo acesso valer na hora.
       await gerenciador.delete(SessaoUsuario, { usuario: { id } });
     });
   }
   async listarUsuarios(autorId: number, pagina = "1", pesquisa = "") {
     const numero = Number(pagina);
     if (
-      !Number.isSafeInteger(numero) ||
-      numero < 1 ||
-      numero > 100000 ||
+      !paginaValida(numero) ||
       typeof pesquisa !== "string" ||
       pesquisa.length > 254
     )
@@ -120,16 +125,16 @@ export class AdministracaoService {
         "usuario.categoria",
       ])
       .orderBy("usuario.nome", "ASC")
-      .skip((numero - 1) * 40)
-      .take(40);
+      .skip(itensAnteriores(numero))
+      .take(ITENS_POR_PAGINA);
     if (pesquisa.trim())
       consulta.where(
         "(usuario.nome LIKE :pesquisa OR usuario.email LIKE :pesquisa)",
         { pesquisa: `%${pesquisa.trim()}%` },
       );
     const [itens, total] = await consulta.getManyAndCount();
-    return {
-      itens: itens.map((conta) => ({
+    return montarPagina(
+      itens.map((conta) => ({
         id: conta.id,
         nome: conta.nome,
         email: conta.email,
@@ -141,8 +146,7 @@ export class AdministracaoService {
         nivelAcesso: obterNivelAcesso(conta.categoria),
       })),
       total,
-      pagina: numero,
-      paginas: Math.max(1, Math.ceil(total / 40)),
-    };
+      numero,
+    );
   }
 }

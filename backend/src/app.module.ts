@@ -41,6 +41,7 @@ function lerVariavel(nome: string): string {
     AcervoModule,
     LeiturasModule,
     EmprestimosModule,
+    // Limite de 120 requisições por minuto para cada IP.
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }]),
   ],
   controllers: [SituacaoController],

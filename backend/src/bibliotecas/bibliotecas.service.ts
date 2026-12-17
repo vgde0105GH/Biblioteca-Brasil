@@ -4,8 +4,9 @@ import {
   Injectable,
 } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { QueryFailedError, Repository } from "typeorm";
+import { Repository } from "typeorm";
 import { Biblioteca } from "./biblioteca.entity";
+import { registroDuplicado } from "../comum/registro-duplicado";
 import { CadastroBibliotecaDto } from "./biblioteca.dto";
 @Injectable()
 export class BibliotecasService {
@@ -32,10 +33,7 @@ export class BibliotecasService {
     try {
       return await this.bibliotecas.save({ identificador, nome, ativa: true });
     } catch (erro) {
-      if (
-        erro instanceof QueryFailedError &&
-        erro.driverError.code === "ER_DUP_ENTRY"
-      )
+      if (registroDuplicado(erro))
         throw new ConflictException(
           "Esse identificador de biblioteca já existe.",
         );

@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { PerfilConta } from "./perfil-conta";
+import { PerfilConta } from "./acesso/perfil-conta";
 import { CategoriaConta } from "./usuario.entity";
 
 export class CadastroUsuarioDto {

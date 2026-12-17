@@ -10,6 +10,7 @@ import { AcervoLivro } from "./acervo-livro.entity";
 export type SituacaoExemplar =
   "disponivel" | "emprestado" | "reservado" | "manutencao";
 export type ConservacaoExemplar = "novo" | "bom" | "regular" | "danificado";
+// Cada cópia física do livro.
 @Entity("exemplares")
 export class Exemplar {
   @ApiProperty() @PrimaryGeneratedColumn({ unsigned: true }) id!: number;

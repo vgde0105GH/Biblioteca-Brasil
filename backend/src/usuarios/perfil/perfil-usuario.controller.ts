@@ -16,7 +16,7 @@ import {
 import {
   AcessoSessaoGuard,
   type RequisicaoAutenticada,
-} from "./acesso-sessao.guard";
+} from "../acesso/acesso-sessao.guard";
 import { AtualizarPerfilDto, PerfilUsuarioDto } from "./perfil-usuario.dto";
 import { PerfilUsuarioService } from "./perfil-usuario.service";
 

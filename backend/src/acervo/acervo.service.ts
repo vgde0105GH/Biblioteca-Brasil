@@ -5,9 +5,10 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { QueryFailedError, Repository } from "typeorm";
+import { Repository } from "typeorm";
 import { Livro } from "./livro.entity";
 import { CadastroLivroDto } from "./livro.dto";
+import { registroDuplicado } from "../comum/registro-duplicado";
 import { validarLivro } from "./livro.validacao";
 @Injectable()
 export class AcervoService {
@@ -15,6 +16,7 @@ export class AcervoService {
     @InjectRepository(Livro) private readonly livros: Repository<Livro>,
     private readonly disponibilidade: DisponibilidadeAcervoService,
   ) {}
+  // Junto cada livro com a quantidade de exemplares por unidade.
   async apresentar(livros: Livro[]) {
     const disponibilidades = await this.disponibilidade.consultar();
     return livros.map((livro) => {
@@ -43,10 +45,7 @@ export class AcervoService {
     try {
       return await this.livros.save(livro);
     } catch (erro) {
-      if (
-        erro instanceof QueryFailedError &&
-        erro.driverError.code === "ER_DUP_ENTRY"
-      )
+      if (registroDuplicado(erro))
         throw new ConflictException(
           "Já existe um livro com esse código ou ISBN.",
         );

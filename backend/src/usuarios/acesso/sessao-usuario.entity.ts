@@ -1,5 +1,5 @@
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryColumn } from "typeorm";
-import { Usuario } from "./usuario.entity";
+import { Usuario } from "../usuario.entity";
 
 @Entity("sessoes_usuarios")
 export class SessaoUsuario {

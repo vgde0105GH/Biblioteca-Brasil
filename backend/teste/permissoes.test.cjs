@@ -1,9 +1,17 @@
 require("reflect-metadata");
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { AcessoSessaoGuard } = require("../dist/usuarios/acesso-sessao.guard");
-const { AcessoAdminGuard } = require("../dist/usuarios/acesso-admin.guard");
-const { lerTokenSessao } = require("../dist/usuarios/cookie-sessao");
+const {
+  AcessoSessaoGuard,
+} = require("../dist/usuarios/acesso/acesso-sessao.guard");
+const {
+  AcessoAdminGuard,
+} = require("../dist/usuarios/acesso/acesso-admin.guard");
+const {
+  lerTokenSessao,
+  gravarCookieSessao,
+  apagarCookieSessao,
+} = require("../dist/usuarios/acesso/cookie-sessao");
 const {
   AdministracaoService,
 } = require("../dist/administracao/administracao.service");
@@ -114,4 +122,23 @@ test("mutação de origem externa é bloqueada antes de consultar a sessão", as
     (erro) => erro.getStatus() === 403,
   );
   assert.equal(consultas, 0);
+});
+test("cookie de sessão fica protegido do JavaScript e sai do jeito que entrou", () => {
+  const chamadas = [];
+  const resposta = {
+    cookie: (...dados) => chamadas.push(dados),
+    clearCookie: (...dados) => chamadas.push(dados),
+  };
+  gravarCookieSessao({ secure: true }, resposta, "token");
+  apagarCookieSessao({ secure: true }, resposta);
+  const opcoes = {
+    httpOnly: true,
+    sameSite: "strict",
+    path: "/api",
+    secure: true,
+  };
+  assert.deepEqual(chamadas, [
+    ["biblioteca_sessao", "token", { ...opcoes, maxAge: 24 * 60 * 60 * 1000 }],
+    ["biblioteca_sessao", opcoes],
+  ]);
 });

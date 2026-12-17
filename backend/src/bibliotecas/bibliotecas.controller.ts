@@ -7,8 +7,8 @@ import {
   ApiTags,
   ApiUnauthorizedResponse,
 } from "@nestjs/swagger";
-import { AcessoAdminGuard } from "../usuarios/acesso-admin.guard";
-import { AcessoSessaoGuard } from "../usuarios/acesso-sessao.guard";
+import { AcessoAdminGuard } from "../usuarios/acesso/acesso-admin.guard";
+import { AcessoSessaoGuard } from "../usuarios/acesso/acesso-sessao.guard";
 import { Biblioteca } from "./biblioteca.entity";
 import { CadastroBibliotecaDto } from "./biblioteca.dto";
 import { BibliotecasService } from "./bibliotecas.service";

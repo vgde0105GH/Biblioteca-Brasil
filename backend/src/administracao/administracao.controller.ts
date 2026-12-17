@@ -11,7 +11,7 @@ import {
   Patch,
   HttpCode,
 } from "@nestjs/common";
-import type { RequisicaoAutenticada } from "../usuarios/acesso-sessao.guard";
+import type { RequisicaoAutenticada } from "../usuarios/acesso/acesso-sessao.guard";
 import { AlterarAcessoDto } from "./alterar-acesso.dto";
 import {
   ApiForbiddenResponse,
@@ -20,7 +20,7 @@ import {
   ApiTags,
   ApiUnauthorizedResponse,
 } from "@nestjs/swagger";
-import { AcessoAdminGuard } from "../usuarios/acesso-admin.guard";
+import { AcessoAdminGuard } from "../usuarios/acesso/acesso-admin.guard";
 import { AdministracaoService } from "./administracao.service";
 @ApiTags("administração")
 @ApiUnauthorizedResponse()

@@ -18,7 +18,7 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { AcessoAdminGuard } from "../usuarios/acesso-admin.guard";
+import { AcessoAdminGuard } from "../usuarios/acesso/acesso-admin.guard";
 import { CadastroExemplaresDto, ManutencaoExemplarDto } from "./exemplar.dto";
 import { ExemplaresService } from "./exemplares.service";
 import { Exemplar } from "./exemplar.entity";

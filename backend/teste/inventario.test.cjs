@@ -3,6 +3,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { validarExemplares } = require("../dist/acervo/exemplar.validacao");
 const { validarLivro } = require("../dist/acervo/livro.validacao");
+// Cadastro válido; cada teste muda só o que quer conferir.
 function dados() {
   return {
     livroId: 1,
@@ -44,12 +45,13 @@ test("livro representa um título e não inventa exemplares físicos", () => {
   assert.deepEqual(livro.autores, ["Autor de teste"]);
   assert.equal(livro.isbn, null);
 });
+// Confere as entidades sem conectar no banco.
 test("metadata TypeORM das nove tabelas é válida sem acessar banco", async () => {
   const { DataSource } = require("typeorm");
   const entidades = [
     require("../dist/usuarios/usuario.entity").Usuario,
-    require("../dist/usuarios/sessao-usuario.entity").SessaoUsuario,
-    require("../dist/usuarios/perfil-usuario.entity").PerfilUsuario,
+    require("../dist/usuarios/acesso/sessao-usuario.entity").SessaoUsuario,
+    require("../dist/usuarios/perfil/perfil-usuario.entity").PerfilUsuario,
     require("../dist/acervo/livro.entity").Livro,
     require("../dist/leituras/leitura.entity").Leitura,
     require("../dist/emprestimos/emprestimo.entity").Emprestimo,

@@ -21,7 +21,7 @@ import { Livro } from "../acervo/livro.entity";
 import {
   AcessoSessaoGuard,
   type RequisicaoAutenticada,
-} from "../usuarios/acesso-sessao.guard";
+} from "../usuarios/acesso/acesso-sessao.guard";
 import { LeiturasService } from "./leituras.service";
 @ApiTags("listas do leitor")
 @ApiUnauthorizedResponse()

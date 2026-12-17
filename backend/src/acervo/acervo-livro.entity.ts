@@ -8,6 +8,7 @@ import {
 } from "typeorm";
 import { Biblioteca } from "../bibliotecas/biblioteca.entity";
 import { Livro } from "./livro.entity";
+// Liga um livro a uma biblioteca.
 @Entity("acervo_livros")
 @Unique(["bibliotecaId", "livroId"])
 export class AcervoLivro {

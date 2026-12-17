@@ -28,12 +28,12 @@ import {
   LoginUsuarioDto,
   ContaAutenticadaDto,
 } from "./usuario.dto";
-import { DURACAO_SESSAO_MS, UsuariosService } from "./usuarios.service";
+import { UsuariosService } from "./usuarios.service";
 import {
+  apagarCookieSessao,
+  gravarCookieSessao,
   lerTokenSessao,
-  nomeCookieSessao,
-  opcoesCookie,
-} from "./cookie-sessao";
+} from "./acesso/cookie-sessao";
 
 @ApiTags("contas de usuários")
 @Controller("api/usuarios")
@@ -69,11 +69,7 @@ export class UsuariosController {
         lerTokenSessao(requisicao),
         acesso === "admin" ? "administracao" : undefined,
       );
-    resposta.cookie(nomeCookieSessao, token, {
-      ...opcoesCookie,
-      secure: process.env.COOKIE_SEGURO === "true" || requisicao.secure,
-      maxAge: DURACAO_SESSAO_MS,
-    });
+    gravarCookieSessao(requisicao, resposta, token);
     return { nome, perfil, nivelAcesso };
   }
 
@@ -95,9 +91,6 @@ export class UsuariosController {
     @Res({ passthrough: true }) resposta: Response,
   ) {
     await this.usuariosService.sair(lerTokenSessao(requisicao));
-    resposta.clearCookie(nomeCookieSessao, {
-      ...opcoesCookie,
-      secure: process.env.COOKIE_SEGURO === "true" || requisicao.secure,
-    });
+    apagarCookieSessao(requisicao, resposta);
   }
 }

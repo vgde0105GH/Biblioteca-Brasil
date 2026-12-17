@@ -9,6 +9,7 @@ import {
   type RequisicaoAutenticada,
 } from "./acesso-sessao.guard";
 import { obterNivelAcesso } from "./perfil-conta";
+// Confere o login e depois se a conta é admin.
 @Injectable()
 export class AcessoAdminGuard implements CanActivate {
   constructor(private readonly sessao: AcessoSessaoGuard) {}
