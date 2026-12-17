@@ -25,4 +25,3 @@ const rota = useRoute();
     </main>
   </div>
 </template>
-<style src="@/assets/estilos/conta/formulario-conta.css"></style>

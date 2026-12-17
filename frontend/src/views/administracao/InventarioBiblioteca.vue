@@ -64,8 +64,11 @@ function manutencaoSalva() {
   selecionado.value = null;
   void carregar();
 }
+// Importado por último para valer depois do layout, como antes.
+import EstilosAdministracao from "@/components/estilos/EstilosAdministracao.vue";
 </script>
 <template>
+  <EstilosAdministracao />
   <LayoutBiblioteca
     titulo="Inventário das bibliotecas"
     descricao="Controle cada exemplar, seu patrimônio e a localização na unidade."
@@ -182,4 +185,3 @@ function manutencaoSalva() {
     />
   </LayoutBiblioteca>
 </template>
-<style src="@/assets/estilos/administracao/painel-administracao.css"></style>

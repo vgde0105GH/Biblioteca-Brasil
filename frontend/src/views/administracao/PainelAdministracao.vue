@@ -85,8 +85,11 @@ function recarregar() {
   void carregar();
   void carregarResumo();
 }
+// Importado por último para valer depois do layout, como antes.
+import EstilosAdministracao from "@/components/estilos/EstilosAdministracao.vue";
 </script>
 <template>
+  <EstilosAdministracao />
   <LayoutBiblioteca
     titulo="Administração da biblioteca"
     descricao="Acompanhe o acervo das unidades e as movimentações dos leitores."
@@ -149,4 +152,3 @@ function recarregar() {
     /></template>
   </LayoutBiblioteca>
 </template>
-<style src="@/assets/estilos/administracao/painel-administracao.css"></style>

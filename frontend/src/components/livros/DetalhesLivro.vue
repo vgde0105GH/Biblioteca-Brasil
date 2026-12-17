@@ -135,4 +135,89 @@ function emprestimoEnviado() {
     </div>
   </JanelaDialogo>
 </template>
-<style scoped src="@/assets/estilos/leitor/detalhes-livro.css"></style>
+<style scoped>
+.detalhes-livro {
+  padding-top: 20px;
+}
+.abertura-detalhes {
+  display: grid;
+  grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espaco-gg);
+}
+.genero-detalhes {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--verde);
+  background: var(--verde-suave);
+  padding: 5px 10px;
+  border-radius: 999px;
+  overflow-wrap: anywhere;
+}
+h2 {
+  margin: 14px 0 10px;
+  color: var(--tinta);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+}
+.autor-detalhes {
+  margin: 0 0 18px;
+  color: var(--suave);
+  font-size: 14px;
+}
+.secao-detalhes {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--borda);
+}
+.secao-detalhes h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.secao-detalhes p {
+  margin: 0;
+  color: var(--suave);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.informacoes-detalhes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 0;
+}
+dt {
+  color: var(--suave);
+  font-size: 12px;
+}
+dd {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+.acoes-detalhes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+@media (max-width: 540px) {
+  .abertura-detalhes {
+    grid-template-columns: 1fr;
+  }
+  .abertura-detalhes > :first-child {
+    width: 180px;
+    margin-inline: auto;
+  }
+  .acoes-detalhes > button {
+    width: 100%;
+  }
+}
+
+.erro-detalhes {
+  color: var(--erro);
+  margin-top: 16px;
+}
+</style>
