@@ -8,37 +8,42 @@
 }
 .lista-bibliotecas {
   display: grid;
+  gap: var(--espaco-g);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .resumo-biblioteca {
   min-width: 0;
-  transition: border-color 700ms ease;
-}
-.animacao-preparada:not(.biblioteca-visivel) {
-  border-color: transparent;
-}
-.resumo-biblioteca + .resumo-biblioteca {
-  border-left: 1px solid #ffffff30;
+  background: var(--superficie);
+  color: var(--tinta);
 }
 .quadro-biblioteca {
-  padding: 0 clamp(24px, 3vw, 52px);
-  text-align: center;
+  padding: clamp(22px, 2.5vw, 36px);
 }
 .sequencia-biblioteca {
-  display: block;
-  margin-bottom: 28px;
-  color: var(--dourado);
-  font-size: 13px;
-  line-height: 1.5;
-  letter-spacing: 1.5px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--verde);
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  margin-bottom: 22px;
+}
+.sequencia-biblioteca svg {
+  padding: 10px;
+  width: 44px;
+  height: 44px;
+  background: var(--verde-suave);
+  border-radius: 12px;
 }
 .titulo-cena {
   margin: 0;
-  font-weight: 500;
+  font-weight: 700;
 }
 .nome-biblioteca {
   display: block;
-  color: var(--dourado);
+  color: var(--tinta);
   font-size: clamp(28px, 2.2vw, 36px);
   line-height: 1.25;
   letter-spacing: -1.2px;
@@ -51,13 +56,13 @@
   text-wrap: pretty;
 }
 .texto-acervo {
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.8;
   letter-spacing: -0.2px;
 }
 .historia-biblioteca .texto-equipe {
   margin-top: 22px;
-  color: #dde8e1;
+  color: var(--suave);
   font-size: 16px;
   line-height: 1.8;
 }
@@ -92,24 +97,17 @@
     width: 100%;
     margin-inline: auto;
   }
-  .quadro-biblioteca {
-    padding: 36px 0;
-  }
-  .resumo-biblioteca + .resumo-biblioteca {
-    border-left: 0;
-    border-top: 1px solid #ffffff30;
-  }
   .sequencia-biblioteca {
     margin-bottom: 18px;
   }
   .nome-biblioteca {
-    font-size: 34px;
+    font-size: 26px;
   }
   .historia-biblioteca {
     margin-top: 22px;
   }
   .texto-acervo {
-    font-size: 18px;
+    font-size: 16px;
   }
   .animacao-preparada
     :is(.sequencia-biblioteca, .titulo-cena, .texto-acervo, .texto-equipe) {

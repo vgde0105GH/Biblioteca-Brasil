@@ -123,7 +123,7 @@ function manutencaoSalva() {
         <article
           v-for="exemplar in resultado.itens"
           :key="exemplar.id"
-          class="item-inventario"
+          class="item-inventario cartao-interativo"
         >
           <div>
             <span class="rotulo-pagina">{{

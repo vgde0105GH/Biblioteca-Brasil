@@ -4,7 +4,7 @@ import { Check } from "@lucide/vue";
 import LayoutBiblioteca from "@/components/estrutura/LayoutBiblioteca.vue";
 import EstadoVazio from "@/components/estrutura/EstadoVazio.vue";
 import EstadoConsulta from "@/components/estrutura/EstadoConsulta.vue";
-import CartaoLivro from "@/components/livros/CartaoLivro.vue";
+import GradeLivros from "@/components/livros/GradeLivros.vue";
 import DetalhesLivro from "@/components/livros/DetalhesLivro.vue";
 import { usarConsultaApi } from "@/composables/usarConsultaApi";
 import { listarLivros } from "@/services/api";
@@ -74,14 +74,10 @@ function alternarGenero(genero: string) {
           </button>
         </div>
       </section>
-      <div v-if="filtrados.length" class="grade-acervo">
-        <CartaoLivro
-          v-for="livro in filtrados"
-          :key="livro.id"
-          :livro="livro"
-          @detalhes="selecionado = $event"
-        />
-      </div>
+      <GradeLivros
+        v-if="filtrados.length"
+        :livros="filtrados"
+        @detalhes="selecionado = $event" />
       <EstadoVazio
         v-else
         titulo="Novas histórias vêm por aí"

@@ -1,13 +1,36 @@
 <script setup lang="ts">
-import { ArrowUpRight, Star } from "@lucide/vue";
+import { ArrowUpRight, Star, Heart } from "@lucide/vue";
 import CapaLivro from "./CapaLivro.vue";
 import type { Livro } from "@/interfaces/livro.interface";
-defineProps<{ livro: Livro }>();
-defineEmits<{ detalhes: [livro: Livro] }>();
+defineProps<{ livro: Livro; favorito: boolean; ocupado: boolean }>();
+defineEmits<{ favoritar: [livro: Livro]; detalhes: [livro: Livro] }>();
 </script>
 <template>
-  <article class="cartao-acervo">
-    <CapaLivro :capa="livro.capa" :titulo="livro.titulo" :autor="livro.autor" />
+  <article class="cartao-acervo cartao-interativo">
+    <div class="moldura-livro">
+      <CapaLivro
+        :capa="livro.capa"
+        :titulo="livro.titulo"
+        :autor="livro.autor"
+      />
+      <button
+        type="button"
+        class="favoritar-capa"
+        :aria-pressed="favorito"
+        :aria-label="
+          (favorito ? 'Remover dos favoritos: ' : 'Adicionar aos favoritos: ') +
+          livro.titulo
+        "
+        :disabled="ocupado"
+        @click="$emit('favoritar', livro)"
+      >
+        <Heart
+          :size="20"
+          :fill="favorito ? 'currentColor' : 'none'"
+          aria-hidden="true"
+        />
+      </button>
+    </div>
     <div class="dados-cartao">
       <div class="linha-genero">
         <span class="genero-cartao">{{ livro.genero }}</span><span
@@ -37,13 +60,40 @@ defineEmits<{ detalhes: [livro: Livro] }>();
   flex-direction: column;
   min-width: 0;
   padding: 12px;
-  border: 1px solid #e0e8e0;
-  border-radius: 18px;
-  background: white;
-  box-shadow: var(--sombra-cartao);
+  position: relative;
+}
+.moldura-livro {
+  position: relative;
+}
+.favoritar-capa {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #061a1480;
+  border: 1px solid #ffffff70;
+  backdrop-filter: blur(12px);
+  color: white;
   transition:
-    transform 220ms,
-    box-shadow 220ms;
+    background var(--fluidez),
+    transform var(--fluidez);
+}
+.favoritar-capa:hover {
+  background: var(--floresta);
+}
+.favoritar-capa[aria-pressed="true"] {
+  color: #be123c;
+  background: #fff1f2ef;
+}
+.favoritar-capa[aria-pressed="true"] svg {
+  animation: destacar-favorito 320ms;
+}
+.favoritar-capa:active {
+  transform: scale(0.94);
 }
 .dados-cartao {
   display: flex;
@@ -60,10 +110,11 @@ defineEmits<{ detalhes: [livro: Livro] }>();
 }
 .genero-cartao {
   color: var(--verde);
-  font-size: 10px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
   line-height: 1.5;
   font-weight: 550;
-  background: #eff5ef;
+  background: var(--verde-suave);
   padding: 4px 8px;
   border-radius: 6px;
 }
@@ -80,13 +131,14 @@ defineEmits<{ detalhes: [livro: Livro] }>();
 .dados-cartao h3 {
   margin: 0;
   color: var(--tinta);
-  font-size: 15px;
+  font-size: 17px;
   letter-spacing: -0.3px;
   line-height: 1.5;
 }
 .dados-cartao p {
-  margin: 7px 0 20px;
-  font-size: 12px;
+  margin: 5px 0 16px;
+  color: var(--suave);
+  font-size: 14px;
 }
 .detalhes-cartao {
   display: flex;
@@ -109,10 +161,6 @@ defineEmits<{ detalhes: [livro: Livro] }>();
   transition: transform 180ms;
 }
 @media (hover: hover) {
-  .cartao-acervo:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px #163a2710;
-  }
   .detalhes-cartao:hover svg {
     transform: translate(2px, -2px);
   }

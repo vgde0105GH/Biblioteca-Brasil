@@ -100,7 +100,7 @@ function mudarPagina(valor: number) {
         <article
           v-for="leitor in dados.itens"
           :key="leitor.id"
-          class="item-inventario"
+          class="item-inventario cartao-interativo"
         >
           <div>
             <h2>{{ leitor.nome }}</h2>

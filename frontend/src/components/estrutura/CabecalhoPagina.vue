@@ -61,9 +61,9 @@ function fecharNotificacoes() {
   text-transform: uppercase;
 }
 .cabecalho-pagina h1 {
-  font-size: clamp(26px, 2.6vw, 36px);
-  color: var(--verde-escuro);
-  font-weight: 650;
+  font-size: var(--titulo-pagina);
+  color: var(--tinta);
+  font-weight: 720;
   letter-spacing: -1.1px;
   line-height: 1.2;
 }
@@ -88,7 +88,9 @@ summary {
   min-width: 44px;
   border: 1px solid var(--borda);
   border-radius: 12px;
-  background: white;
+  background: #ffffffdb;
+  box-shadow: var(--sombra-cartao);
+  backdrop-filter: blur(12px);
   color: var(--verde-escuro);
   text-decoration: none;
   cursor: pointer;
@@ -101,7 +103,8 @@ summary {
 }
 .atalho-perfil:hover,
 summary:hover {
-  background: #eaf2ed;
+  background: var(--verde-suave);
+  border-color: var(--esmeralda);
 }
 summary {
   list-style: none;
@@ -122,7 +125,7 @@ summary::-webkit-details-marker {
   border: 1px solid var(--borda);
   border-radius: 16px;
   background: white;
-  box-shadow: 0 12px 32px #163a2715;
+  box-shadow: var(--sombra-elevada);
   font-size: 13px;
 }
 .painel-notificacoes p {

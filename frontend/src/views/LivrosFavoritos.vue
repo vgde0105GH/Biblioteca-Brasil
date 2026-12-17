@@ -4,10 +4,11 @@ import { ref } from "vue";
 import { Heart } from "@lucide/vue";
 import LayoutBiblioteca from "@/components/estrutura/LayoutBiblioteca.vue";
 import EstadoVazio from "@/components/estrutura/EstadoVazio.vue";
-import CartaoLivro from "@/components/livros/CartaoLivro.vue";
+import GradeLivros from "@/components/livros/GradeLivros.vue";
 import DetalhesLivro from "@/components/livros/DetalhesLivro.vue";
 import { usarFavoritos, type Livro } from "@/composables/usarFavoritos";
-const { favoritos, carregando, erro, carregar } = usarFavoritos();
+const listaFavoritos = usarFavoritos();
+const { favoritos, carregando, erro, carregar } = listaFavoritos;
 const selecionado = ref<Livro | null>(null);
 </script>
 <template>
@@ -23,14 +24,12 @@ const selecionado = ref<Livro | null>(null);
         {{ favoritos.length === 1 ? "livro" : "livros" }}</span
       >
     </div>
-    <div v-if="!carregando && !erro && favoritos.length" class="grade-acervo">
-      <CartaoLivro
-        v-for="livro in favoritos"
-        :key="livro.id"
-        :livro="livro"
-        @detalhes="selecionado = $event"
-      />
-    </div>
+    <GradeLivros
+      v-if="!carregando && !erro && favoritos.length"
+      :livros="favoritos"
+      :lista-favoritos="listaFavoritos"
+      @detalhes="selecionado = $event"
+    />
     <EstadoVazio
       v-else-if="!carregando && !erro"
       titulo="Sua próxima história pode estar aqui"

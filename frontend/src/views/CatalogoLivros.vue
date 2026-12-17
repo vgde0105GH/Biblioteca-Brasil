@@ -4,7 +4,7 @@ import LayoutBiblioteca from "@/components/estrutura/LayoutBiblioteca.vue";
 import EstadoVazio from "@/components/estrutura/EstadoVazio.vue";
 import EstadoConsulta from "@/components/estrutura/EstadoConsulta.vue";
 import BarraPesquisa from "@/components/livros/BarraPesquisa.vue";
-import CartaoLivro from "@/components/livros/CartaoLivro.vue";
+import GradeLivros from "@/components/livros/GradeLivros.vue";
 import DetalhesLivro from "@/components/livros/DetalhesLivro.vue";
 import { usarConsultaApi } from "@/composables/usarConsultaApi";
 import { listarLivros } from "@/services/api";
@@ -48,14 +48,11 @@ const livrosFiltrados = computed(() =>
           {{ livrosFiltrados.length === 1 ? "livro" : "livros" }}</span
         >
       </div>
-      <div v-if="livrosFiltrados.length" class="grade-acervo">
-        <CartaoLivro
-          v-for="livro in livrosFiltrados"
-          :key="livro.id"
-          :livro="livro"
-          @detalhes="selecionado = $event"
-        />
-      </div>
+      <GradeLivros
+        v-if="livrosFiltrados.length"
+        :livros="livrosFiltrados"
+        @detalhes="selecionado = $event"
+      />
       <EstadoVazio
         v-else
         titulo="Nenhum livro encontrado"

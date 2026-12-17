@@ -137,7 +137,8 @@ async function solicitar(livroId: number) {
 <style scoped>
 .formulario-solicitacao {
   display: grid;
-  gap: 18px;
+  gap: var(--espaco-m);
+  animation: revelar-pagina var(--fluidez);
 }
 .formulario-solicitacao h3 {
   margin-top: 0;
@@ -147,11 +148,19 @@ async function solicitar(livroId: number) {
   line-height: 1.7;
 }
 .aceite-regras {
+  cursor: pointer;
+  padding: var(--espaco-m);
+  border-radius: var(--raio-controle);
+  background: var(--superficie-suave);
+  transition: background var(--fluidez);
   display: flex;
   gap: 12px;
   align-items: center;
   min-height: 44px;
   font-size: 14px;
+}
+.aceite-regras:has(input:checked) {
+  background: var(--verde-suave);
 }
 .aceite-regras input {
   width: 22px;

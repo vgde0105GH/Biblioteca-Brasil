@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { BookOpen } from "@lucide/vue";
 const propriedades = defineProps<{
   capa?: string;
@@ -7,6 +7,13 @@ const propriedades = defineProps<{
   titulo: string;
   autor?: string;
 }>();
+// A mesma obra mantém sua paleta em todas as listas, inclusive sem imagem.
+const matiz = computed(() => {
+  let valor = 0;
+  for (const letra of propriedades.titulo)
+    valor = (valor * 31 + letra.charCodeAt(0)) % 360;
+  return valor;
+});
 const indisponivel = ref(!propriedades.capa);
 watch(
   () => propriedades.capa,
@@ -35,8 +42,10 @@ function conferirCapa(evento: Event) {
     <div
       v-else
       class="capa-alternativa"
+      :data-estampa="matiz % 3"
+      :style="{ '--matiz': matiz + 'deg' }"
       role="img"
-      :aria-label="`Capa indisponível: ${titulo}`"
+      :aria-label="`Capa tipográfica de ${titulo}`"
     >
       <BookOpen :size="28" :stroke-width="1.2" aria-hidden="true" /><strong>{{
         titulo
@@ -47,79 +56,149 @@ function conferirCapa(evento: Event) {
 </template>
 <style scoped>
 .capa-livro {
-  display: grid;
-  place-items: center;
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
   width: 100%;
   min-width: 0;
-  height: 240px;
-  padding: 20px;
-  background: #f0f3ed;
-  border-radius: 12px;
+  aspect-ratio: 2/3;
   overflow: hidden;
+  border-radius: 5px 8px 8px 5px;
+  background: var(--superficie-suave);
+  box-shadow:
+    0 2px 3px #061a1424,
+    2px 9px 14px -5px #061a1450;
 }
-img {
+.capa-livro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #0003,
+    transparent 2%,
+    #fff2 3%,
+    #0002 4%,
+    transparent 6%
+  );
+  box-shadow: inset 0 0 0 1px #0001;
+}
+img,
+.capa-alternativa {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  max-height: 200px;
-  object-fit: contain;
-  filter: drop-shadow(3px 5px 4px #223c3026);
-  transition: transform 260ms;
-}
-.sem-capa {
-  padding: 22px;
-  background: #edf1e9;
+  object-fit: cover;
+  transition: transform 450ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 .capa-alternativa {
   display: flex;
-  width: 100%;
-  max-width: 140px;
-  height: 196px;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  gap: 16px;
-  padding: 20px 14px;
-  border-left: 5px solid #ffffff28;
-  border-radius: 2px 6px 6px 2px;
-  background: #335947;
-  box-shadow:
-    4px 5px 0 #dce2d6,
-    7px 8px 12px #223c3015;
-  color: #f4edd3;
+  align-items: center;
+  gap: 7cqw;
   text-align: center;
+  color: white;
+  padding: 20% 10% 12%;
+  background:
+    repeating-linear-gradient(120deg, #fff1 0 1px, transparent 1px 5px),
+    radial-gradient(
+      circle at 82% 90%,
+      hsl(calc(var(--matiz) + 55deg) 78% 53%),
+      transparent 33%
+    ),
+    linear-gradient(
+      150deg,
+      hsl(var(--matiz) 65% 31%),
+      hsl(calc(var(--matiz) + 22deg) 56% 12%) 62%
+    );
+}
+.capa-alternativa:before {
+  content: "";
+  position: absolute;
+  width: 135%;
+  aspect-ratio: 1;
+  bottom: -55%;
+  left: -50%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    #ffdf963d 0 1px,
+    transparent 1px 3cqw
+  );
+  pointer-events: none;
+}
+.capa-alternativa[data-estampa="1"]::before {
+  width: 100%;
+  left: 0;
+  bottom: 0;
+  aspect-ratio: 3;
+  border-radius: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    #ffedc459 0 2px,
+    transparent 2px 4cqw
+  );
+  clip-path: polygon(0 20%, 36% 65%, 64% 25%, 100% 80%, 100% 100%, 0 100%);
+}
+.capa-alternativa[data-estampa="1"] strong {
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  font-size: 10.5cqw;
+}
+.capa-alternativa[data-estampa="2"]::before {
+  width: 68%;
+  left: 16%;
+  bottom: -28%;
+  background: repeating-linear-gradient(
+    0deg,
+    #fef3c7aa 0 1.6cqw,
+    transparent 1.6cqw 3.4cqw
+  );
+}
+.capa-alternativa[data-estampa="2"] strong {
+  font-style: italic;
+}
+.capa-alternativa strong,
+.capa-alternativa span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 4px #0006;
 }
 .capa-alternativa strong {
-  font-size: 13px;
-  font-weight: 550;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+  font-family: Georgia, serif;
+  font-size: 12cqw;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  -webkit-line-clamp: 4;
+  text-wrap: balance;
 }
 .capa-alternativa span {
-  font-size: 9px;
-  line-height: 1.5;
-  color: #e0e6d7;
+  font-size: 5.5cqw;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  -webkit-line-clamp: 2;
 }
 .capa-alternativa svg {
-  flex-shrink: 0;
-}
-@media (hover: hover) {
-  .capa-livro:hover img {
-    transform: translateY(-3px);
-  }
-}
-.capa-compacta .capa-alternativa {
-  width: 68px;
-  height: 100px;
-  padding: 12px;
-  gap: 0;
-}
-.capa-compacta .capa-alternativa :is(strong, span) {
-  display: none;
+  width: 14cqw;
+  height: 14cqw;
+  flex: none;
+  color: #ffefbc;
 }
 .capa-livro.capa-compacta {
-  width: 112px;
-  height: 150px;
-  padding: 12px;
-  flex: 0 0 112px;
+  width: 100px;
+  flex: 0 0 100px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cartao-acervo:hover .capa-livro img,
+  .cartao-acervo:hover .capa-alternativa {
+    transform: scale(1.05);
+  }
 }
 </style>

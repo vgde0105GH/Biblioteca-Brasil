@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UserRound } from "@lucide/vue";
 import MarcaBiblioteca from "@/components/MarcaBiblioteca.vue";
 </script>
 <template>
@@ -10,7 +11,7 @@ import MarcaBiblioteca from "@/components/MarcaBiblioteca.vue";
         >Unidades</RouterLink
       >
       <RouterLink class="entrada-cabecalho" :to="{ name: 'login' }"
-        >Entrar</RouterLink
+        ><UserRound :size="17" aria-hidden="true" /> Entrar</RouterLink
       >
     </nav>
   </header>

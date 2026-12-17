@@ -5,6 +5,7 @@
   margin-bottom: 24px;
 }
 .formulario-inventario {
+  box-shadow: var(--sombra-cartao);
   display: grid;
   gap: 20px;
   padding: clamp(20px, 4vw, 32px);
@@ -88,27 +89,63 @@
   color: var(--suave);
   font-size: 14px;
 }
+.resumo-administracao ~ h2 {
+  margin-bottom: var(--espaco-g);
+}
 .resumo-administracao {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 28px;
 }
 .resumo-administracao > div {
-  padding: 20px;
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-controle);
-  background: white;
+  padding: clamp(16px, 2vw, 24px);
+  animation: aparecer-item 360ms var(--atraso) backwards;
+}
+.resumo-administracao dt svg {
+  color: var(--verde);
+  background: var(--verde-suave);
+  padding: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+.resumo-administracao .metrica-alerta svg {
+  color: var(--erro);
+  background: #fff1f2;
 }
 .resumo-administracao dt {
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
   font-size: 13px;
   color: var(--suave);
 }
 .resumo-administracao dd {
   margin: 8px 0 0;
-  font-size: 28px;
+  font-size: clamp(26px, 2.2vw, 34px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
   font-weight: 600;
   color: var(--verde-escuro);
+}
+@media (max-width: 1100px) {
+  .resumo-administracao {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .resumo-administracao {
+    gap: 10px;
+  }
+  .resumo-administracao dt {
+    font-size: 12px;
+    min-height: 88px;
+  }
+  .resumo-administracao > div {
+    padding: 14px;
+  }
 }
 @media (max-width: 600px) {
   .campos-inventario {

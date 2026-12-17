@@ -26,15 +26,17 @@
 .dados-emprestimo dl {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
-  margin: 16px 0;
+  gap: var(--espaco-m) var(--espaco-gg);
+  margin: var(--espaco-m) 0;
+  font-variant-numeric: tabular-nums;
 }
 .dados-emprestimo dt {
   font-size: 12px;
   color: var(--suave);
 }
 .dados-emprestimo dd {
-  margin: 5px 0 0;
+  margin: var(--espaco-xs) 0 0;
+  font-weight: 600;
   font-size: 14px;
 }
 .acoes-emprestimo {
@@ -64,7 +66,44 @@
 .item-emprestimo > .capa-livro.capa-compacta {
   width: 100%;
   max-width: 100%;
-  height: 128px;
-  padding: 4px;
+  height: auto;
   flex-basis: auto;
+}
+.situacao-emprestimo {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-weight: 600;
+  font-size: 12px;
+  background: #f1f5f9;
+  color: #475569;
+}
+.situacao-emprestimo::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.situacao-emprestimo[data-situacao="solicitado"] {
+  background: #fff7df;
+  color: #884600;
+}
+.situacao-emprestimo[data-situacao="retirado"] {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.situacao-emprestimo[data-situacao="devolvido"] {
+  background: var(--verde-suave);
+  color: var(--verde);
+}
+@media (max-width: 420px) {
+  .item-emprestimo {
+    grid-template-columns: 1fr;
+  }
+  .item-emprestimo > .capa-livro.capa-compacta {
+    width: 84px;
+  }
 }

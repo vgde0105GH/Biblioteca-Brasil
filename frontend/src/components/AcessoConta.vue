@@ -38,7 +38,12 @@ const {
                 : "Entre na sua conta"
           }}
         </h1>
-        <p v-if="!conta" class="subtitulo-formulario">
+        <p
+          v-if="!conta"
+          class="subtitulo-formulario"
+          aria-live="polite"
+          :key="String(somenteAdmin)"
+        >
           {{
             somenteAdmin
               ? "Acesse o painel de administração."
@@ -145,6 +150,9 @@ const {
 </template>
 <style scoped>
 .tipo-acesso {
+  position: relative;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px var(--borda);
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 4px;
@@ -152,7 +160,22 @@ const {
   background: var(--superficie-suave);
   grid-column: 1 / -1;
 }
+.tipo-acesso::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  border-radius: 10px;
+  z-index: -1;
+  background: linear-gradient(125deg, var(--verde), var(--verde-escuro));
+  box-shadow: 0 3px 8px #04785733;
+  transition: transform var(--fluidez);
+}
+.tipo-acesso:has(button:last-child[aria-pressed="true"])::before {
+  transform: translateX(100%);
+}
 .tipo-acesso button {
+  transition: color var(--fluidez);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -167,12 +190,14 @@ const {
   cursor: pointer;
 }
 .tipo-acesso button[aria-pressed="true"] {
-  background: var(--verde);
   color: white;
 }
 .tipo-acesso button:focus-visible {
   outline: 2px solid var(--verde);
   outline-offset: 2px;
+}
+.subtitulo-formulario {
+  animation: revelar-pagina var(--fluidez);
 }
 .acoes-login.acoes-admin {
   grid-template-columns: 1fr;

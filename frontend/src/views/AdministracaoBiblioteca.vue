@@ -1,4 +1,16 @@
 <script setup lang="ts">
+import {
+  Landmark,
+  BookOpen,
+  Library,
+  Users,
+  CalendarClock,
+  BookMarked,
+  ClockAlert,
+  Wrench,
+  Plus,
+  Boxes,
+} from "@lucide/vue";
 import { ref } from "vue";
 import LayoutBiblioteca from "@/components/estrutura/LayoutBiblioteca.vue";
 import EstadoConsulta from "@/components/estrutura/EstadoConsulta.vue";
@@ -19,6 +31,16 @@ import type {
   Emprestimo,
   SituacaoEmprestimo,
 } from "@/interfaces/emprestimo.interface";
+const metricas = [
+  { campo: "bibliotecas", nome: "Bibliotecas", icone: Landmark },
+  { campo: "livros", nome: "Títulos cadastrados", icone: BookOpen },
+  { campo: "exemplares", nome: "Exemplares físicos", icone: Library },
+  { campo: "usuarios", nome: "Contas cadastradas", icone: Users },
+  { campo: "solicitacoes", nome: "Aguardando retirada", icone: CalendarClock },
+  { campo: "retirados", nome: "Em leitura", icone: BookMarked },
+  { campo: "atrasados", nome: "Em atraso", icone: ClockAlert },
+  { campo: "manutencao", nome: "Em manutenção", icone: Wrench },
+] as const;
 const pagina = ref(1);
 const mensagem = ref("");
 const falha = ref(false);
@@ -70,48 +92,33 @@ function recarregar() {
   >
     <div class="acoes-administracao">
       <RouterLink to="/administracao/livros/novo" class="botao-padrao"
-        >Cadastrar livro</RouterLink
+        ><Plus aria-hidden="true" />Cadastrar livro</RouterLink
       ><RouterLink
         to="/administracao/inventario"
         class="botao-padrao secundario"
-        >Inventário e exemplares</RouterLink
+        ><Boxes aria-hidden="true" />Inventário e exemplares</RouterLink
       ><RouterLink to="/administracao/leitores" class="botao-padrao secundario"
-        >Contas e leitores</RouterLink
+        ><Users aria-hidden="true" />Contas e leitores</RouterLink
       >
     </div>
     <EstadoConsulta :erro="erroResumo" @tentar="recarregar" />
     <dl v-if="resumo" class="resumo-administracao">
-      <div>
-        <dt>Bibliotecas</dt>
-        <dd>{{ resumo.bibliotecas }}</dd>
-      </div>
-      <div>
-        <dt>Títulos cadastrados</dt>
-        <dd>{{ resumo.livros }}</dd>
-      </div>
-      <div>
-        <dt>Exemplares físicos</dt>
-        <dd>{{ resumo.exemplares }}</dd>
-      </div>
-      <div>
-        <dt>Contas cadastradas</dt>
-        <dd>{{ resumo.usuarios }}</dd>
-      </div>
-      <div>
-        <dt>Aguardando retirada</dt>
-        <dd>{{ resumo.solicitacoes }}</dd>
-      </div>
-      <div>
-        <dt>Em leitura</dt>
-        <dd>{{ resumo.retirados }}</dd>
-      </div>
-      <div>
-        <dt>Em atraso</dt>
-        <dd>{{ resumo.atrasados }}</dd>
-      </div>
-      <div>
-        <dt>Em manutenção</dt>
-        <dd>{{ resumo.manutencao }}</dd>
+      <div
+        v-for="(metrica, indice) in metricas"
+        :key="metrica.campo"
+        class="cartao-interativo"
+        :class="{
+          'metrica-alerta':
+            metrica.campo === 'atrasados' && resumo.atrasados > 0,
+        }"
+        :style="{ '--atraso': indice * 45 + 'ms' }"
+      >
+        <dt>
+          <component :is="metrica.icone" :size="20" aria-hidden="true" />{{
+            metrica.nome
+          }}
+        </dt>
+        <dd>{{ resumo[metrica.campo].toLocaleString("pt-BR") }}</dd>
       </div>
     </dl>
     <h2>Solicitações e empréstimos</h2>

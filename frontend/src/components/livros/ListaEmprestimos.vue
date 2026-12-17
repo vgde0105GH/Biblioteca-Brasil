@@ -49,7 +49,7 @@ function confirmar() {
     <article
       v-for="emprestimo in emprestimos"
       :key="emprestimo.id"
-      class="item-emprestimo"
+      class="item-emprestimo cartao-interativo"
     >
       <CapaLivro
         compacta
@@ -72,16 +72,26 @@ function confirmar() {
         <dl>
           <div>
             <dt>Retirada prevista</dt>
-            <dd>{{ formatarData(emprestimo.retirada) }}</dd>
+            <dd>
+              <time :datetime="emprestimo.retirada">{{
+                formatarData(emprestimo.retirada)
+              }}</time>
+            </dd>
           </div>
           <div>
             <dt>Devolução</dt>
-            <dd>{{ formatarData(emprestimo.devolucao) }}</dd>
+            <dd>
+              <time :datetime="emprestimo.devolucao">{{
+                formatarData(emprestimo.devolucao)
+              }}</time>
+            </dd>
           </div>
         </dl>
-        <span class="quantidade-acervo">{{
-          nomesSituacoes[emprestimo.situacao]
-        }}</span>
+        <span
+          class="situacao-emprestimo"
+          :data-situacao="emprestimo.situacao"
+          >{{ nomesSituacoes[emprestimo.situacao] }}</span
+        >
       </div>
       <div class="acoes-emprestimo">
         <template v-if="administracao"

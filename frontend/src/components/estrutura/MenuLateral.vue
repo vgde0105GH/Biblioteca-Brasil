@@ -85,41 +85,45 @@ async function sair() {
       class="conteudo-menu"
       :class="{ 'menu-aberto': aberto }"
     >
-      <span class="rotulo-menu">Seu espaço de leitura</span>
-      <nav aria-label="Navegação do leitor">
-        <RouterLink
-          v-if="conta?.nivelAcesso === 'admin'"
-          to="/administracao"
-          class="link-menu"
-          ><Library :size="19" aria-hidden="true" />Administração</RouterLink
-        >
-        <RouterLink
-          v-for="atalho in atalhos"
-          :key="atalho.caminho"
-          :to="atalho.caminho"
-          class="link-menu"
-        >
-          <component
-            :is="atalho.icone"
-            :size="19"
-            :stroke-width="1.7"
-            aria-hidden="true"
-          />{{ atalho.nome }}
-        </RouterLink>
-      </nav>
-      <div class="base-menu">
-        <RouterLink to="/#bibliotecas" class="convite-menu"
-          >Nossas bibliotecas <ArrowUpRight :size="17" aria-hidden="true"
-        /></RouterLink>
-        <RouterLink to="/perfil" class="link-menu"
-          ><UserRound :size="19" aria-hidden="true" />Conta e perfil</RouterLink
-        >
-        <button class="link-menu sair-menu" :disabled="saindo" @click="sair">
-          <LogOut :size="19" aria-hidden="true" />{{
-            saindo ? "Saindo…" : "Sair da conta"
-          }}
-        </button>
-        <p v-if="erro" class="erro-menu" role="alert">{{ erro }}</p>
+      <div class="interior-menu">
+        <span class="rotulo-menu">Seu espaço de leitura</span>
+        <nav aria-label="Navegação do leitor">
+          <RouterLink
+            v-if="conta?.nivelAcesso === 'admin'"
+            to="/administracao"
+            :class="{ 'secao-admin': rota.path.startsWith('/administracao/') }"
+            class="link-menu"
+            ><Library :size="19" aria-hidden="true" />Administração</RouterLink
+          >
+          <RouterLink
+            v-for="atalho in atalhos"
+            :key="atalho.caminho"
+            :to="atalho.caminho"
+            class="link-menu"
+          >
+            <component
+              :is="atalho.icone"
+              :size="19"
+              :stroke-width="1.7"
+              aria-hidden="true"
+            />{{ atalho.nome }}
+          </RouterLink>
+        </nav>
+        <div class="base-menu">
+          <RouterLink to="/#bibliotecas" class="convite-menu"
+            >Nossas bibliotecas <ArrowUpRight :size="17" aria-hidden="true"
+          /></RouterLink>
+          <RouterLink to="/perfil" class="link-menu"
+            ><UserRound :size="19" aria-hidden="true" />Conta e
+            perfil</RouterLink
+          >
+          <button class="link-menu sair-menu" :disabled="saindo" @click="sair">
+            <LogOut :size="19" aria-hidden="true" />{{
+              saindo ? "Saindo…" : "Sair da conta"
+            }}
+          </button>
+          <p v-if="erro" class="erro-menu" role="alert">{{ erro }}</p>
+        </div>
       </div>
     </div>
   </aside>

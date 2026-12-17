@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleCheck } from "@lucide/vue";
+import { Check, CircleCheck } from "@lucide/vue";
 import FormularioConta from "@/components/FormularioConta.vue";
 import LayoutConta from "@/components/LayoutConta.vue";
 import EtapaDadosPessoais from "@/components/cadastro/EtapaDadosPessoais.vue";
@@ -73,7 +73,13 @@ const {
           :class="{ 'etapa-ativa': etapa === 1, 'etapa-concluida': etapa > 1 }"
           :aria-current="etapa === 1 ? 'step' : undefined"
         >
-          <span>1</span><span>Dados</span>
+          <span
+            ><Check
+              v-if="etapa > 1"
+              :size="16"
+              aria-label="Concluída"
+            /><template v-else>1</template></span
+          ><span>Dados</span>
         </li>
         <li
           :class="{ 'etapa-ativa': etapa === 2 }"

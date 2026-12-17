@@ -40,7 +40,11 @@ async function remover(id: number) {
     <p v-if="mensagem" role="alert">{{ mensagem }}</p>
     <template v-if="!carregando && !erro"
       ><div v-if="livros.length" class="lista-leituras">
-        <article v-for="livro in livros" :key="livro.id" class="item-leitura">
+        <article
+          v-for="livro in livros"
+          :key="livro.id"
+          class="item-leitura cartao-interativo"
+        >
           <CapaLivro
             compacta
             :capa="livro.capa"

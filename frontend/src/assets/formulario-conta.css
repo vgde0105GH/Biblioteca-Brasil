@@ -21,7 +21,7 @@
   height: 3px;
   margin-bottom: 18px;
   border-radius: 4px;
-  background: var(--dourado);
+  background: linear-gradient(90deg, var(--verde), var(--esmeralda));
 }
 .cartao-registro {
   padding: 32px 40px;
@@ -32,11 +32,11 @@
 }
 .cabecalho-formulario h1 {
   margin: 0;
-  font-size: 36px;
+  font-size: var(--titulo-pagina);
   font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -1.1px;
-  color: var(--verde);
+  letter-spacing: -0.04em;
+  color: var(--tinta);
 }
 .cartao-registro .cabecalho-formulario h1 {
   font-size: 32px;
@@ -60,7 +60,7 @@
 .progresso-cadastro {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: var(--espaco-p);
   list-style: none;
   margin: 0 0 24px;
   padding: 0;
@@ -70,7 +70,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 12px;
+  padding: 10px clamp(5px, 1vw, 12px);
   border: 1px solid var(--borda);
   border-radius: 12px;
   background: var(--superficie);
@@ -86,10 +86,25 @@
 .progresso-cadastro li.etapa-concluida {
   border-color: var(--verde);
   color: var(--verde);
-  background: #edf6f0;
+  background: var(--verde-suave);
+}
+.progresso-cadastro li > span:first-child {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--superficie-suave);
+  font-weight: 650;
+}
+.progresso-cadastro li:is(.etapa-ativa, .etapa-concluida) > span:first-child {
+  background: var(--verde);
+  color: white;
 }
 .progresso-cadastro li.etapa-ativa {
-  font-weight: 600;
+  box-shadow: 0 2px 8px #10b98112;
+  font-weight: 650;
 }
 .formulario-conta {
   scroll-margin-top: 20px;
@@ -274,4 +289,19 @@
   border-color: var(--verde);
   background: var(--verde);
   color: var(--superficie);
+}
+.cartao-registro .erro-campo {
+  color: var(--erro);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.cartao-registro .campo-conta:has([aria-invalid="true"]) label {
+  color: var(--erro);
+}
+@media (max-width: 400px) {
+  .progresso-cadastro li {
+    flex-direction: column;
+    padding: 6px 3px;
+    gap: 4px;
+  }
 }

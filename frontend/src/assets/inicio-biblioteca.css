@@ -3,7 +3,8 @@
   isolation: isolate;
   display: block;
   padding: 0;
-  background: var(--verde-escuro);
+  background: var(--floresta);
+  --dourado: var(--menta);
   color: #fff;
 }
 html:has(.pagina-inicio) {
@@ -20,7 +21,10 @@ html:has(.pagina-inicio) {
   z-index: -2;
   translate: 0 var(--deslocamento-fundo, 0px);
   transition: translate 140ms linear;
-  background: url("./fundo-biblioteca-brasil.png") left center / cover no-repeat;
+  background:
+    radial-gradient(ellipse at 84% 33%, #10b98138, transparent 49%),
+    radial-gradient(ellipse at 8% 94%, #0d948831, transparent 42%),
+    var(--floresta);
   animation: aproximar-biblioteca 5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 .pagina-inicio::after {
@@ -39,20 +43,58 @@ html:has(.pagina-inicio) {
   padding: clamp(32px, 5vh, 56px) max(32px, calc((100vw - 1280px) / 2))
     clamp(100px, 18dvh, 240px);
 }
+.abertura-inicio::before,
+.abertura-inicio::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  width: clamp(540px, 90vw, 1600px);
+  aspect-ratio: 1.9;
+  right: -27%;
+  top: 12%;
+  border-radius: 50%;
+  rotate: -32deg;
+  background: repeating-radial-gradient(
+    ellipse closest-side,
+    transparent 0 16px,
+    #66ffd55c 17px,
+    transparent 18px
+  );
+  mask-image: linear-gradient(115deg, transparent 28%, black 68%);
+}
+.abertura-inicio::after {
+  rotate: 28deg;
+  top: 26%;
+  opacity: 0.65;
+}
+@media (max-width: 900px) {
+  .abertura-inicio::before,
+  .abertura-inicio::after {
+    right: -45%;
+    top: 48%;
+    opacity: 0.45;
+  }
+}
+.cabecalho-inicio .entrada-cabecalho {
+  gap: 8px;
+  backdrop-filter: blur(14px);
+  background: #ffffff0e;
+}
 .cabecalho-inicio {
   animation: entrada-conta 850ms both;
 }
 .apresentacao-inicio {
   width: 100%;
-  max-width: 720px;
+  max-width: 820px;
   margin-block: auto;
   padding-block: 32px;
 }
 .apresentacao-inicio h1 {
   margin: 0;
-  font-size: clamp(52px, 4.8vw, 72px);
+  font-size: clamp(52px, 5.2vw, 78px);
   line-height: 1.07;
-  font-weight: 650;
+  font-weight: 730;
   letter-spacing: -2.4px;
   text-wrap: balance;
 }
@@ -97,14 +139,15 @@ html:has(.pagina-inicio) {
     box-shadow 220ms;
 }
 .pagina-inicio .acoes-inicio .acao-conta {
-  background: #fff;
-  border-color: #fff;
-  color: var(--verde-escuro);
+  background: linear-gradient(120deg, var(--menta), #34d399);
+  border-color: #6ee7b7;
+  color: var(--floresta);
   box-shadow: 0 8px 24px #001f2326;
 }
 .pagina-inicio .acoes-inicio .acao-secundaria {
   border-color: #ffffffa6;
-  background: #003b2529;
+  backdrop-filter: blur(14px);
+  background: #ffffff0a;
   color: #fff !important;
 }
 .pagina-inicio .acoes-inicio a:active {
@@ -119,7 +162,7 @@ html:has(.pagina-inicio) {
     box-shadow: 0 12px 28px #001f2340;
   }
   .pagina-inicio .acoes-inicio .acao-conta:hover {
-    background: #f1f6ed;
+    background: #a7f3d0;
   }
   .pagina-inicio .acoes-inicio .acao-secundaria:hover {
     background: #ffffff18;

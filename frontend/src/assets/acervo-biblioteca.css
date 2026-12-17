@@ -24,9 +24,10 @@
 .grade-acervo {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr));
-  gap: 20px;
+  gap: var(--espaco-g);
 }
 .filtros-acervo {
+  box-shadow: var(--sombra-cartao);
   padding: 24px;
   margin-bottom: 32px;
   border: 1px solid var(--borda);
@@ -66,10 +67,10 @@
   border-color: #9bb8a4;
 }
 .filtro-genero[aria-pressed="true"] {
-  background: #edf5ef;
+  background: var(--verde);
   border-color: var(--verde);
-  color: var(--verde);
-  font-weight: 550;
+  color: white;
+  font-weight: 600;
 }
 .limpar-filtros {
   min-height: 44px;
@@ -96,11 +97,7 @@
   background: white;
   box-shadow: var(--sombra-cartao);
 }
-.item-leitura > .capa-livro {
-  flex: 0 0 112px;
-  height: 150px;
-  padding: 12px;
-}
+
 .dados-leitura {
   flex: 1;
   min-width: min(100%, 180px);
@@ -170,4 +167,26 @@
     flex-basis: 100%;
     min-width: 0;
   }
+}
+.grade-acervo .cartao-acervo {
+  animation-delay: var(--atraso, 0ms);
+}
+.grade-acervo .catalogo-move {
+  transition: transform var(--fluidez);
+}
+.grade-acervo .catalogo-leave-active {
+  transition: opacity 140ms;
+}
+.catalogo-leave-to {
+  opacity: 0;
+}
+.filtro-genero {
+  transition:
+    background-color var(--fluidez),
+    color var(--fluidez),
+    border-color var(--fluidez),
+    transform 160ms;
+}
+.filtro-genero:active {
+  transform: scale(0.96);
 }

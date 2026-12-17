@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
-import { UserRound, Check } from "@lucide/vue";
+import { UserRound, Check, History, BookCheck } from "@lucide/vue";
 import LayoutBiblioteca from "@/components/estrutura/LayoutBiblioteca.vue";
 import EstadoConsulta from "@/components/estrutura/EstadoConsulta.vue";
 import { usarConsultaApi } from "@/composables/usarConsultaApi";
@@ -68,7 +68,14 @@ async function salvar() {
           <p>{{ perfil.email }}</p>
         </div>
       </section>
-      <form class="formulario-perfil" @submit.prevent="salvar">
+      <nav class="historico-perfil" aria-label="Histórico de leitura">
+        <RouterLink class="botao-padrao secundario" to="/emprestimos"
+          ><History aria-hidden="true" />Histórico de empréstimos</RouterLink
+        ><RouterLink class="botao-padrao secundario" to="/lidos"
+          ><BookCheck aria-hidden="true" />Livros lidos</RouterLink
+        >
+      </nav>
+      <form class="formulario-perfil painel-base" @submit.prevent="salvar">
         <h2>Sobre você</h2>
         <p class="mensagem-perfil" v-if="mensagem" role="status">
           <Check :size="18" aria-hidden="true" /> {{ mensagem }}
@@ -101,7 +108,10 @@ async function salvar() {
             rows="5"
             maxlength="2000"
             placeholder="Conte sobre seus autores e leituras favoritas"
-          ></textarea>
+          ></textarea
+          ><small class="contador-perfil"
+            >{{ descricao.length.toLocaleString("pt-BR") }} / 2.000</small
+          >
         </div>
         <button class="botao-padrao" :disabled="salvando">
           {{ salvando ? "Salvando…" : "Salvar alterações" }}
@@ -112,8 +122,31 @@ async function salvar() {
 </template>
 <style scoped src="@/assets/perfil-usuario.css"></style>
 <style scoped>
+.historico-perfil {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.contador-perfil {
+  display: block;
+  text-align: right;
+  color: var(--suave);
+  font-variant-numeric: tabular-nums;
+}
+.formulario-perfil .mensagem-perfil {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  background: var(--verde-suave);
+  color: var(--verde);
+  animation: revelar-pagina var(--fluidez);
+}
+
 .formulario-perfil {
-  max-width: 780px;
+  max-width: 960px;
   padding: clamp(20px, 4vw, 32px);
   margin-top: 24px;
   background: white;

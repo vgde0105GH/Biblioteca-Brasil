@@ -6,7 +6,9 @@
   margin-bottom: 28px;
   border: 1px solid var(--borda);
   border-radius: var(--raio-cartao);
-  background: #fff;
+  max-width: 960px;
+  background:
+    radial-gradient(ellipse at top right, #10b98121, transparent 60%), white;
   box-shadow: var(--sombra-cartao);
 }
 .area-avatar {
@@ -15,9 +17,12 @@
   justify-items: center;
   gap: 12px;
 }
-.area-avatar > span {
+.area-avatar > .foto-perfil {
   font-size: 11px;
-  color: var(--suave);
+  color: var(--verde);
+  box-shadow:
+    0 0 0 5px #fff,
+    var(--sombra-elevada);
 }
 .foto-perfil {
   position: relative;
@@ -28,7 +33,7 @@
   padding: 0;
   border: 1px solid #cfdecf;
   border-radius: 50%;
-  background: #eff4eb;
+  background: var(--verde-suave);
   color: var(--verde);
 }
 .foto-perfil > img {
@@ -57,7 +62,7 @@
 }
 .rotulo-perfil {
   color: var(--suave);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
 }
@@ -69,7 +74,7 @@
 .apresentacao-perfil p {
   max-width: 700px;
   margin-top: 10px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .apresentacao-perfil .bio-perfil {
   color: var(--verde);
@@ -91,6 +96,7 @@
 @media (max-width: 600px) {
   .cartao-perfil {
     align-items: flex-start;
+    flex-direction: column;
     gap: 20px;
     padding: 20px;
   }

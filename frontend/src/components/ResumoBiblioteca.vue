@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Landmark } from "@lucide/vue";
 import { computed } from "vue";
 import type { BibliotecaResumo } from "@/interfaces/biblioteca-resumo.interface";
 import { usarAnimacaoBiblioteca } from "@/composables/usarAnimacaoBiblioteca";
@@ -28,12 +29,13 @@ const acervo = computed(() => {
 <template>
   <article
     ref="elemento"
-    class="resumo-biblioteca"
+    class="resumo-biblioteca cartao-interativo"
     :class="{ 'animacao-preparada': animar, 'biblioteca-visivel': visivel }"
     :aria-labelledby="biblioteca.identificador"
   >
     <div class="quadro-biblioteca">
       <span class="sequencia-biblioteca" aria-hidden="true">
+        <Landmark :size="24" /> Unidade
         {{ String(indice + 1).padStart(2, "0") }}
       </span>
       <h3 :id="biblioteca.identificador" class="titulo-cena">

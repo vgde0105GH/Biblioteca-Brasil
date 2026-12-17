@@ -40,8 +40,8 @@ onMounted(() => janela.value?.showModal());
   animation: revelar-pagina 220ms ease both;
 }
 .janela-dialogo::backdrop {
-  background: #062b23a3;
-  backdrop-filter: blur(5px);
+  background: #061a1499;
+  backdrop-filter: blur(10px);
 }
 .fechar-dialogo {
   display: grid;
@@ -51,18 +51,22 @@ onMounted(() => janela.value?.showModal());
   right: 12px;
   width: 44px;
   height: 44px;
-  border: 1px solid #e2e9e3;
+  transition:
+    background-color var(--fluidez),
+    border-color var(--fluidez);
+  border: 1px solid var(--borda);
   border-radius: 50%;
   background: white;
   color: var(--verde);
   z-index: 1;
 }
 .fechar-dialogo:hover {
-  background: var(--superficie-suave);
+  background: var(--verde-suave);
+  border-color: var(--esmeralda);
 }
 @media (max-width: 480px) {
   .janela-dialogo {
-    padding: 28px 20px;
+    padding: 44px 20px 24px;
     border-radius: 18px;
   }
 }
